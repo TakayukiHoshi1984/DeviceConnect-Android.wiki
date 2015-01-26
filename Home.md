@@ -3,8 +3,9 @@ Welcome to the DeviceConnect-Android wiki!
 ## Table of contents
 
 * [[Home]]
-* [[1.1.ApplicationManual]]
-* [[1.2.DevicePluginManual]]
+* [[1.Development Manual]]
+ * [[1.1.ApplicationManual]]
+ * [[1.2.DevicePluginManual]]
 * [[2.Build Manuals]]
  * [[2.1.DeviceConnectManager]]
  * [[2.2.ChromeCastAndroid]]
