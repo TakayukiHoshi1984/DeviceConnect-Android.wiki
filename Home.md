@@ -1,6 +1,6 @@
 Welcome to the DeviceConnect-Android wiki!
 
-## 目次
+## Table of contents
 
 * [[Home]]
 * [[1.1.ApplicationManual]]
