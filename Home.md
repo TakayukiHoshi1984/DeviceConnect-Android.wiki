@@ -3,7 +3,7 @@
 
 * [[Home]]
 * [[1.Development Manual]]
- * [[1.1.ApplicationManualForEclipse]
+ * [[1.1.ApplicationManualForEclipse]]
  * [[1.2.DevicePluginManual]]
 * [[2.Build Manuals]]
  * [[2.1.DeviceConnectManager]]
