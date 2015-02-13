@@ -1,7 +1,7 @@
 * [[Home]]
 * [[1.Development Manual]]
  * [[1.1.ApplicationManualForEclipse]]
- * [[1.2.DevicePluginManual]]
+ * [[1.3.DevicePluginManualForEclipse]]
 * [[2.Build Manuals]]
  * [[2.1.DeviceConnectManager]]
  * [[2.2.ChromeCast]]
