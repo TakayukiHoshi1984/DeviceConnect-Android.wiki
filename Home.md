@@ -26,7 +26,7 @@
  * [[3.5.Connect]]
  * [[3.6.DeviceOrientation]]
  * [[3.7.Event]]
- * [[3.8.File_Descriptor]]
+ * [[3.8.FileDescriptor]]
  * [[3.9.File]]
  * [[3.10.KeyEvent]]
  * [[3.11.MediaPlayer]]
