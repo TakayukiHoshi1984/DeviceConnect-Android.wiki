@@ -19,7 +19,7 @@
  * [[2.7.SonyCamera]]
  * [[2.8.SonySW]]
  * [[2.9.Sphero]]
- * [[2.10.Wear]]
+ * [[2.10.AndroidWear]]
 * [[3.Device Connect Android Intent API Specification]]
  * [[3.1.Authorization]]
  * [[3.2.Availability]]
