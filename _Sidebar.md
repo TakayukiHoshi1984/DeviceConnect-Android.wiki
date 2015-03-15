@@ -18,6 +18,7 @@
  * [[2.9.Sphero]]
  * [[2.10.AndroidWear]]
  * [[2.11.HeartRateDevice]]
+ * [[2.12.HVCDevice]]
 * [[3.Device Connect Android Intent API Specification]]
  * [[3.1.Authorization]]
  * [[3.2.Availability]]
