@@ -24,6 +24,7 @@
  * [[2.12.HVCDevice]]
  * [[2.13.Theta]]
  * [[2.14.AllJoyn]]
+ * [[2.15.F-PLUG]]
 * [[3.Device Connect Android Intent API Specification]]
  * [[3.1.Authorization]]
  * [[3.2.Availability]]
