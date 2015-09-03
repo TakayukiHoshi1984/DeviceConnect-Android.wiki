@@ -53,3 +53,4 @@
  * [[3.28.Temperature]]
  * [[3.29.Touch]]
  * [[3.30.Vibration]]
+ * [[3.31.PowerMeter]]
