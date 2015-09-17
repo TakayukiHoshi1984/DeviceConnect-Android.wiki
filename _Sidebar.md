@@ -22,6 +22,7 @@
  * [[2.13.Theta]]
  * [[2.14.AllJoyn]]
  * [[2.15.F-PLUG]]
+ * [[2.16.Kadecot]]
 * [[3.Device Connect Android Intent API Specification]]
  * [[3.1.Authorization]]
  * [[3.2.Availability]]
@@ -57,3 +58,4 @@
  * [[3.32.Humidity]]
  * [[3.33.Illuminance]]
  * [[3.34.TV]] 
+ * [[3.35.AirConditioner]] 
