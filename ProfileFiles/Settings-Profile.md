@@ -1,4 +1,3 @@
-
 ## 目次
 |API|機能概要|
 |:--|:--|
@@ -91,12 +90,11 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|settings|
-|Extra|インターフェース名|interface|String|-|sound|
-|Extra|取得対象属性|attribute|String|-|volume|
+|Extra|取得対象属性|attribute|String|-|date|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
-|:--|:--|:--|:--|:--|:--|	
+|:--|:--|:--|:--|:--|:--|
 |Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
@@ -119,8 +117,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|settings|
-|Extra|インターフェース名|interface|String|-|sound|
-|Extra|取得対象属性|attribute|String|-|volume|
+|Extra|取得対象属性|attribute|String|-|date|
 |Extra|日時|date|String|-|RFC 3339 例: "2014-01-01T00:00:00+0900"|
 
 ### レスポンス
@@ -146,8 +143,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|settings|
-|Extra|インターフェース名|interface|String|-|sound|
-|Extra|取得対象属性|attribute|String|-|volume|
+|Extra|インターフェース名|interface|String|-|display|
+|Extra|取得対象属性|attribute|String|-|light|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -175,8 +172,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|settings|
-|Extra|インターフェース名|interface|String|-|sound|
-|Extra|取得対象属性|attribute|String|-|volume|
+|Extra|インターフェース名|interface|String|-|display|
+|Extra|取得対象属性|attribute|String|-|light|
 |Extra|属性値|level|double|-|ライト明度を割合で示す。<br>範囲 (0.0 <= level <= 1.0)|
 
 ### レスポンス
@@ -202,8 +199,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|settings|
-|Extra|インターフェース名|interface|String|-|sound|
-|Extra|取得対象属性|attribute|String|-|volume|
+|Extra|インターフェース名|interface|String|-|display|
+|Extra|取得対象属性|attribute|String|-|sleep|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -230,8 +227,8 @@
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|settings|
-|Extra|インターフェース名|interface|String|-|sound|
-|Extra|取得対象属性|attribute|String|-|volume|
+|Extra|インターフェース名|interface|String|-|display|
+|Extra|取得対象属性|attribute|String|-|sleep|
 |Extra|設定値|time|int|-|消灯するまでの時間 (ミリ秒)。|
 
 ### レスポンス
@@ -240,4 +237,3 @@
 |Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-
