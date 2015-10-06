@@ -2,8 +2,8 @@ Device Connectを用いたアプリの開発方法とデバイスプラグイン
 ## 目次
 
 1. [[Application Manual]]
-    * 1 [[Application-Manual-for-Android-Studio|Android-Studio]]
-    * 2 [[Application-Manual-for-Eclipse|Eclipse]]
+    * 1 [[Android-Studio|Application-Manual-for-Android-Studio]]
+    * 2 [[Eclipse|Application-Manual-for-Eclipse]]
 1. [[DevicePlugin Manual]]
-    * 1 [[DevicePlugin-Manual-for-Android-Studio|Android-Studio]]
-    * 2 [[DevicePlugin-Manual-for-Eclipse|Eclipse]]
+    * 1 [[Android-Studio|DevicePlugin-Manual-for-Android-Studio]]
+    * 2 [[Eclipse|DevicePlugin-Manual-for-Eclipse]]
