@@ -1,13 +1,10 @@
-
-## 目次
-
 1. [[Development Manual]]
-    * 1 [[Application Manual]]
-        * 1 [[Android Studio|AndroidStudio-for-app]]
-        * 2 [[Eclipse|Eclipse-for-app]]
-    * 2 [[DevicePlugin Manual]]
-        * 1 [[Android Studio|AndroidStudio-for-plugin]]
-        * 2 [[Eclipse|Eclipse-for-plugin]]
+  * 1 [[Application Manual]]
+      * 1 [[Application-Manual-for-Android-Studio|Android-Studio]]
+      * 2 [[Application-Manual-for-Eclipse|Eclipse]]
+  * 2 [[DevicePlugin Manual]]
+      * 1 [[DevicePlugin-Manual-for-Android-Studio|Android-Studio]]
+      * 2 [[DevicePlugin-Manual-for-Eclipse|Eclipse]]
 1. [[Build Manuals]]
  * 1 [[DeviceConnectManager|DeviceConnectManager-Build]]
  * 2 [[ChromeCast|ChromeCast-Build]]
