@@ -62,14 +62,14 @@ Android版Device Connectでは、端末内のローカルに起動しているHT
 
 
 
-### <a name="section2_3">2.3 サンプルの作成 
+### <a name="section2_3">2.3 サンプルの作成
 サンプルアプリケーションでは、Device Connect Managerに問い合わせを行い、結果のJSONを取得するサンプルを作成しながら解説をします。
 Eclipseの[File]-[New]-[Android Application Project]を選択します。
 
 <a href="DeviceConnectApplicationManual/image2.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image2.png" border="0"
  width="480" height="360" alt="" /></a>
- 
+
 Application Name, Project Name, Package Nameを入力します。
 
 |項目|設定値|
@@ -86,7 +86,7 @@ Application Name, Project Name, Package Nameを入力します。
 <a href="DeviceConnectApplicationManual/image4.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image4.png" border="0"
  width="376" height="279" alt="" /></a>
- 
+
 アイコンを選択します。
 
 <a href="DeviceConnectApplicationManual/image5.png" target="_blank">
@@ -94,19 +94,19 @@ Application Name, Project Name, Package Nameを入力します。
  width="376" height="279" alt="" /></a>
 
 
- 
+
 Activity名を入力します。
 
 <a href="DeviceConnectApplicationManual/image8.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image8.png" border="0"
  width="464" height="407" alt="" /></a>
- 
+
 ここまでAndroid Application Wizardに従ってプロジェクトを作成すると、以下のようにPackage Explorerにプロジェクトが追加されます。
 
 <a href="DeviceConnectApplicationManual/image9.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image9.png" border="0"
  width="212" height="205" alt="" /></a>
- 
+
 
 ### <a name="section2_4">2.4. MainActivityの編集
 
@@ -237,7 +237,7 @@ Buttonを押す事で、端末にインストールされているDevice Connect
 <a href="DeviceConnectApplicationManual/image11.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image11.png" border="0"
  width="360" height="640" alt="" /></a>
- 
+
 
 ## <a name="section3">3. SDKを用いたAndroidアプリケーションの開発
 Device Connectとの通信には、いくつかの手順を行う必要があります。Androidでアプリケーションを開発する際に、最初にAccessTokenを取得します。また、接続したハードウェアのServiceIdをService Discovery Profileにアクセスして取得します。AccessTokenとServiceIdを用いて、操作したいハードウェアのプラグインに対して処理の送信が可能となります。
@@ -245,7 +245,7 @@ Device Connectとの通信には、いくつかの手順を行う必要があり
 <a href="DeviceConnectApplicationManual/image12.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image12.png" border="0"
  width="202" height="226" alt="" /></a>
- 
+
 
 ### <a name="section3_1">3.1. AccessTokenをDevice Connectから取得
 Device Connectにアクセスするアプリは、OAuth(Local)認証で用いるAccessTokenを、Device Connect Managerより発行してもらう必要があります。本サンプルから、Device Connect SDK Android版を用いて解説します。
@@ -257,13 +257,13 @@ Eclipseのメニューから[File]-[New]-[Project..]を選択してください�
 <a href="DeviceConnectApplicationManual/image13.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image13.png" border="0"
  width="575" height="410" alt="" /></a>
- 
+
 Androidの下にあるAndroid Project from Existing Codeを選択します。
 
 <a href="DeviceConnectApplicationManual/image14.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image14.png" border="0"
  width="467" height="440" alt="" /></a>
- 
+
 Browse...ボタンを押下して、dConnectSDKAndroidを選択すると、Project to importにdConnectSDKAndroidが表示されるので、チェックボックスにチェックをしてFinishボタンを押下します。
 
 <a href="DeviceConnectApplicationManual/image15.png" target="_blank">
@@ -276,7 +276,7 @@ Browse...ボタンを押下して、dConnectSDKAndroidを選択すると、Proje
 <a href="DeviceConnectApplicationManual/image16.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image16.png" border="0"
  width="267" height="162" alt="" /></a>
- 
+
 #### <a name="section3_1_2">3.1.2. dConnectSDKAndroidライブラリプロジェクトの追加
 
 インポートしたdConnectSDKAndroidライブラリをAndroidAppSampleで使用できるように設定を行います。
@@ -486,7 +486,7 @@ width="360" height="640" alt="" /></a>
 <a href="DeviceConnectApplicationManual/image20.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image20.png" border="0"
  width="360" height="640" alt="" /></a>
- 
+
 
 ### <a name="section3_2">3.2. ServiceDiscoveryの実装
 デバイス一覧を取得するためのServiceDiscoveryの実装を行います。
@@ -530,7 +530,7 @@ res/layout/main_activity.xml
         android:layout_alignParentRight="true"
         android:ems="10"
         android:inputType="textMultiLine" >
-        
+
         <requestFocus />
     </EditText>
 
@@ -743,7 +743,7 @@ public class MainActivity extends Activity implements OnClickListener {
             mClientId = clientId;
             mAccessToken = accessToken;
             mError = null;
-            MainActivity.this.runOnUiThread(new Runnable() { 
+            MainActivity.this.runOnUiThread(new Runnable() {
             	@Override
                 public void run() {
                 	Toast.makeText(MainActivity.this,
@@ -967,8 +967,8 @@ public class SmartService {
 <a href="DeviceConnectApplicationManual/image22.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image22.png" border="0"
  width="360" height="640" alt="" /></a>
- 
- 
+
+
 ### <a name="section3_3">3.3.デバイスプラグインのRESTfulでの問い合わせ処理実装
 
 ここまでの実装で取得した「AccessToken」「ServiceId」を使用して、デバイスプラグインへRESTfulでの問い合わせ処理の実装を行います。
@@ -1268,7 +1268,7 @@ public class MainActivity extends Activity implements OnClickListener {
             = new AuthProcesser.AuthorizationHandler() {
 
         @Override
-        public void onAuthorized(final String clientId, 
+        public void onAuthorized(final String clientId,
                                  final String accessToken) {
             mClientId = clientId;
             mAccessToken = accessToken;
@@ -1334,5 +1334,3 @@ public class MainActivity extends Activity implements OnClickListener {
 <a href="DeviceConnectApplicationManual/image27_2.png" target="_blank">
 <img src="DeviceConnectApplicationManual/image27_2.png" border="0"
  width="360" height="640" alt="" /></a>
-
-

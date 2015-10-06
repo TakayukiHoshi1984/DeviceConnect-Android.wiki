@@ -86,7 +86,7 @@ Device Connectを使用するために必要な手順について説明します
 <a href="DevicePluginManual/image45.png" target="_blank">
 <img src="DevicePluginManual/image45.png" border="0"
  width="406" alt="" /></a>
- 
+
 Application Name, Project Name, Package Nameを入力します。
 
 |項目|設定値|
@@ -111,16 +111,16 @@ Application Name, Project Name, Package Nameを入力します。
 <a href="DevicePluginManual/image48.png" target="_blank">
 <img src="DevicePluginManual/image48.png" border="0"
  width="543" alt="" /></a><br>
- 
+
 ここまでCreate New Projectに従ってプロジェクトを作成するとプロジェクトが作成されます。
 
 
 ### <a name="section3_2">3.2 dConnectDevicePluginSDKとdConnectSDKForAndroidの追加
 
 AndroidStudioのGradle Scriptの欄から「build.gradle」を開き以下のような内容に変更します。
- 
+
  build.gradle
- 
+
  ```gradle
  apply plugin: 'com.android.application'
 
@@ -158,12 +158,12 @@ dependencies {
     compile 'org.deviceconnect:dconnect-device-plugin-sdk:1.0.0'
 }
  ```
- 
+
  settings.gradleで追加したdconnect-sdk-for-androidをappのbuild.gradle内のdependenciesタグ内に追加する点のみ修正を加えます。
  configurationタグによって、support-v4ライブラリの重複を防ぐための処理を追加しています。<br>
  GradleScriptを編集すると、Gradleをビルドするかどうかを尋ねられるので、「Sync Now」でGradleをビルドします。
 
- 
+
 GradleScriptのビルドに成功するとdconnect-device-plugin-sdkとdconnect-sdk-for-androidがインポートされます。
 
 
@@ -299,13 +299,13 @@ AndroidManifest.xml
 <img src="DevicePluginManual/image60.png" border="0"
  width="593" alt="" /></a>
  <br><br>
- 
+
 <a href="DevicePluginManual/image62.png" target="_blank">
 <img src="DevicePluginManual/image62.png" border="0"
  width="481" alt="" /></a><br>
-  
+
  次に、deviceplugin.xmlを作成します。<br>
- 
+
 <a href="DevicePluginManual/image63.png" target="_blank">
 <img src="DevicePluginManual/image63.png" border="0"
  width="545" alt="" /></a><br>
@@ -315,9 +315,9 @@ AndroidManifest.xml
  <a href="DevicePluginManual/image66.png" target="_blank">
 <img src="DevicePluginManual/image66.png" border="0"
  width="338" alt="" /></a><br>
- 
+
 deviceplugin.xmlを開き、以下の記述を追加してください。
- 
+
 deviceplugin.xml
 
 ```xml
@@ -551,7 +551,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Service Discovery プロファイルの実装クラス. 
+ * Service Discovery プロファイルの実装クラス.
  * @author docomo
  */
 public class ExampleServiceDiscoveryProfile extends ServiceDiscoveryProfile {
@@ -617,7 +617,7 @@ import org.deviceconnect.android.profile.SystemProfile;
  * @author docomo
  */
 public class ExampleSystemProfile extends SystemProfile {
-    
+
     @Override
     protected Class<? extends Activity> getSettingPageActivity(Intent request, Bundle param) {
         return SettingActivity.class;
@@ -779,7 +779,7 @@ AndroidManifest.xml
         <activity
             android:name=".SettingActivity"
             android:theme="@android:style/Theme.DeviceDefault.Light.DarkActionBar" >
-            
+
         </activity>
     </application>
 
@@ -827,7 +827,7 @@ fragment.xml
     android:layout_height="match_parent"
     android:orientation="vertical" >
 
-<TextView 
+<TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="30sp"
@@ -948,11 +948,11 @@ Responseに "id": example_service_id.************ のデータが含まれてい
 <a href="DevicePluginManual/image37_1.png" target="_blank">
 <img src="DevicePluginManual/image37_1.png" border="0"
  width="320" alt="" /></a>
- 
+
 <a href="DevicePluginManual/image37_2.png" target="_blank">
 <img src="DevicePluginManual/image37_2.png" border="0"
  width="320" alt="" /></a><br>
- 
+
 接続が正常に出来なかった場合には、デバイスプラグインが正常にDevice Connect Managerに登録されていない場合もあります。
 その場合には、Device Connect Managerを再起動してください。
 
@@ -1003,22 +1003,22 @@ http://localhost:4035/gotapi/{Profile名}/{Attribute名}?パラメータ<br>
 <a href="DevicePluginManual/image43_1.png" target="_blank">
 <img src="DevicePluginManual/image43_1.png" border="0"
  width="320" alt="" /></a><br>
- 
+
  認証画面が表示されますので、同意するを押してください。<br>
  これによって、UIアプリ側の認証が完了し、リクエストが投げられる状態になります。<br>
  この状態でSendボタンを押してください。<br>
- 
+
 <a href="DevicePluginManual/image43_2.png" target="_blank">
 <img src="DevicePluginManual/image43_2.png" border="0"
  width="320" alt="" /></a><br>
- 
+
  今度は、デバイスプラグインの安全性を確認する認証画面がでますので、同意するを押してください。それによって、/serviceinformationが実行されます。<br>
 
 
 <a href="DevicePluginManual/image44_1.png" target="_blank">
 <img src="DevicePluginManual/image44_1.png" border="0"
  width="320" alt="" /></a><br>
- 
+
 ここまで実装する事によって、デバイスプラグインがサポートしているProfileの一覧が以下のように表示されます。<br>
 
 <a href="DevicePluginManual/image44_2.png" target="_blank">
@@ -1031,12 +1031,12 @@ http://localhost:4035/gotapi/{Profile名}/{Attribute名}?パラメータ<br>
 <a href="DevicePluginManual/image79.png" target="_blank">
 <img src="DevicePluginManual/image79.png" border="0"
  width="320" alt="" /></a><br>
- 
+
 pluginIdというパラメータで/systemで取得したidを設定する。<br>
   <a href="DevicePluginManual/image80.png" target="_blank">
 <img src="DevicePluginManual/image80.png" border="0"
  width="320" alt="" /></a><br>
- 
+
  以下のような画面が起動する。<br>
  <a href="DevicePluginManual/image81.png" target="_blank">
 <img src="DevicePluginManual/image81.png" border="0"
@@ -1059,7 +1059,7 @@ ExampleServiceDiscoveryProfile.java
 ```java
 /** サンプルのサービスID. */
 private static final String SERVICE_ID = "example_service_id";
-    
+
 /** サンプルのデバイス名. */
 private static final String DEVICE_NAME = "Example Device";
 
@@ -1070,7 +1070,7 @@ private static final String DEVICE_NAME = "Example Device";
  * @param response レスポンス
  * @return 即座に返却する場合はtrue, 非同期に返却する場合はfalse
  */
- @Override 
+ @Override
  public boolean onGetServices(final Intent request, final Intent response) {
 
    new Thread(new Runnable() {
@@ -1141,7 +1141,7 @@ public class ExampleDeviceOrientationProfile extends DeviceOrientationProfile {
     }
 
     @Override
-    protected boolean onPutOnDeviceOrientation(Intent request, Intent response, String serviceId, 
+    protected boolean onPutOnDeviceOrientation(Intent request, Intent response, String serviceId,
             String sessionKey) {
         EventError error = EventManager.INSTANCE.addEvent(request);
         if (error == EventError.NONE) {
@@ -1153,7 +1153,7 @@ public class ExampleDeviceOrientationProfile extends DeviceOrientationProfile {
     }
 
     @Override
-    protected boolean onDeleteOnDeviceOrientation(Intent request, Intent response, String serviceId, 
+    protected boolean onDeleteOnDeviceOrientation(Intent request, Intent response, String serviceId,
             String sessionKey) {
         EventError error = EventManager.INSTANCE.removeEvent(request);
         if (error == EventError.NONE) {
