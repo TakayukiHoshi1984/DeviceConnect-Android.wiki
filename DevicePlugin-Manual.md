@@ -1,4 +1,4 @@
 Device ConnectのDevicePlug-inの開発マニュアルになります。
 
-* [[DevicePlugin-Manual-for-Android-Studio]]
-* [[DevicePlugin-Manual-for-Eclipse]]
+* [[Android Studio|DevicePlugin-Manual-for-Android-Studio]]
+* [[Eclipse|DevicePlugin-Manual-for-Eclipse]]
