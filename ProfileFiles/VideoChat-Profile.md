@@ -191,8 +191,7 @@ VideoChatの接続を行う。
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|videochat|
 |Extra|アトリビュート名|attribute|String|-|call|
-|Extra|接続先アドレスID|addressId|String|○|接続先のアドレス。<br>addressIdとgroupIdの両方を省略した場合はエラーになる。|
-|Extra|接続先グループID|groupId|String|○|接続先のグループ。<br>addressIdとgroupIdの両方を省略した場合はエラーになる。|
+|Extra|接続先アドレスID|addressId|String|-|接続先のアドレス|
 |Extra|映像リソースURI|video|String|○|<ul><li>true: デバイス標準のカメラから取得できる映像を利用する。</li><li>false: 映像リソースを利用しない。</li><li>URI: 指定されたURIにある映像リソースを利用する。</li></ul>省略された場合は、trueと同じ扱い。|
 |Extra|音声リソースURI|audio|String|○|<ul><li>true: デバイス標準のマイクから取得できる映像を利用する。</li><li>false: 音声リソースを利用しない。</li><li>URI: 指定されたURIにある音声リソースを利用する。</li></ul>省略された場合は、trueと同じ扱い。|
 |Extra|コンフィグ|config|String|○|必要に応じてAPIキー等を格納する文字列|
@@ -225,8 +224,7 @@ VideoChatの接続を行う。
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|videochat|
 |Extra|アトリビュート名|attribute|String|-|call|
-|Extra|接続先のアドレスID|addressId|string|○|接続先のアドレス。<br>addressIdとgroupIdの両方を省略した場合はエラーになる。|
-|Extra|接続先のグループID|groupId|string|○|接続先のグループ。<br>addressIdとgroupIdの両方を省略した場合はエラーになる。|
+|Extra|接続先のアドレスID|addressId|string|-|接続先のアドレス|
 |Extra|コンフィグ|config|String|○|必要に応じてAPIキー等を格納する文字列|
 
 
@@ -349,16 +347,8 @@ VideoChatの接続を行う。
     <td>属性値</td>
     <td>addressId</td>
     <td>String</td>
-    <td>○</td>
+    <td>-</td>
     <td>発信元デバイスのアドレス。</td>
-  </tr>
-  <tr>
-    <td>Extra</td>
-    <td>属性値</td>
-    <td>groupId</td>
-    <td>String</td>
-    <td>○</td>
-    <td>発信元デバイスが参加しようとしているグループ。</td>
   </tr>
 </table>
 
@@ -472,7 +462,7 @@ VideoChatの接続を行う。
     <td>属性値</td>
     <td>addressId</td>
     <td>String</td>
-    <td>○</td>
+    <td>-</td>
     <td>発信元デバイスのアドレス。</td>
   </tr>
   <tr>
@@ -594,15 +584,7 @@ VideoChatの接続を行う。
     <td rowspan=4></td>
     <td>addressId</td>
     <td>String</td>
-    <td>○</td>
+    <td>-</td>
     <td>切断されたデバイスのアドレス。</td>
-  </tr>
-  <tr>
-    <td>Extra</td>
-    <td>属性値</td>
-    <td>groupId</td>
-    <td>String</td>
-    <td>○</td>
-    <td>切断されたデバイスが参加していたグループ。</td>
   </tr>
 </table>
