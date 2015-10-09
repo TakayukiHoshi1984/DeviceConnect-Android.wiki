@@ -101,7 +101,7 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td rowspan="4"></td>
+    <td rowspan="5"></td>
     <td>id</td>
     <td>String</td>
     <td>-</td>
