@@ -102,7 +102,7 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
     <td>Extra</td>
     <td>属性値</td>
     <td rowspan="4"></td>
-    <td >id</td>
+    <td>id</td>
     <td>String</td>
     <td>-</td>
     <td>デバイスプラグインを識別するID。</td>
@@ -110,7 +110,7 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >name</td>
+    <td>name</td>
     <td>String</td>
     <td>-</td>
     <td>デバイスプラグイン名。</td>
@@ -118,7 +118,15 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >supports</td>
+    <td>version</td>
+    <td>String</td>
+    <td>-</td>
+    <td>デバイスプラグインのバージョン名。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td>supports</td>
     <td>String[]</td>
     <td>-</td>
     <td>デバイスプラグインのサポートするプロファイル名の配列。</td>
@@ -126,7 +134,7 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >packageName</td>
+    <td>packageName</td>
     <td>String</td>
     <td>-</td>
     <td>デバイスプラグインのAndroidアプリケーションとしてのパッケージ名。</td>
