@@ -31,16 +31,16 @@ Android ThetaプラグインのBuildに必要なパッケージは以下の通�
 ### <a name="section2.1">2.1. 外部SDKの設定</a>
 
 #### <a name="section2.1.1">2.1.1. RICOH THETA SDK</a>
-下記のページにて、所定の手順に従い、Android用のSDKをダウンロードしてください。
+下記のページにて、所定の手順に従い、Android用のSDK ver 0.3.1をダウンロードしてください。
 
 <a href="https://developers.theta360.com/ja/docs/sdk/download.html">https://developers.theta360.com/ja/docs/sdk/download.html</a>
 
 ダウンロード後、PC上の任意の場所に解凍してください。以下、解凍したフォルダのパスを{THETA SDK}とします。
 
-現在の最新版 (v0.3.0) では、下記のフォルダにSDKのJARファイルが配置されています。
+現在の最新版 (v0.3.1) では、下記のフォルダにSDKのJARファイルが配置されています。
 
 ```
-{THETA SDK}/ricoh-theta-sample-for-android/libs/ricoh-theta4j.0.2.0.jar
+{THETA SDK}/lib/bin/ricoh-theta4j.0.3.1.jar
 ```
 
 下記のlibsフォルダを作成し、そこに上記のJARファイルをコピーしてください。
