@@ -23,7 +23,7 @@
  * 15 [[F-PLUG|F-PLUG-Build]]
  * 16 [[Kadecot|Kadecot-Build]]
 1. [[Device Connect Android Intent API Specification]]
-  * 1 [[Team Definition]]
+  * 1 [[Term Definition]]
   * 2 [[Specification]]
   * 3 [[Profiles]]
     * 1 [[AirConditioner|Airconditioner-Profile]]
