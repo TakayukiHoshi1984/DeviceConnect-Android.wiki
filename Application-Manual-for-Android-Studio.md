@@ -1347,7 +1347,7 @@ public class MainActivity extends Activity implements OnClickListener {
 
 
 ## <a name="section4">4. Appendix
-### 4.1. ライブラリの自動インポート
+### <a name="section4_1">4.1. ライブラリの自動インポート
 Android Studioでは、必要なライブラリは、自動でインポートを行ってくれる機能があります。
 それを使用することによって、インポート文を入力する手間が省くことができます。<br>
 まずは、AndroidStudioの[タイトル]>[Preferences]を選択します。<br>
