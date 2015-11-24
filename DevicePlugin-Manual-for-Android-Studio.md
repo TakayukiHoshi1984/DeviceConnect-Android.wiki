@@ -1360,7 +1360,8 @@ $ curl http://192.168.9.203:4035/gotapi/servicediscovery
 ```
 
 返り値
-```
+
+```xml
 {"result":0,
 "product":"Device Web API Manager",
 "version":"1.0.6",
@@ -1380,7 +1381,8 @@ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=example_service_id.49df
 ```
 
 返り値
-```
+
+```xml
 {
 "pressure":999,
 "method":"get",
@@ -1394,7 +1396,7 @@ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=example_service_id.49df
 
 `ExamplePressureProfile.java`
 
-```
+```java
 package com.mycompany.devicepluginsample1;
 
 import android.content.Context;
@@ -1562,7 +1564,6 @@ $ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=ice_id.49dfcf44e3d27b
 "product":"Device Web API Manager",
 "version":"1.0.6"}
 ```
-
 
 ## <a name="section9">9. APPENDIX</a>
 ### <a name="section9_1">9.1 非同期の処理について</a>
