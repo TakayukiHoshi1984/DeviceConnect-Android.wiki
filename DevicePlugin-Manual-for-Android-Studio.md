@@ -25,6 +25,10 @@
  * [7.1\. Device Connect Manager本体のインストール](#section7_1)
  * [7.2\. Deviceプラグインのインストール](#section7_2)
  * [7.3\. DeviceWebAPI Managerの起動](#section7_3)
+* [8\. 独自プロファイルの実装](#section8)
+ * [8.1\. Pressureプロファイルの実装](#section8_1)
+ * [8.2\. Ambientプロファイルの実装](#section8_2)
+
 
 ## <a name="section1">1.はじめに</a>
 Device Connectシステムは、マルチOS、マルチプラットフォームのランタイム環境上において、スマートデバイスと接続するためのAPI (RESTful) を提供します。
@@ -1177,7 +1181,7 @@ curl http://192.168.9.203:4035/gotapi//system/device/wakeup?pluginId=49dfcf44e3d
 <img src="DevicePluginManual/studio44.png" border="0" width="320" alt="" /></a>
 
 ## <a name="section8">8 独自プロファイルの実装</a>
-### <a name="section8_1">8.1 独自プロファイルの実装</a>
+### <a name="section8_1">8.1 Pressureプロファイルの実装</a>
 
 ServiceDiscoveryプロファイルとSystemプロファイルが作成できたので、ここからは、独自プロファイルの実装方法を解説します。
 
@@ -1565,61 +1569,166 @@ $ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=ice_id.49dfcf44e3d27b
 "version":"1.0.6"}
 ```
 
-## <a name="section9">9. APPENDIX</a>
-### <a name="section9_1">9.1 非同期の処理について</a>
-デバイスによっては、処理に時間のかかる命令が存在します。その場合は次のコーディングポリシーに従う：例えばプロファイルで実装するonGetReceive()でそういった命令を処理する場合には、別のスレッドで処理を行わせ最終的にレスポンスを返させる様にし、onGetReceive()ではfalseを返却して早々に処理を終えてください。
+***
 
-例えば、デバイスの検索に時間がかかる場合には、以下のサンプルのように別スレッドとして検索を行うこともできます。
-処理が完了した後に、明示的にsendBroadcastを行い、レスポンスを返却する必要があります。
+### <a name="section8_2">8.2 Ambientプロファイルの実装</a>
 
-ただし、Device Connect Managerも永遠にはレスポンスを待つことはしません。
-タイムアウトが存在し、その時間内に返却がない場合には、リクエストはエラーとして処理されてしまいます。
-
-現実装では、30秒でタイムアウトするので、この時間内にレスポンスを返却しなければなりません。
-
-ExampleServiceDiscoveryProfile.java
+それでは、続いてAmbientプロファイルを独自に実装してみます。Ambientは、スマフォ搭載の照度センサーの値を取得します。
+照度センサーの値は、明るさに応じて変化するので、イベント処理を実装し、値を返します。
 
 ```java
-/** サンプルのサービスID. */
-private static final String SERVICE_ID = "example_service_id";
+package com.mycompany.devicepluginsample1;
 
-/** サンプルのデバイス名. */
-private static final String DEVICE_NAME = "Device Plugin Sample1";
+import android.content.Context;
+import android.content.Intent;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.util.Log;
 
-/**
- * Service Discoveryプロファイル.
- * [/servicediscovery]に対応するメソッド.
- * @param request リクエスト
- * @param response レスポンス
- * @return 即座に返却する場合はtrue, 非同期に返却する場合はfalse
- */
- @Override
- public boolean onGetServices(final Intent request, final Intent response) {
+import org.deviceconnect.android.event.Event;
+import org.deviceconnect.android.event.EventError;
+import org.deviceconnect.android.event.EventManager;
+import org.deviceconnect.android.message.MessageUtils;
+import org.deviceconnect.android.profile.DConnectProfile;
+import org.deviceconnect.message.DConnectMessage;
 
-   new Thread(new Runnable() {
-     @Override
-     public void run() {
-       List<Bundle> services = new ArrayList<Bundle>();
-       Bundle service = new Bundle();
-       setId(service, SERVICE_ID);
-       setName(service, DEVICE_NAME);
-       setType(service, NetworkType.WIFI);
-       setOnline(service, true);
-       services.add(service);
-       setServices(response, services.toArray(new Bundle[services.size()]));
-       setResult(response, IntentDConnectMessage.RESULT_OK);
-       getContext().sendBroadcast(response);
-     }
-   }).start();
-   return false;
+import java.util.List;
+
+public class ExampleAmbientProfile extends DConnectProfile {
+
+    /**
+     * profile name: {@value} .
+     */
+    public  final static String PROFILE_NAME = "ambient";
+
+
+    private final static String TAG = "DEVICE PLUGIN EXAMPLE";
+
+    /** SensorManagerのインスタンス. */
+    private SensorManager mSensorManager = null;
+
+    @Override
+    public String getProfileName() {
+        return PROFILE_NAME;
+    }
+
+    @Override
+    protected boolean onGetRequest(final Intent request, final Intent response) {
+
+        List<Sensor> sensors;
+        final SensorEventListener l = new SensorEventListener() {
+
+            @Override
+            public void onSensorChanged(final SensorEvent event) {
+                if (event.sensor.getType() == Sensor.TYPE_LIGHT) {
+
+                    response.putExtra("ambient", event.values[0]);
+                    setResult(response, DConnectMessage.RESULT_OK);
+                    ExampleDeviceService service = (ExampleDeviceService) getContext();
+                    service.sendResponse(response);
+                    mSensorManager.unregisterListener(this);
+                }
+            }
+
+            @Override
+            public void onAccuracyChanged(final Sensor sensor, final int accuracy) {
+                // No operation
+            }
+        };
+
+        mSensorManager =  (SensorManager)getContext().getSystemService(Context.SENSOR_SERVICE);
+        sensors = mSensorManager.getSensorList(Sensor.TYPE_LIGHT);
+
+        if (sensors.size() > 0) {
+            Sensor sensor = sensors.get(0);
+            mSensorManager.registerListener(l, sensor, SensorManager.SENSOR_DELAY_FASTEST);
+            return false;
+        } else {
+            MessageUtils.setNotSupportAttributeError(response);
+            return true;
+        }
+    }
+
+    @Override
+    protected boolean onPostRequest(final Intent request, final Intent response) {
+
+        return true;
+    }
+
+    @Override
+    protected boolean onPutRequest(final Intent request, final Intent response) {
+
+        final String serviceId = getServiceID(request);
+        Log.i(TAG,"PUT!!!!");
+        EventError error = EventManager.INSTANCE.addEvent(request);
+        if (error == EventError.NONE) {
+            setResult(response, DConnectMessage.RESULT_OK);
+
+            setResult(response, DConnectMessage.RESULT_OK);
+            List<Sensor> sensors;
+            final SensorEventListener l = new SensorEventListener() {
+
+                @Override
+                public void onSensorChanged(final SensorEvent event) {
+                    if (event.sensor.getType() == Sensor.TYPE_LIGHT) {
+
+                        ExampleDeviceService service = (ExampleDeviceService) getContext();
+                        List<Event> events = EventManager.INSTANCE.getEventList(serviceId,
+                                getProfileName(), null, null);
+                        synchronized (events) {
+                            for (Event mEvent : events) {
+                                Intent intent = EventManager.createEventMessage(mEvent);
+                                intent.putExtra("ambient", event.values[0]);
+                                service.sendEvent(intent, mEvent.getAccessToken());
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                public void onAccuracyChanged(final Sensor sensor, final int accuracy) {
+                    // No operation
+                }
+            };
+
+            mSensorManager =  (SensorManager)getContext().getSystemService(Context.SENSOR_SERVICE);
+            sensors = mSensorManager.getSensorList(Sensor.TYPE_LIGHT);
+
+            if (sensors.size() > 0) {
+                Sensor sensor = sensors.get(0);
+                mSensorManager.registerListener(l, sensor, SensorManager.SENSOR_DELAY_FASTEST);
+            } else {
+                MessageUtils.setNotSupportAttributeError(response);
+            }
+
+
+        } else {
+            MessageUtils.setUnknownError(response);
+        }
+        return true;
+    }
+
+    @Override
+    protected boolean onDeleteRequest(final Intent request, final Intent response) {
+
+        EventError error = EventManager.INSTANCE.removeEvent(request);
+        if (error == EventError.NONE) {
+        } else if (error == EventError.INVALID_PARAMETER) {
+            MessageUtils.setInvalidRequestParameterError(response);
+        } else if (error == EventError.FAILED) {
+            MessageUtils.setUnknownError(response, "Failed to delete event.");
+        } else if (error == EventError.NOT_FOUND) {
+            MessageUtils.setUnknownError(response, "Not found event.");
+        } else {
+            MessageUtils.setUnknownError(response);
+        }
+        return true;
+    }
 }
 ```
 
-
-### <a name="section5_2">5.2 イベント処理について</a>
-デバイスからアプリに対してイベントを通知したい場合に、イベント処理を実装することで送信することができます。
-
-代表的なイベントとしては、加速度センサーなどがあります。
 
 <a href="DevicePluginManual/studio82.png" target="_blank">
 <img src="DevicePluginManual/studio82.png" border="0"
