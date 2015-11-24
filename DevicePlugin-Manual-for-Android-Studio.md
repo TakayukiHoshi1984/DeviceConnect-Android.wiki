@@ -1141,35 +1141,41 @@ curl http://192.168.9.203:4035/gotapi/system?serviceId=example_service_id.49dfcf
 
 返り値
 ```
-{"supports":["system","files","availability","authorization","servicediscovery"],"result":0,"plugins":[{"supports":["servicediscovery","system","serviceinformation"],"id":"49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org","name":"DevicePluginSample1","packageName":"com.mycompany.devicepluginsample1"}
+{"supports":["system","files","availability","authorization","servicediscovery"],
+"result":0,
+"plugins":[
+    {"supports":["servicediscovery","system","serviceinformation"],
+    "id":"49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org",
+    "name":"DevicePluginSample1",
+    "packageName":"com.mycompany.devicepluginsample1"
+}
 ```
 
-<a href="DevicePluginManual/studio44_1.png" target="_blank">
-<img src="DevicePluginManual/studio44_1.png" border="0"
- width="320" alt="" /></a><br>
+ここで取れるIDがPluginIDになります。PluginIDとServiceIDが存在している理由としては、1つのDeviceプラグインが複数のServiceを保持している可能性があるためです。
 
-ここまで実装する事によって、デバイスプラグインがサポートしているProfileの一覧が以下のように表示されます。<br>
+| 種類 | 値 |
+| -- | -- |
+| PluginID | 49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org | 
+| ServiceID | example_service_id.49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org |
 
-<a href="DevicePluginManual/studio44_2.png" target="_blank">
-<img src="DevicePluginManual/studio44_2.png" border="0"
- width="320" alt="" /></a>
+ServiceIDは、PluginIDにDeviceプラグインでしていしたIDが追加されたものになります。
 
-### <a name="section4_3">4.3 設定画面の起動
-デバイスプラグインの設定画面を起動するには、/systemで取得できるid(pluginId)を/system/device/wakeup?pluginId=~により開くことができる。<br>
+Systemプロファイルを用いて設定画面を表示
 
-<a href="DevicePluginManual/studio79.png" target="_blank">
-<img src="DevicePluginManual/studio79.png" border="0"
- width="320" alt="" /></a><br>
+```
+curl http://192.168.9.203:4035/gotapi//system/device/wakeup?pluginId=49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org
+```
 
-pluginIdというパラメータで/systemで取得したidを設定する。<br>
-  <a href="DevicePluginManual/studio80.png" target="_blank">
-<img src="DevicePluginManual/studio80.png" border="0"
- width="320" alt="" /></a><br>
+返り値
+```
+{"result":0}
+```
 
- 以下のような画面が起動する。<br>
- <a href="DevicePluginManual/studio81.png" target="_blank">
-<img src="DevicePluginManual/studio81.png" border="0"
- width="320" alt="" /></a><br>
+設定画面が表示されます。
+
+<a href="DevicePluginManual/studio44.png" target="_blank">
+<img src="DevicePluginManual/studio44.png" border="0" width="320" alt="" /></a>
+
 
 ## <a name="section5">5. APPENDIX
 ### <a name="section5_1">5.1 非同期の処理について
