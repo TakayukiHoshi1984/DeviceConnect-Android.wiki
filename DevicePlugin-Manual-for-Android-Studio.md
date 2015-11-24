@@ -52,11 +52,11 @@ Device Connectシステムは、マルチOS、マルチプラットフォーム�
 2つのプロファイルを組み込んだデバイスプラグンを完成させるには、以下の4つのコードを作成する必要があります。
 
 |ソースコード名|役割|
-|:-|:-|
-| ExampleDeviceServiceProvider.java | RESTfulで送られてくる命令をDevice Connect経由で受け取るBroadcast Receiver |
-| ExampleDeviceService.java | 受け取った命令の処理を行うService |
-| ExampleServiceDiscoveryProfile.java | ServiceDeiscorveryプロファイルの処理 |
-| ExampleSystemProfile.java | Systemプロファイルの処理 |
+|:--|:--|
+|ExampleDeviceServiceProvider.java|RESTfulで送られてくる命令をDevice Connect経由で受け取るBroadcast Receiver|
+|ExampleDeviceService.java|受け取った命令の処理を行うService|
+|ExampleServiceDiscoveryProfile.java|ServiceDeiscorveryプロファイルの処理|
+|ExampleSystemProfile.java|Systemプロファイルの処理|
 
 ### <a name="section1_2">1.2 Device Connectとの連携</a>
 Android版のデバイスプラグインとDevice Connect Managerとは、Intentを通して連携します。Intentは、デバイスプラグインのBroadcast Receiverが取得し、Serviceに受け渡します。Serviceから、各種Profileの処理を呼び出し、Intentで指示のあった処理をおこない、Device Connect Managerに結果を返信します。
@@ -114,7 +114,7 @@ Application Name, Project Name, Package Nameを入力します。
 Device Connect　Deviceプラグインアプリの開発には、dConnectDevicePluginSDKとdConnectSDKForAndroidの2つが必要です。
 
 |ソースコード名|役割|
-|:-|:-|
+|:--|:--|
 | dConnectSDKForAndroid| Device ConnectのRESTFulの処理を提供するAPI群  |
 | dConnectDevicePluginSDK| Device Connect本体とのやりとりをおこなうAPI群 |
  
