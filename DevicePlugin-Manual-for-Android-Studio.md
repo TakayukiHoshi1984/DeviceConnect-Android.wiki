@@ -1111,7 +1111,7 @@ $ curl http://192.168.9.203:4035/gotapi/servicediscovery
 
 それでは、今回作成したServiceInformationプロファイルと、Systemプロファイルにアクセスします。
 
-ServiceInfomationプロファイルへの接続
+ServiceInformationプロファイルへの接続
 
 ```
 $ curl http://192.168.9.203:4035/gotapi/serviceinformation?serviceId=example_service_id.49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org
@@ -1179,6 +1179,216 @@ curl http://192.168.9.203:4035/gotapi//system/device/wakeup?pluginId=49dfcf44e3d
 ## <a name="section8">8 独自プロファイルの実装</a>
 ### <a name="section8_1">8.1 独自プロファイルの実装</a>
 
+ServiceDiscoveryプロファイルとSystemプロファイルが作成できたので、ここからは、独自プロファイルの実装方法を解説します。
+
+独自プロファイルは、DConnectProfileを継承する事で開発する事が可能です。`ExamplePressureProfile.java`を作成します。
+
+
+`ExamplePressureProfile.java` 
+
+```java
+package com.mycompany.devicepluginsample1;
+
+import android.content.Intent;
+import android.util.Log;
+import org.deviceconnect.android.profile.DConnectProfile;
+import org.deviceconnect.message.DConnectMessage;
+
+public class ExamplePressureProfile extends DConnectProfile {
+
+    /**
+     * profile name: {@value} .
+     */
+    public  final static String PROFILE_NAME = "pressure";
+
+
+    private final static String TAG = "DEVICE PLUGIN EXAMPLE";
+
+    @Override
+    public String getProfileName() {
+        return PROFILE_NAME;
+    }
+
+    @Override
+    protected boolean onGetRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "GET:interface:" + mInterface);
+        Log.i(TAG, "GET:attribute:" + mAttribute);
+        Log.i(TAG, "GET:serviceId:" + mServiceId);
+        Log.i(TAG, "GET:param1:" + mParam1);
+        Log.i(TAG, "GET:param2:" + mParam2);
+
+        setResult(response, DConnectMessage.RESULT_OK);
+        return true;
+    }
+
+    @Override
+    protected boolean onPostRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "POST:interface:" + mInterface);
+        Log.i(TAG, "POST:attribute:" + mAttribute);
+        Log.i(TAG, "POST:serviceId:" + mServiceId);
+        Log.i(TAG, "POST:param1:" + mParam1);
+        Log.i(TAG, "POST:param2:" + mParam2);
+
+        return true;
+    }
+
+    @Override
+    protected boolean onPutRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "PUT:interface:" + mInterface);
+        Log.i(TAG, "PUT:attribute:" + mAttribute);
+        Log.i(TAG, "PUT:serviceId:" + mServiceId);
+        Log.i(TAG, "PUT:param1:" + mParam1);
+        Log.i(TAG, "PUT:param2:" + mParam2);
+
+        return true;
+    }
+
+    @Override
+    protected boolean onDeleteRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "DELETE:interface:" + mInterface);
+        Log.i(TAG, "DELETE:attribute:" + mAttribute);
+        Log.i(TAG, "DELETE:serviceId:" + mServiceId);
+        Log.i(TAG, "DELETE:param1:" + mParam1);
+        Log.i(TAG, "DELETE:param2:" + mParam2);
+
+        return true;
+    }
+}
+```
+作成したプロファイルは、Device Connect Managerからも認識できるようにするために、DConnectMessageServiceを継承した`ExampleDeviceService.java`でaddProfile()で登録し、deviceplugin.xmlにプロファイル名を追記します。
+
+`ExampleDeviceService.java` 
+
+```java
+package com.mycompany.devicepluginsample1;
+
+import org.deviceconnect.android.message.DConnectMessageService;
+import org.deviceconnect.android.profile.ServiceDiscoveryProfile;
+import org.deviceconnect.android.profile.ServiceInformationProfile;
+import org.deviceconnect.android.profile.SystemProfile;
+
+/**
+ * サンプルのdConnectメッセージサービス実装クラス.
+ * @author docomo
+ */
+public class ExampleDeviceService extends DConnectMessageService {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        //ここで、DConnectMessageServiceProviderにプロファイルを追加
+        addProfile(new ExampleServiceDiscoveryProfile(this));
+        addProfile(new ExampleSystemProfile());
+        addProfile(new ExamplePressureProfile());
+    }
+
+    @Override
+    protected SystemProfile getSystemProfile() {
+        return new ExampleSystemProfile();
+    }
+
+    @Override
+    protected ServiceInformationProfile getServiceInformationProfile() {
+        return new ServiceInformationProfile(this){};
+    }
+
+    @Override
+    protected ServiceDiscoveryProfile getServiceDiscoveryProfile() {
+        return new ExampleServiceDiscoveryProfile(this);
+    }
+
+}
+```
+
+`res/xml/deviceplugin.xml`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<deviceplugin-provider xmlns:android="http://schemas.android.com/apk/res/android">
+    <profile name="servicediscovery" />
+    <profile name="system" />
+    <profile name="pressure" />
+</deviceplugin-provider>
+```
+
+DeviceWebAPI Managerがインストールされている実機にインストールします。デバイスプラグイン管理>DevicePluginSample1 を選択し、pressureがプロファイルとして追加されれば、これで、RESTFulでDeviceプラグインのpressureがよびだせるようになります。
+
+<a href="DevicePluginManual/studio41.png" target="_blank">
+<img src="DevicePluginManual/studio41.png" border="0" width="320" alt="" /></a>
+
+ <a href="DevicePluginManual/studio42.png" target="_blank">
+<img src="DevicePluginManual/studio42.png" border="0" width="320" alt="" /></a>
+
+<a href="DevicePluginManual/studio51.png" target="_blank">
+<img src="DevicePluginManual/studio51.png" border="0" width="320" alt="" /></a>
+
+それでは、早速アクセスしてみます。まず、servicediscoveryで`serviceId`を取得します。
+
+```
+$ curl http://192.168.9.203:4035/gotapi/servicediscovery
+```
+
+返り値
+```
+{"result":0,
+"product":"Device Web API Manager",
+"version":"1.0.6",
+"services":[
+{"online":true,
+"id":"example_service_id.49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org",
+"name":"Example Device",
+"type":"WiFi"}
+]
+}
+```
+
+`serviceId`を用いて、pressureにアクセスします。
+
+```
+curl http://192.168.9.203:4035/gotapi/pressure?serviceId=example_service_id.49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org
+```
+
+返り値
+```
+{
+"pressure":999,
+"method":"get",
+"result":0,
+"product":"Device Web API Manager",
+"version":"1.0.6"
+}
+```
 
 
 
