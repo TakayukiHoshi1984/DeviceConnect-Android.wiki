@@ -1176,6 +1176,11 @@ curl http://192.168.9.203:4035/gotapi//system/device/wakeup?pluginId=49dfcf44e3d
 <a href="DevicePluginManual/studio44.png" target="_blank">
 <img src="DevicePluginManual/studio44.png" border="0" width="320" alt="" /></a>
 
+## <a name="section8">8 独自プロファイルの実装</a>
+### <a name="section8_1">8.1 独自プロファイルの実装</a>
+
+
+
 
 ## <a name="section5">5. APPENDIX
 ### <a name="section5_1">5.1 非同期の処理について
