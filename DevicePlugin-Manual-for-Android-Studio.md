@@ -1392,8 +1392,8 @@ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=example_service_id.49df
 
 
 
-## <a name="section5">5. APPENDIX
-### <a name="section5_1">5.1 非同期の処理について
+## <a name="section9">9. APPENDIX</a>
+### <a name="section9_1">9.1 非同期の処理について</a>
 デバイスによっては、処理に時間のかかる命令が存在します。その場合は次のコーディングポリシーに従う：例えばプロファイルで実装するonGetReceive()でそういった命令を処理する場合には、別のスレッドで処理を行わせ最終的にレスポンスを返させる様にし、onGetReceive()ではfalseを返却して早々に処理を終えてください。
 
 例えば、デバイスの検索に時間がかかる場合には、以下のサンプルのように別スレッドとして検索を行うこともできます。
