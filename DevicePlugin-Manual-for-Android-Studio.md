@@ -1390,6 +1390,178 @@ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=example_service_id.49df
 }
 ```
 
+それでは、実際の気圧の値を取得し、値を返すプログラムを組み込みます。
+
+`ExamplePressureProfile.java`
+
+```
+package com.mycompany.devicepluginsample1;
+
+import android.content.Context;
+import android.content.Intent;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.util.Log;
+
+import org.deviceconnect.android.message.MessageUtils;
+import org.deviceconnect.android.profile.DConnectProfile;
+import org.deviceconnect.message.DConnectMessage;
+
+import java.util.List;
+
+public class ExamplePressureProfile extends DConnectProfile {
+
+    /**
+     * profile name: {@value} .
+     */
+    public  final static String PROFILE_NAME = "pressure";
+
+
+    private final static String TAG = "DEVICE PLUGIN EXAMPLE";
+
+    /** SensorManagerのインスタンス. */
+    private SensorManager mSensorManager = null;
+
+    @Override
+    public String getProfileName() {
+        return PROFILE_NAME;
+    }
+
+    @Override
+    protected boolean onGetRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "GET:interface:" + mInterface);
+        Log.i(TAG, "GET:attribute:" + mAttribute);
+        Log.i(TAG, "GET:serviceId:" + mServiceId);
+        Log.i(TAG, "GET:param1:" + mParam1);
+        Log.i(TAG, "GET:param2:" + mParam2);
+
+        List<Sensor> sensors;
+        final SensorEventListener l = new SensorEventListener() {
+
+            @Override
+            public void onSensorChanged(final SensorEvent event) {
+                if (event.sensor.getType() == Sensor.TYPE_PRESSURE) {
+
+                    response.putExtra("pressure", event.values[0]);
+                    setResult(response, DConnectMessage.RESULT_OK);
+                    ExampleDeviceService service = (ExampleDeviceService) getContext();
+                    service.sendResponse(response);
+                    mSensorManager.unregisterListener(this);
+                }
+            }
+
+            @Override
+            public void onAccuracyChanged(final Sensor sensor, final int accuracy) {
+                // No operation
+            }
+        };
+
+        mSensorManager =  (SensorManager)getContext().getSystemService(Context.SENSOR_SERVICE);
+        sensors = mSensorManager.getSensorList(Sensor.TYPE_PRESSURE);
+
+        if (sensors.size() > 0) {
+            Sensor sensor = sensors.get(0);
+            mSensorManager.registerListener(l, sensor, SensorManager.SENSOR_DELAY_FASTEST);
+            return false;
+        } else {
+            MessageUtils.setNotSupportAttributeError(response);
+            return true;
+        }
+    }
+
+    @Override
+    protected boolean onPostRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "POST:interface:" + mInterface);
+        Log.i(TAG, "POST:attribute:" + mAttribute);
+        Log.i(TAG, "POST:serviceId:" + mServiceId);
+        Log.i(TAG, "POST:param1:" + mParam1);
+        Log.i(TAG, "POST:param2:" + mParam2);
+
+        response.putExtra("pressure", 999);
+        response.putExtra("method", "post");
+
+        return true;
+    }
+
+    @Override
+    protected boolean onPutRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "PUT:interface:" + mInterface);
+        Log.i(TAG, "PUT:attribute:" + mAttribute);
+        Log.i(TAG, "PUT:serviceId:" + mServiceId);
+        Log.i(TAG, "PUT:param1:" + mParam1);
+        Log.i(TAG, "PUT:param2:" + mParam2);
+
+        response.putExtra("pressure", 999);
+        response.putExtra("method", "put");
+
+        setResult(response, DConnectMessage.RESULT_OK);
+
+        return true;
+    }
+
+    @Override
+    protected boolean onDeleteRequest(final Intent request, final Intent response) {
+
+        String mInterface = getInterface(request);
+        String mAttribute = getAttribute(request);
+        String mServiceId = getServiceID(request);
+
+        String mParam1 = request.getStringExtra("param1");
+        String mParam2 = request.getStringExtra("param2");
+
+        Log.i(TAG, "DELETE:interface:" + mInterface);
+        Log.i(TAG, "DELETE:attribute:" + mAttribute);
+        Log.i(TAG, "DELETE:serviceId:" + mServiceId);
+        Log.i(TAG, "DELETE:param1:" + mParam1);
+        Log.i(TAG, "DELETE:param2:" + mParam2);
+
+        response.putExtra("pressure", 999);
+        response.putExtra("method", "delete");
+
+        setResult(response, DConnectMessage.RESULT_OK);
+
+        return true;
+    }
+}
+```
+
+```
+$ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=ice_id.49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org
+```
+
+返り値
+```
+{"pressure":996.6821899414063,
+"result":0,
+"product":"Device Web API Manager",
+"version":"1.0.6"}
+```
 
 
 ## <a name="section9">9. APPENDIX</a>
