@@ -256,4 +256,5 @@ Importが終わったら、このようなウィンドウが表示されます�
 
 ## <a name="section2.3">2.3 dConnectWearWatchのBuild手順<br>
  dConnectDeviceWearは、AndroidWearを操作するためのアプリとしてdConnectWearWatchというアプリをビルドし、AndroidWearにインストールする必要があります。<br>
-  dConnectWearWatchのBuild手順については、[こちら](https://github.com/DeviceConnect/DeviceConnect-Common/wiki/1.2.AndroidWear)を参照してください。
+  dConnectWearWatchのBuild手順については、[こちら](https://github.com/DeviceConnect/DeviceConnect-Common/wiki/1.2.AndroidWear)を参照してください。<br>
+<b>Android側とAndroidWear側のアプリは、それぞれ同じ証明書を使ったものでしか通信を行うことができません。</b>
