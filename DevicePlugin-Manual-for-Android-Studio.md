@@ -61,9 +61,8 @@ Device Connectシステムは、マルチOS、マルチプラットフォーム�
 |:--|:--|
 |ExampleDeviceServiceProvider.java|RESTfulで送られてくる命令をDevice Connect Manager経由で受け取るBroadcast Receiver。|
 |ExampleDeviceService.java|受け取った命令を解釈し、各プロファイルに配送する処理を行うService。|
-|ExampleServiceDiscoveryProfile.java|ServiceDeiscorveryプロファイルの処理。<br>接続しているデバイス一覧を返却します。|
-|ExampleServiceInformationProfile.java|ServiceInformationプロファイルの処理。<br>デバイスの情報を返却します。|
-|ExampleSystemProfile.java|Systemプロファイルの処理|
+|ExampleServiceDiscoveryProfile.java|ServiceDeiscorveryプロファイルの処理。接続しているデバイス一覧を返却します。|
+|ExampleSystemProfile.java|Systemプロファイルの処理。|
 
 ### <a name="section1_2">1.2 Device Connectとの連携</a>
 Android版のデバイスプラグインとDevice Connect Managerとは、Intentを通して連携します。Intentは、デバイスプラグインのBroadcast Receiverが取得し、Serviceに受け渡します。Serviceから、各種Profileの処理を呼び出し、Intentで指示のあった処理をおこない、Device Connect Managerに結果を返信します。
@@ -320,8 +319,8 @@ deviceplugin.xmlを開き、以下の記述を追加してください。
 deviceplugin.xmlには、デバイスプラグインで使用するプロファイルの一覧を指定します。
 ここに宣言されているプロファイル以外は使用することができないので、注意してください。
 
-次に、nameタグやdescriptionタグでは、プロファイルの名前や詳細説明を定義します。
-独自拡張プロファイルを追加した場合には、これらのタグの追加も行ってください。
+次に、nameタグやdescriptionタグなどの説明を行います。
+独自拡張プロファイルを追加した場合には、これらのタグの追加を行う必要があります。
 タグが無かった場合には、認証画面においてプロファイルの名前がそのまま表示されてしまい分かりづらくなります。
 
 独自拡張していないDevice Connectで定義されているプロファイルについては、システムがタイトルや詳細説明をもっているので、新たに定義する必要はありません。
@@ -352,6 +351,7 @@ deviceplugin.xmlには、デバイスプラグインで使用するプロファ�
 </deviceplugin-provider>
 ```
 ***
+
 ## <a name="section5">5. ExampleDeviceService.java</a>
 ### <a name="section5_1">5.1 ExampleDeviceService.javaの作成</a>
 ExampleDeviceService.javaは、DConnectMessageServiceを継承します。DConnectMessageServiceは、Device Connect Managerから送られてきたDConnectメッセージを処理するためのサービスです。
@@ -436,7 +436,7 @@ public class ExampleDeviceService extends DConnectMessageService {
 
 #### ファイルの作成
 
-ExampleDeviceService.javaを新規で作成します。
+ExampleDeviceService.javaを新規に作成します。
 
 <a href="DevicePluginManual/studio24.png" target="_blank">
     <img src="DevicePluginManual/studio24.png" border="0" width="679" alt="" />
@@ -462,7 +462,7 @@ ExampleDeviceService.javaを新規で作成します。
 ## <a name="section6">6. プロファイルの実装</a>
 ### <a name="section6_1">6.1 各プロファイルの実装</a>
 
-それでは、事前準備が整ったので、プロファイルの実装をおこいます。
+それでは、事前準備が整ったので、各プロファイルの実装を行います。
 
 <a href="DevicePluginManual/studio26.png" target="_blank">
     <img src="DevicePluginManual/studio26.png" border="0" width="800" alt="" />
@@ -502,8 +502,7 @@ ExampleDeviceService.javaを新規で作成します。
 
 ### <a name="section6_2">6.2 ServiceDiscoveryプロファイルの実装</a>
 ServiceDiscovery プロファイルは、Device Connect Managerにデバイスの有無を通知するためのプロファイルになります。
-このプロファイルが実装が必須のプロファイルになっています。
-このプロファイルが実装されていない場合、プラグインが起動しません。
+このプロファイルが実装が必須のプロファイルになっていますので、実装されていない場合、デバイスプラグインの起動時にエラーが発生します。
 
 <a href="DevicePluginManual/studio27.png" target="_blank">
     <img src="DevicePluginManual/studio27.png" border="0" width="800" alt="" />
@@ -575,10 +574,10 @@ public class ExampleServiceDiscoveryProfile extends ServiceDiscoveryProfile {
     <img src="DevicePluginManual/studio29.png" border="0" width="350" alt="" />
 </a>
 
-サービスIDは、デバイスプラグインの中でデバイスを識別・管理するためのIDとなります。
-このサンプルでは、IDを文字列「example_service_id」としているが実際のデバイスプラグインでは、デバイスを一意に識別できるようなIDを指定してください。
+サービスIDは、デバイスプラグインの中でデバイスを識別・管理するためのIDとなります。<br>
+このサンプルでは、IDを文字列「example_service_id」としていますが、実際のデバイスプラグインでは、デバイスを一意に識別できるようなIDを指定してください。
 
-DConnectMessageService#getServiceDiscoveryProfileを実装することで、作成したExampleServiceDiscoveryProfileがDConnectMessageServiceに追加されます。
+また、実装したクラスは、DConnectMessageService#getServiceDiscoveryProfileを実装することで、ConnectMessageServiceに追加されます。
 
 ```java
 public class ExampleDeviceService extends DConnectMessageService {
@@ -594,7 +593,9 @@ public class ExampleDeviceService extends DConnectMessageService {
 ### <a name="section6_3">6.3 ServiceInformationプロファイルの実装</a>
 ServiceInformationプロファイルでは、デバイスがサポートしているプロファイルの一覧やデバイスの情報をDevice Connect Managerに返却します。
 
-DConnectMessageService#getServiceInformationProfileを実装することで、作成したServiceInformationProfileがDConnectMessageServiceに追加されます。
+また、実装したクラスは、DConnectMessageService#getServiceInformationProfileを実装することで、DConnectMessageServiceに追加されます。
+
+特に追加の実装がなければ、このサンプルのように空実装でも問題はありません。
 
 ```java
 public class ExampleDeviceService extends DConnectMessageService {
@@ -616,7 +617,7 @@ Systemプロファイルでは、デバイスプラグインがサポートし�
 
 Systemプロファイルでは、SystemプロファイルのベースクラスであるSystemProfileを継承しています。そのため、多くの処理は、継承により実装済みです。今回は、設定画面の呼び出し用の処理のみ追記します。
 
-DConnectMessageService#getSystemProfileを実装することで、作成したExampleSystemProfileがDConnectMessageServiceに追加されます。
+また、実装したクラスは、DConnectMessageService#getSystemProfileを実装することで、DConnectMessageServiceに追加されます。
 
 ```java
 public class ExampleDeviceService extends DConnectMessageService {
@@ -645,7 +646,6 @@ import org.deviceconnect.android.profile.SystemProfile;
 
 /**
  * System プロファイル実装クラス.
- *
  * @author docomo
  */
 public class ExampleSystemProfile extends SystemProfile {
@@ -668,22 +668,24 @@ public class ExampleSystemProfile extends SystemProfile {
 
 そのプロファイルを返却する処理はベースクラスであるSystemProfileクラスが行うため、このクラスではコンストラクタを用意する以外、特にすることはありません。
 なお、DConnectMessageServiceはDConnectProfileProviderのインタフェースを実装しています。
-getSettingActivity()のSettingActivityクラスは、この時点でエラーが出るが、のちの章で作成するためそのままとしておきます。
+getSettingActivity()のSettingActivityクラスは、この時点でエラーが出るが、次の章で作成するためそのままとしておきます。
 
 ### <a name="section6_4">6.4 Systemプロファイルから呼び出される設定画面の作成</a>
-デバイスプラグインでは、機器との設定は、別途設定画面でおこなうルールになっています。
-ここでは、設定画面を簡単に生成するサンプルの作成方法について説明します。設定画面は、Systemプロファイルで、`SettingActivity.java`を記載しているので、実装をおこないます。また、設定画面ではFragmentを用いますので、同時に`MyFragment.java`も生成します。
+デバイスプラグインでは、各機器との接続設定などを設定画面で行うルールになっています。
+
+ここでは、設定画面を簡単に生成するサンプルの作成方法について説明します。<br>
+設定画面は、ExampleSystemProfile#getSettingPageActivityで、`SettingActivity.java`を返却していますので、その実装を行います。また、設定画面ではFragmentを用いますので、同時に`MyFragment.java`も生成します。
 
 <a href="DevicePluginManual/studio33.png" target="_blank">
   <img src="DevicePluginManual/studio33.png" border="0" width="400" alt="" />
 </a>
 
-`SettingActivity.java`では、DConnectSettingPageFragmentActivityというクラスを継承し、実装しなければいけないメソッドを実装します。
+`SettingActivity.java`では、DConnectSettingPageFragmentActivityというクラスを継承し、実装しなければいけないメソッドを実装します。<br>
 `SettingActivity.java`では、以下の記述をしてください。
 
 - getPageCount()
     - 作成する設定画面のページ数を指定します。
-- createPage()
+- createPage(int position)
     - 表示するFragmentを設定します。
     - positionには現在表示しているページ数が渡されてくるため、それをBundleなどによってFragmentへ渡します。
 
@@ -817,7 +819,7 @@ public class MyFragment extends Fragment {
 ```
 
 ### <a name="section6_5">6.5 プロファイルの追加</a>
-デバイスプラグインにプラグインを追加した場合、ExampleDeviceService.javaで、DConnectMessageServiceProvider#addProfile(DConnectProfile)でプロファイルを追加します。
+デバイスプラグインにプロファイルを追加したい場合、ExampleDeviceService.javaで、DConnectMessageServiceProvider#addProfile(DConnectProfile)でプロファイルを追加します。
 
 必須プロファイルである ServiceDiscoveryProfile、ServiceInformationProfile、SystemProfileは、addProfileではなく、getServiceDiscoveryProfile、getServieInformationProfile、getSystemProfileを実装することで追加することができます。
 これらを実装しないとDConnectMessageServiceは動作しませんので、ご注意ください。
@@ -874,19 +876,19 @@ public class ExampleDeviceService extends DConnectMessageService {
 |<a href="DevicePluginManual/studio35.png" target="_blank"><img src="DevicePluginManual/studio35.png" border="0" width="150" alt="" /></a>|[Device Web API Manager](https://play.google.com/store/apps/details?id=org.deviceconnect.android.manager)|
 
 <a href="DevicePluginManual/studio36.png" target="_blank">
-    <img src="DevicePluginManual/studio36.png" border="0"width="320" alt="" />
+    <img src="DevicePluginManual/studio36.png" border="0"width="240" alt="" />
 </a>
 
 DeviceWebAPI Managerを起動します。
 
 <a href="DevicePluginManual/studio37.png" target="_blank">
-    <img src="DevicePluginManual/studio37.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio37.png" border="0" width="240" alt="" />
 </a>
 
  デバイスプラグイン管理を選択し、デバイスプラグイン一覧の中には、まだ何もプラグインが入っていないことを確認します。
 
 <a href="DevicePluginManual/studio38.png" target="_blank">
-    <img src="DevicePluginManual/studio38.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio38.png" border="0" width="240" alt="" />
 </a>
 
 ### <a name="section7_2">7.2 Deviceプラグインのインストール</a>
@@ -898,25 +900,25 @@ DeviceWebAPI Managerがインストールされている端末に、作成した
 </a>
 
 <a href="DevicePluginManual/studio40.png" target="_blank">
-    <img src="DevicePluginManual/studio40.png" border="0" width="600" alt="" />
+    <img src="DevicePluginManual/studio40.png" border="0" width="400" alt="" />
 </a>
 
 インストールが完了すると、Deviceプラグインは自動的にDeviceWebAPI Managerのプラグインとして自動認識されます。
 
 <a href="DevicePluginManual/studio41.png" target="_blank">
-    <img src="DevicePluginManual/studio41.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio41.png" border="0" width="240" alt="" />
 </a>
 
 <a href="DevicePluginManual/studio42.png" target="_blank">
-    <img src="DevicePluginManual/studio42.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio42.png" border="0" width="240" alt="" />
 </a>
 
 <a href="DevicePluginManual/studio43.png" target="_blank">
-    <img src="DevicePluginManual/studio43.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio43.png" border="0" width="240" alt="" />
 </a>
 
 <a href="DevicePluginManual/studio44.png" target="_blank">
-    <img src="DevicePluginManual/studio44.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio44.png" border="0" width="240" alt="" />
 </a>
 
 ### <a name="section7_3">7.3 DeviceWebAPI Managerの起動</a>
@@ -932,34 +934,41 @@ DeviceWebAPI Managerがインストールされている端末に、作成した
 * LocalOAuthの認証: 無効
 * Originの有効化: 無効
 
-DeviceWebAPIを起動し、Managerをオフにします。
+DeviceWebAPIを起動し、Managerをオフにします。<br>
+Managerがオンの場合には、設定を変更できません。
 
 <a href="DevicePluginManual/studio45.png" target="_blank">
-    <img src="DevicePluginManual/studio45.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio45.png" border="0" width="240" alt="" />
 </a>
 
-設定、HostにIPアドレスが割り振られている事を確認します。開発用のPCと同一ネットワークで、IPアドレスベースで接続できる環境である事を確認します。
+設定、HostにIPアドレスが割り振られている事を確認します。<br>
+開発用のPCと同一ネットワークで、IPアドレスベースで接続できる環境である事を確認します。
 
 <a href="DevicePluginManual/studio46.png" target="_blank">
-    <img src="DevicePluginManual/studio46.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio46.png" border="0" width="240" alt="" />
 </a>
 
-`外部IPを許可`を有効にします。
+`外部IPを許可`を有効にします。<br>
+この外部IPを許可を有効にしますと、同じLAN内から、DeviceWebAPI Managerにアクセスすることができるようになります。<br>
+この許可がない場合には、同じ端末内からしかアクセスすることができません。<br>
+また、この設定はデフォルトでは無効になっています。
 
 <a href="DevicePluginManual/studio47.png" target="_blank">
-    <img src="DevicePluginManual/studio47.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio47.png" border="0" width="240" alt="" />
 </a>
 
-`Local OAuth`と`Origin有効化`を無効にします。
+`Local OAuth`と`Origin有効化`を無効にします。<br>
+ユーザ認可を無効にしますので、ユーザの許可なくDeviceWebAPI Managerにアクセスすることができるようになります。<br>
+また、この設定はデフォルトでは有効になっています。
 
 <a href="DevicePluginManual/studio48.png" target="_blank">
-    <img src="DevicePluginManual/studio48.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio48.png" border="0" width="240" alt="" />
 </a>
 
 Managerをオンにします。
 
 <a href="DevicePluginManual/studio49.png" target="_blank">
-    <img src="DevicePluginManual/studio49.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio49.png" border="0" width="240" alt="" />
 </a>
 
 ### <a name="section7_4">7.4 RESTfulでの確認</a>
@@ -984,7 +993,7 @@ $ curl http://192.168.9.203:4035/gotapi/availability
 
 もし、返り値がJSONで返ってこないこない場合は、Managerへの接続に失敗している可能性があります。Managerがオンになっているか、DeviceWebAPI Managerのインストールされている端末と開発用PCが同一ネットワークにあるかを確認します。
 
-次は、利用できるService一覧を表示しましす。
+次は、利用できるサービス一覧を表示しましす。
 
 ```
 $ curl http://192.168.9.203:4035/gotapi/servicediscovery
@@ -1022,7 +1031,7 @@ $ curl http://192.168.9.203:4035/gotapi/serviceinformation?serviceId=example_ser
 デバイスプラグインの安全性を確認する認証画面がでますので、同意するを押してください。それによって、/serviceinformationが実行されます。<br>
 
 <a href="DevicePluginManual/studio50.png" target="_blank">
-    <img src="DevicePluginManual/studio50.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio50.png" border="0" width="240" alt="" />
 </a>
 
 `返り値`
@@ -1088,14 +1097,15 @@ curl http://192.168.9.203:4035/gotapi//system/device/wakeup?pluginId=49dfcf44e3d
 設定画面が表示されます。
 
 <a href="DevicePluginManual/studio44.png" target="_blank">
-<img src="DevicePluginManual/studio44.png" border="0" width="320" alt="" /></a>
+    <img src="DevicePluginManual/studio44.png" border="0" width="240" alt="" />
+</a>
 
 ## <a name="section8">8 独自プロファイルの実装</a>
 ### <a name="section8_1">8.1 Pressureプロファイルの実装</a>
 
-ServiceDiscoveryプロファイルとSystemプロファイルが作成できたので、ここからは、独自プロファイルの実装方法を解説します。
-
-独自プロファイルは、DConnectProfileを継承する事で開発する事が可能です。`ExamplePressureProfile.java`を作成します。
+ServiceDiscoveryプロファイルとSystemプロファイルが作成できたので、ここからは、独自プロファイルの実装方法を解説します。<br>
+独自プロファイルは、DConnectProfileを継承する事で開発する事が可能です。<br>
+ここでは、`ExamplePressureProfile.java`を作成します。
 
 #### サンプルコード
 
@@ -1201,6 +1211,10 @@ public class ExamplePressureProfile extends DConnectProfile {
     }
 }
 ```
+
+`setResult(response, DConnectMessage.RESULT_OK);`を設定することで、リクエストの成功を設定します。この設定を行わない場合には失敗が返却されますので、ご注意ください。
+また、各エラーコードを返却する場合には、簡易的に設定できるうようにMessageUtilsクラスが用意してありますので、そちらを使用してください。
+
 作成したプロファイルは、Device Connect Managerからも認識できるようにするために、DConnectMessageServiceを継承した`ExampleDeviceService.java`でaddProfile()で登録し、deviceplugin.xmlにプロファイル名を追記します。
 
 `ExampleDeviceService.java` 
@@ -1221,7 +1235,7 @@ public class ExampleDeviceService extends DConnectMessageService {
     @Override
     public void onCreate() {
         super.onCreate();
-        // ここで、DConnectMessageServiceにプロファイルを追加します
+        // ここで、DConnectMessageServiceにPressureプロファイルを追加します
         addProfile(new ExamplePressureProfile());
     }
 
@@ -1258,15 +1272,15 @@ public class ExampleDeviceService extends DConnectMessageService {
 DeviceWebAPI Managerがインストールされている実機にインストールします。デバイスプラグイン管理>DevicePluginSample1 を選択し、pressureがプロファイルとして追加されれば、これで、RESTFulでDeviceプラグインのpressureがよびだせるようになります。
 
 <a href="DevicePluginManual/studio41.png" target="_blank">
-   <img src="DevicePluginManual/studio41.png" border="0" width="320" alt="" />
+   <img src="DevicePluginManual/studio41.png" border="0" width="240" alt="" />
 </a>
 
 <a href="DevicePluginManual/studio42.png" target="_blank">
-    <img src="DevicePluginManual/studio42.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio42.png" border="0" width="240" alt="" />
 </a>
 
 <a href="DevicePluginManual/studio51.png" target="_blank">
-    <img src="DevicePluginManual/studio51.png" border="0" width="320" alt="" />
+    <img src="DevicePluginManual/studio51.png" border="0" width="240" alt="" />
 </a>
 
 それでは、早速アクセスしてみます。まず、servicediscoveryで`serviceId`を取得します。
@@ -1303,8 +1317,6 @@ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=example_service_id.49df
 
 ```json
 {
-    "pressure":999,
-    "method":"get",
     "result":0,
     "product":"Device Web API Manager",
     "version":"1.0.6"
@@ -1373,7 +1385,6 @@ public class ExamplePressureProfile extends DConnectProfile {
             @Override
             public void onSensorChanged(final SensorEvent event) {
                 if (event.sensor.getType() == Sensor.TYPE_PRESSURE) {
-
                     response.putExtra("pressure", event.values[0]);
                     setResult(response, DConnectMessage.RESULT_OK);
                     ExampleDeviceService service = (ExampleDeviceService) getContext();
@@ -1394,6 +1405,7 @@ public class ExamplePressureProfile extends DConnectProfile {
         if (sensors.size() > 0) {
             Sensor sensor = sensors.get(0);
             mSensorManager.registerListener(l, sensor, SensorManager.SENSOR_DELAY_FASTEST);
+            // 非同期でレスポンスを返却する場合にはfalseを指定します。
             return false;
         } else {
             MessageUtils.setNotSupportAttributeError(response);
@@ -1486,6 +1498,43 @@ $ curl http://192.168.9.203:4035/gotapi/pressure?serviceId=ice_id.49dfcf44e3d27b
     "product":"Device Web API Manager",
     "pressure":996.6821899414063
 }
+```
+
+#### レスポンスに関するメモ
+
+レスポンスにパラメータを追加したい場合には、Intent#putExtra(String, Object)を行います。<br>
+ここでは、`response.putExtra("pressure", 999);`を追加した場合には、レスポンスのJSONに、`"pressure":999`が追加されます。<br>
+オブジェクトを追加したい場合には、Bundleを追加することで可能です。
+
+```java
+Bundle pressure = new Bundle();
+pressure.put("value", 999);
+
+response.putExtra("pressure", pressure);
+```
+
+Java側で上記のように実装した場合には、JSONは以下のように取得することができます。
+
+```
+{
+    "result":0,
+    "version":"1.0.6",
+    "product":"Device Web API Manager",
+    "pressure": {
+        "value": 999
+    }
+}
+```
+
+また、`ExamplePressureProfile#onGetRequest`実装では、返り値にfalseを指定しています。
+返り値にfalseを指定した場合には、非同期でレスポンスを返却することをDConnectMessageServiceに通知します。そのために、falseを返却した場合に自前で、Device Connect Managerにレスポンスを返却する必要があります。<br>
+その時に使用するのが`DConnectMessageService#sendResponse(Intent)`になります。この関数を呼び出すことでレスポンスを返却することができます。
+ただし、返り値にtrueをして、なおかつ`DConnectMessageService#sendResponse(Intent)`を行ってしまうと2重にレスポンスを返却してしまうことになりますので、注意してください。
+
+DConnectMessageServiceは、各DConnectProfile#getContext()で取得することができます。
+
+```
+DConnectMessageService service = (DConnectMessageService) getContext();
 ```
 
 ***
@@ -1589,7 +1638,7 @@ public class ExampleAmbientProfile extends DConnectProfile {
                     if (event.sensor.getType() == Sensor.TYPE_LIGHT) {
                         ExampleDeviceService service = (ExampleDeviceService) getContext();
                         List<Event> events = EventManager.INSTANCE.getEventList(serviceId,
-                                getProfileName(), null, null);
+                                getProfileName(), null, "onambient");
                         synchronized (events) {
                             for (Event mEvent : events) {
                                 Intent intent = EventManager.createEventMessage(mEvent);
@@ -1639,13 +1688,25 @@ public class ExampleAmbientProfile extends DConnectProfile {
 }
 ```
 
-<a href="DevicePluginManual/studio82.png" target="_blank">
-    <img src="DevicePluginManual/studio82.png" border="0" width="481" alt="" />
-</a>
-
 イベントの管理には、EventManagerというユーティリティークラスを利用して実装します。
 
-#### <a name="section8_2_1">8.2.1 イベントの登録</a>
+#### <a name="section8_2_1">8.2.1 イベントの管理クラスの初期化</a>
+イベントを管理するためのEventManagerの初期化を行います。
+
+```java
+public class ExampleDeviceService extends DConnectMessageService {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        // イベントの管理クラスの初期化
+        EventManager.INSTANCE.setController(new MemoryCacheController());
+        addProfile(new ExampleDeviceOrientationProfile());
+    }
+    // ・・・省略・・・
+}
+```
+
+#### <a name="section8_2_2">8.2.2 イベントの登録</a>
 PUTコマンドで送られてきた時にイベントを登録します。<br>
 イベント登録用のonPutXXXX()のメソッドを実装し、EventManager#addEventでイベントを登録することができます。
 
@@ -1667,12 +1728,12 @@ protected boolean onPutOnDeviceOrientation(Intent request, Intent response,
 }
 ```
 
-#### <a name="section8_2_2">8.2.2 イベントの送信</a>
+#### <a name="section8_2_3">8.2.3 イベントの送信</a>
 登録されているイベントが発生した時には、DConnectMessageService#sendEventを用いてイベントを送信します。
 
 EventManager#getEventListを用いて、登録されているイベントの一覧を取得し、それぞれの宛先にイベントを送信します。
 
-#### <a name="section8_2_3">8.2.3 イベントの解除</a>
+#### <a name="section8_2_4">8.2.4 イベントの解除</a>
 登録されているイベントは、 DELETEコマンドが送られてきた時に解除します。<br>
 イベント停止用のonDeleteXXXX()のメソッドを実装し、EventManager#removeEventでイベントを解除することができます。<br>
 
@@ -1695,8 +1756,51 @@ protected boolean onDeleteOnDeviceOrientation(Intent request, Intent response,
 }
 ```
 
-#### <a name="section8_2_4">8.2.4 イベントのサンプルコード</a>
+#### <a name="section8_2_5">8.2.5 イベントのサンプルコード</a>
 以下のサンプルでは定期的に加速度センサーのイベントを通知します。
+
+`ExampleDeviceService.java`
+
+```java
+package com.mycompany.devicepluginsample1;
+
+import org.deviceconnect.android.event.EventManager;
+import org.deviceconnect.android.event.cache.MemoryCacheController;
+import org.deviceconnect.android.message.DConnectMessageService;
+import org.deviceconnect.android.profile.ServiceDiscoveryProfile;
+import org.deviceconnect.android.profile.ServiceInformationProfile;
+import org.deviceconnect.android.profile.SystemProfile;
+
+/**
+ * サンプルのdConnectメッセージサービス実装クラス.
+ * @author docomo
+ */
+public class ExampleDeviceService extends DConnectMessageService {
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        // イベントの管理クラスの初期化
+        EventManager.INSTANCE.setController(new MemoryCacheController());
+        // プロファイルの追加
+        addProfile(new ExampleDeviceOrientationProfile());
+    }
+
+    @Override
+    protected SystemProfile getSystemProfile() {
+        return new ExampleSystemProfile();
+    }
+
+    @Override
+    protected ServiceInformationProfile getServiceInformationProfile() {
+        return new ServiceInformationProfile(this) {};
+    }
+
+    @Override
+    protected ServiceDiscoveryProfile getServiceDiscoveryProfile() {
+        return new ExampleServiceDiscoveryProfile(this);
+    }
+}
+```
 
 `ExampleDeviceOrientationProfile.java`
 
@@ -1707,7 +1811,8 @@ public class ExampleDeviceOrientationProfile extends DeviceOrientationProfile {
     public ExampleDeviceOrientationProfile() {
         // 2秒毎にイベントを発生させるためのスケジュールを登録
         mExecutor.scheduleAtFixedRate(new Runnable() {
-            publci void run() {
+            @Override
+            public void run() {
                 notifyDeviceOrientation("example_service_id");
             }
         }, 2, 2, TimeUnit.SECONDS);

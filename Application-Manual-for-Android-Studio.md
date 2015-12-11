@@ -13,11 +13,14 @@
  * [3.2. ServiceDiscoveryの実装](#section3_2)
  * [3.3. デバイスプラグインのRESTfulでの問い合わせ処理実装](#section3_3)
 * [4. Appendix](#section4)
- * [4.1. ライブラリの自動インポート](#section4_1)	 	
+ * [4.1. ライブラリの自動インポート](#section4_1)	 
+
+
 ## <a name="section1">1. はじめに</a>
 
- 本ドキュメントは、Device Connect API 1.0を用いてAndroid アプリケーションを開発する手法について解説します。Androidに関する一般的な知識と、Javaに関する一般的な知識を保持している事を提に解説していきます。<br>
- 本ドキュメントでは、Android Studioを使用します。<br>
+本ドキュメントは、Device Connect API 1.0を用いてAndroid アプリケーションを開発する手法について解説します。Androidに関する一般的な知識と、Javaに関する一般的な知識を保持している事を提に解説していきます。<br>
+本ドキュメントでは、Android Studioを使用します。<br>
+
 Android Studioは、<a href="http://developer.android.com/sdk/index.html">こちら</a>のからダウンロードを行ってください。<br>
 
 
@@ -60,8 +63,8 @@ Android版Device Connectでは、端末内のローカルに起動しているHT
 AndroidStudioの[Start a new Android Studio project]を選択します。
 
 <a href="DeviceConnectApplicationManual/image28.png" target="_blank">
-<img src="DeviceConnectApplicationManual/image28.png" border="0"
- width="480" height="360" alt="" /></a>
+    <img src="DeviceConnectApplicationManual/image28.png" border="0" width="480" height="360" alt="" />
+</a>
  
 Application Name, Project Name, Package Nameを入力します。
 
@@ -98,7 +101,10 @@ Activity名を入力します。
     <img src="DeviceConnectApplicationManual/image34.png" border="0" width="267" alt="" />
 </a>
 
+使用するAndroid StudioのバージョンやAndroid SDKのバージョンによっては、生成されるソースコードやxmlに違いがありますので、ご注意ください。
+
 ### <a name="section2_4">2.4. MainActivityの編集</a>
+
 表示画面となる res/layout/activity_main.xmlと、MainActivity.javaを編集します。
 
  res/layout/activity_main.xml
@@ -179,7 +185,7 @@ public class MainActivity extends Activity implements OnClickListener {
 }
 ```
 
-http通信を行うため、AndroidManifest.xmlに、INTERNETのPermissionを設定してください。
+HTTP通信を行うため、AndroidManifest.xmlに、INTERNETのPermissionを設定してください。
 
 AndroidManifest.xml
 
@@ -218,16 +224,14 @@ AndroidManifest.xml
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image10.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image10.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image10.png" border="0" width="240" alt="" />
 </a>
-
 
 Buttonを押す事で、端末にインストールされているDevice Connect 1.0 デバイスプラグインの情報を取得して、Toastで表示する事が出来ます。
 
 <a href="DeviceConnectApplicationManual/image11.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image11.png" border="0" width="360" alt="" />
-</a>
- 
+    <img src="DeviceConnectApplicationManual/image11.png" border="0" width="240" alt="" />
+</a> 
 
 ## <a name="section3">3. SDKを用いたAndroidアプリケーションの開発</a>
 Device Connectとの通信には、いくつかの手順を行う必要があります。Androidでアプリケーションを開発する際に、最初にAccessTokenを取得します。また、接続したハードウェアのServiceIdをService Discovery Profileにアクセスして取得します。AccessTokenとServiceIdを用いて、操作したいハードウェアのプラグインに対して処理の送信が可能となります。
@@ -244,9 +248,9 @@ Device Connectにアクセスするアプリは、OAuth(Local)認証で用いる
 
 AndroidStudioのGradle Scriptの欄から「build.gradle」を開き以下のような内容を追記します。
 
- build.gradle
+build.gradle
  
- ```gradle
+```gradle
  apply plugin: 'com.android.application'
 
 android {
@@ -280,7 +284,6 @@ repositories {
     maven { url 'http://raw.github.com/DeviceConnect/DeviceConnect-Android/master/dConnectSDK/dConnectSDKForAndroid/repository/' }
 }
 
-
 dependencies {
     configurations {
         all*.exclude group: 'com.android.support', module: 'support-v4'
@@ -289,7 +292,7 @@ dependencies {
     compile 'com.android.support:appcompat-v7:21.0.3'
     compile 'org.deviceconnect:dconnect-sdk-for-android:1.0.1'
 }
- ```
+```
  
 repositoriesタグにより、GitHubからSDKをダウンロードすることができます。
 configurationタグによって、support-v4ライブラリの重複を防ぐための処理を追加しています。<br>
@@ -326,7 +329,6 @@ res/layout/main_activity.xml
 ```
 
 MainActivity.java
-
 
 ```java
 package com.example.androidappsample;
@@ -480,19 +482,19 @@ public class MainActivity extends Activity implements OnClickListener {
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image18.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image18.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image18.png" border="0" width="240" alt="" />
 </a>
 
 「Get AccessToken」Buttonを押す事で、AccessToken取得処理が実行され、認証画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image19.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image19.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image19.png" border="0" width="240" alt="" />
 </a>
 
 認証を行うと、ToastでAccessTokenが表示されます。
 
 <a href="DeviceConnectApplicationManual/image20.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image20.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image20.png" border="0" width="240" alt="" />
 </a>
  
 
@@ -966,13 +968,13 @@ public class SmartService {
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image21.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image21.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image21.png" border="0" width="240" alt="" />
 </a>
 
 「Service Discovery」Buttonを押す事で、Service Discovery処理が実行され、デバイスの情報が表示されます。
 
 <a href="DeviceConnectApplicationManual/image22.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image22.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image22.png" border="0" width="240" alt="" />
 </a>
  
  
@@ -1312,35 +1314,34 @@ public class MainActivity extends Activity implements OnClickListener {
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
 <a href="DeviceConnectApplicationManual/image23.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image23.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image23.png" border="0" width="240" alt="" />
 </a>
 
 「Get AccessToken」Button を押下し、認証を行い、AccessTokenを取得する。
 
 <a href="DeviceConnectApplicationManual/image24.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image24.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image24.png" border="0" width="240" alt="" />
 </a>
 
 <a href="DeviceConnectApplicationManual/image25.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image25.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image25.png" border="0" width="240" alt="" />
 </a>
 
 「Network Service Discovery」Buttonを押下し、デバイス一覧を取得します。
 
 <a href="DeviceConnectApplicationManual/image26.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image26.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image26.png" border="0" width="240" alt="" />
 </a>
 
 「Device」Buttonを押下し、デバイスの情報を取得します。この例では、サンプルのデバイスプラグインのデバイス情報が表示されます。
 
 <a href="DeviceConnectApplicationManual/image27_1.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image27_1.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image27_1.png" border="0" width="240" alt="" />
 </a>
 
 <a href="DeviceConnectApplicationManual/image27_2.png" target="_blank">
-    <img src="DeviceConnectApplicationManual/image27_2.png" border="0" width="360" alt="" />
+    <img src="DeviceConnectApplicationManual/image27_2.png" border="0" width="240" alt="" />
 </a>
-
 
 ## <a name="section4">4. Appendix</a>
 ### <a name="section4_1">4.1. ライブラリの自動インポート</a>
