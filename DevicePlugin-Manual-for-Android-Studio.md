@@ -698,7 +698,7 @@ public class ExampleSystemProfile extends SystemProfile {
 なお、DConnectMessageServiceはDConnectProfileProviderのインタフェースを実装しています。
 getSettingActivity()のSettingActivityクラスは、この時点でエラーが出るが、次の章で作成するためそのままとしておきます。
 
-### <a name="section6_4">6.4 Systemプロファイルから呼び出される設定画面の作成</a>
+### <a name="section6_5">6.5 Systemプロファイルから呼び出される設定画面の作成</a>
 デバイスプラグインでは、各機器との接続設定などを設定画面で行うルールになっています。
 
 ここでは、設定画面を簡単に生成するサンプルの作成方法について説明します。<br>
@@ -846,7 +846,7 @@ public class MyFragment extends Fragment {
 </manifest>
 ```
 
-### <a name="section6_5">6.5 プロファイルの追加</a>
+### <a name="section6_6">6.6 プロファイルの追加</a>
 デバイスプラグインにプロファイルを追加したい場合、ExampleDeviceService.javaで、DConnectMessageServiceProvider#addProfile(DConnectProfile)でプロファイルを追加します。
 
 必須プロファイルである ServiceDiscoveryProfile、ServiceInformationProfile、SystemProfileは、addProfileではなく、getServiceDiscoveryProfile、getServieInformationProfile、getSystemProfileを実装することで追加することができます。
