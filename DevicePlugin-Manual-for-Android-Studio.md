@@ -8,7 +8,6 @@
 * [3\. デバイスプラグインの作成](#section3)
  * [3.1\. Androidプロジェクトの作成](#section3_1)
  * [3.2\. dConnectDevicePluginSDKとdConnectSDKForAndroidの追加](#section3_2)
- * [3.3\. Edit Configurationsを設定する](#section3_3)
 * [4\. ExmapleDeviceServiceProvider.java](#section4)
  * [4.1\. ExmapleDeviceServiceProvider.javaの実装](#section4_1)
  * [4.2\. deviceplugin.xmlの作成](#section4_2)
