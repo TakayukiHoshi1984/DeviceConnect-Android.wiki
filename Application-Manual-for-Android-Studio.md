@@ -5,17 +5,17 @@
  * [2.1\. Device Connect対応のProfile](#section2_1)
  * [2.2\. Device Connectへの接続](#section2_2)
  * [2.3\. Device Connectの準備](#section2_3)
-* [3\. サンプルアプリケーションの作成](#section2_4)
- * [3.1\. プロジェクトの作成](#section2_5)
- * [3.2\. MainActivityの編集](#section2_5)
-* [4\. SDKを用いたAndroidアプリケーションの開発](#section3)
- * [4.1\. AccessTokenをDevice Connectから取得](#section3_1)
-     * [4.1.1\. dConnectSDKAndroidのインポート](#section3_1_1)
-     * [4.1.2\. AccessToken取得部の実装](#section3_1_2)
- * [4.2. ServiceDiscoveryの実装](#section3_2)
- * [4.3. デバイスプラグインのRESTfulでの問い合わせ処理実装](#section3_3)
-* [5. Appendix](#section4)
- * [5.1. ライブラリの自動インポート](#section4_1)	 
+* [3\. サンプルアプリケーションの作成](#section3)
+ * [3.1\. プロジェクトの作成](#section3_1)
+ * [3.2\. MainActivityの編集](#section3_2)
+* [4\. SDKを用いたAndroidアプリケーションの開発](#section4)
+ * [4.1\. AccessTokenをDevice Connectから取得](#section4_1)
+     * [4.1.1\. dConnectSDKAndroidのインポート](#section4_1_1)
+     * [4.1.2\. AccessToken取得部の実装](#section4_1_2)
+ * [4.2. ServiceDiscoveryの実装](#section4_2)
+ * [4.3. デバイスプラグインのRESTfulでの問い合わせ処理実装](#section4_3)
+* [5. Appendix](#section5)
+ * [5.1. ライブラリの自動インポート](#section5_1)	 
 
 
 ## <a name="section1">1. はじめに</a>
@@ -62,7 +62,7 @@ Android版Device Connectでは、端末内のローカルに起動しているHT
  
 図1. Device Connect Managerへの問い合わせ
 
-### <a name="section2_3">2.3 Device Connect を使用するための準備</a>
+### <a name="section2_3">2.3 Device Connectの準備</a>
 
 #### <a name="section2_3_1">2.3.1 DeviceConnect-Androidの取得</a>
 
