@@ -53,9 +53,14 @@ Device Connectシステムは、マルチOS、マルチプラットフォーム�
 - Systemプロファイル
 
 を用いた簡単なデバイスプラグインのサンプルを作成します。<br>
-この3つのプロファイルはデバイスプラグインを作成する上で必須となるプロファイルになります。
+この3つのプロファイルはデバイスプラグインを作成する上で必須となるプロファイルになります。<br>
 
-3つのプロファイルを組み込んだデバイスプラグンを完成させるには、以下の4つのコードを作成する必要があります。
+また、これら必須プロファイル以外に2つのプロファイルを実装します。
+
+- Ambientプロファイル
+- Pressureプロファイル
+
+これらのプロファイルを組み込んだデバイスプラグンを完成させるには、以下の6つのコードを作成する必要があります。
 
 |ソースコード名|役割|
 |:--|:--|
@@ -63,6 +68,8 @@ Device Connectシステムは、マルチOS、マルチプラットフォーム�
 |ExampleDeviceService.java|受け取った命令を解釈し、各プロファイルに配送する処理を行うService。|
 |ExampleServiceDiscoveryProfile.java|ServiceDeiscorveryプロファイルの処理。接続しているデバイス一覧を返却します。|
 |ExampleSystemProfile.java|Systemプロファイルの処理。|
+|ExampleAmbientProfile.java|Ambientプロファイルの処理。照度を取得することができるようになります。|
+|ExamplePressureProfile.java|Pressureプロファイルの処理。気圧を取得することができるようになります。|
 
 ### <a name="section1_2">1.2 Device Connectとの連携</a>
 Android版のデバイスプラグインとDevice Connect Managerとは、Intentを通して連携します。Intentは、デバイスプラグインのBroadcast Receiverが取得し、Serviceに受け渡します。Serviceから、各種Profileの処理を呼び出し、Intentで指示のあった処理をおこない、Device Connect Managerに結果を返信します。
@@ -76,7 +83,7 @@ Device Connectのデバイスプラグインを開発するために必要な手
 
 ### <a name="section2_1">2.1 Android Studioのダウンロード</a>
 このマニュアルでは、Android Studioを使用します。
-<a href="http://developer.android.com/sdk/index.html">こちら</a>のからダウンロードを行ってください。<br>
+<a href="http://developer.android.com/sdk/index.html">こちら</a>からダウンロードを行ってください。<br>
 チュートリアル作成時のAndroid Studioのバージョンは、1.4.1になっています。
 
 ## <a name="section3">3. デバイスプラグインの作成</a>
@@ -280,7 +287,7 @@ ExampleDeviceServiceProvider.javaは、Broadcast Receiverとして組み込ま�
 
 ### <a name="section4_2">4.2 deviceplugin.xmlの作成</a>
 
-Device Connectのデバイスプラグインとして、サービスを動作させるためのres/xml/deviceplugin.xmlに提供サービス一覧を記載するルールになっています。
+Device Connectのデバイスプラグインとして、サービスを動作させるためのres/xml/deviceplugin.xmlに提供プロファイル一覧を記載するルールになっています。
 
 res/xml以下にdeviceplugin.xmlを作成します。
 初期の状態ではxmlディレクトリは存在していませんので、まずはresにxmlディレクトリを作成します。
@@ -869,7 +876,7 @@ public class ExampleDeviceService extends DConnectMessageService {
 ## <a name="section7">7. デバイスプラグインの動作確認</a>
 ### <a name="section7_1">7.1 Device Connect Manager本体のインストール</a>
 
-今作成中のDeviceプラグインのデバックには、DeviceConnect仮想サーバを内包したDeviceConnectManagerが必要です。DeviceConnectManagerは、互換性のあるManagerであるDeviceWebAPIのManagerが株)GClueより、Google Playで公開されています。
+今作成中のDeviceプラグインのデバッグには、DeviceConnect仮想サーバを内包したDeviceConnectManagerが必要です。DeviceConnectManagerは、互換性のあるManagerであるDeviceWebAPIのManagerが株)GClueより、Google Playで公開されています。
 
 |アイコン|ダウンロードURL|
 |:--:|:--:|
@@ -1080,7 +1087,7 @@ curl http://192.168.9.203:4035/gotapi/system?serviceId=example_service_id.49dfcf
 | PluginID | 49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org ||
 | ServiceID | example_service_id.49dfcf44e3d27bd9839abf84373a3d3e.localhost.deviceconnect.org |
 
-ServiceIDは、PluginIDにDeviceプラグインでしていしたIDが追加されたものになります。
+ServiceIDは、PluginIDにDeviceプラグインで指定したIDが追加されたものになります。
 
 Systemプロファイルを用いて設定画面を表示
 
@@ -1688,7 +1695,24 @@ public class ExampleAmbientProfile extends DConnectProfile {
 }
 ```
 
+また、deviceplugin.xmlにambientプロファイルを追加します。
+
+`res/xml/deviceplugin.xml`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<deviceplugin-provider xmlns:android="http://schemas.android.com/apk/res/android">
+    <profile name="servicediscovery" />
+    <profile name="serviceinformation" />
+    <profile name="system" />
+    <!-- ここで、プロファイルを追加します。 -->
+    <profile name="pressure" />
+    <profile name="ambient" />
+</deviceplugin-provider>
+```
+
 イベントの管理には、EventManagerというユーティリティークラスを利用して実装します。
+
 
 #### <a name="section8_2_1">8.2.1 イベントの管理クラスの初期化</a>
 イベントを管理するためのEventManagerの初期化を行います。

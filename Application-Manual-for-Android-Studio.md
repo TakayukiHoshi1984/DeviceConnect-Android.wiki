@@ -379,12 +379,10 @@ repositories {
 configurations {
     all*.exclude group: 'org.apache.httpcomponents', module: 'httpclient'
     all*.exclude group: 'commons-logging', module: 'commons-logging'
+    all*.exclude group: 'com.android.support', module: 'support-v4'
 }
 
 dependencies {
-    configurations {
-        all*.exclude group: 'com.android.support', module: 'support-v4'
-    }
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile 'com.android.support:appcompat-v7:21.0.3'
     compile 'org.deviceconnect:dconnect-sdk-for-android:1.0.1'
@@ -757,18 +755,14 @@ public class MainActivity extends Activity implements OnClickListener {
                 })).start();
                 break;
             case R.id.button2:
-                String host = "localhost";
-                int port = 4035;
                 String appName = getResources().getString(R.string.app_name);
-                AuthProcesser.asyncAuthorize(host, port, false, getPackageName(), appName, scopes, mAuthHandler); break;
+                AuthProcesser.asyncAuthorize("localhost", 4035, false, getPackageName(), appName, scopes, mAuthHandler);
+                break;
             case R.id.button3:
                 (new Thread(new Runnable() {
                     @Override
                     public void run() {
                         DConnectMessage message = new DConnectResponseMessage(DConnectMessage.RESULT_ERROR);
-                        if (devices != null) {
-                            devices = null;
-                        }
                         devices = new ArrayList<SmartDevice>();
                         try {
                             URIBuilder builder = new URIBuilder();
@@ -814,9 +808,11 @@ public class MainActivity extends Activity implements OnClickListener {
                                         service.get(ServiceDiscoveryProfileConstants.PARAM_NAME).toString() + ", "); }
                         }
                         runOnUiThread(new Runnable() {
+                            @Override
                             public void run() {
                                 mEditText1.setText(sb);
-                            } });
+                            }
+                        });
                     }
                 })).start();
                 break;
@@ -824,12 +820,9 @@ public class MainActivity extends Activity implements OnClickListener {
     }
     /**
      * Local OAuth のリスナー. */
-    private AuthProcesser.AuthorizationHandler mAuthHandler
-            = new AuthProcesser.AuthorizationHandler() {
-
+    private AuthProcesser.AuthorizationHandler mAuthHandler = new AuthProcesser.AuthorizationHandler() {
         @Override
-         public void onAuthorized(final String clientId,
-                                  final String accessToken) {
+         public void onAuthorized(final String clientId, final String accessToken) {
             mClientId = clientId;
             mAccessToken = accessToken;
             mError = null;
@@ -1237,10 +1230,8 @@ public class MainActivity extends Activity implements OnClickListener {
                 })).start();
                 break;
             case R.id.button2:
-                String host = "localhost";
-                int port = 4035;
                 String appName = getResources().getString(R.string.app_name);
-                AuthProcesser.asyncAuthorize(host, port, false, getPackageName(),
+                AuthProcesser.asyncAuthorize("localhost", 4035, false, getPackageName(),
                         appName, scopes, mAuthHandler);
                 break;
             case R.id.button3:
@@ -1248,9 +1239,6 @@ public class MainActivity extends Activity implements OnClickListener {
                     @Override
                     public void run() {
                         DConnectMessage message = new DConnectResponseMessage(DConnectMessage.RESULT_ERROR);
-                        if (devices != null) {
-                            devices = null;
-                        }
                         devices = new ArrayList<SmartDevice>();
                         try {
                             URIBuilder builder = new URIBuilder();
@@ -1298,9 +1286,11 @@ public class MainActivity extends Activity implements OnClickListener {
                                         + ", "); }
                         }
                         runOnUiThread(new Runnable() {
+                            @Override
                             public void run() {
                                 mEditText1.setText(sb);
-                            } });
+                            }
+                        });
                     }
                 })).start();
                 break;
@@ -1355,16 +1345,18 @@ public class MainActivity extends Activity implements OnClickListener {
             mClientId = clientId;
             mAccessToken = accessToken;
             mError = null;
-            MainActivity.this.runOnUiThread(new Runnable() { @Override
-                                                             public void run() {
-                final String oauthMessage = "Success. AccessToken="
-                        + mAccessToken + " ClientId=" + clientId;
-                runOnUiThread(new Runnable() {
-                    public void run() {
-                        Toast.makeText(MainActivity.this, oauthMessage, Toast.LENGTH_LONG).show();
-                        mEditText1.setText(oauthMessage);
-                    } });
-
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    final String oauthMessage = "Success. AccessToken="
+                            + mAccessToken + " ClientId=" + clientId;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(MainActivity.this, oauthMessage, Toast.LENGTH_LONG).show();
+                            mEditText1.setText(oauthMessage);
+                        }
+                    });
             } });
         }
         @Override
