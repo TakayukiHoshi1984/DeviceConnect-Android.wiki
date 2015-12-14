@@ -8,6 +8,7 @@
 * [3\. デバイスプラグインの作成](#section3)
  * [3.1\. Androidプロジェクトの作成](#section3_1)
  * [3.2\. dConnectDevicePluginSDKとdConnectSDKForAndroidの追加](#section3_2)
+ * [3.3\. Edit Configurationsの設定](#section3_3)
 * [4\. ExmapleDeviceServiceProvider.java](#section4)
  * [4.1\. ExmapleDeviceServiceProvider.javaの実装](#section4_1)
  * [4.2\. deviceplugin.xmlの作成](#section4_2)
@@ -84,6 +85,8 @@ Device Connectのデバイスプラグインを開発するために必要な手
 このマニュアルでは、Android Studioを使用します。
 <a href="http://developer.android.com/sdk/index.html">こちら</a>からダウンロードを行ってください。<br>
 チュートリアル作成時のAndroid Studioのバージョンは、1.4.1になっています。
+
+Android StudioのUIは、バージョンによって異なりますのでご注意ください。
 
 ## <a name="section3">3. デバイスプラグインの作成</a>
 ### <a name="section3_1">3.1 Androidプロジェクトの作成</a>
@@ -163,6 +166,24 @@ build.gradleの修正しましたら、以下のボタンを押下してプロ�
 <a href="DevicePluginManual/studio52.png" target="_blank">
     <img src="DevicePluginManual/studio52.png" border="0" alt="" />
 </a>
+
+ここまで、デバイスプラグインのビルド環境が整います。
+
+### <a name="section3_3">3.3 Edit Configurationsの設定</a>
+
+Android Studioの[app]>[Edit Configurations]を選択します。
+
+<a href="DevicePluginManual/studio14.png" target="_blank">
+    <img src="DevicePluginManual/studio14.png" border="0" alt="" />
+</a>
+
+ActivityをDo not launch Activityに指定します。
+
+<a href="DevicePluginManual/studio15.png" target="_blank">
+    <img src="DevicePluginManual/studio15.png" width="480" border="0" alt="" />
+</a>
+
+これで、デバイスプラグインの起動準備が整います。
 
 *****
 ## <a name="section4">4. ExampleDeviceServiceProvider.java</a>
