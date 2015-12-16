@@ -1,8 +1,8 @@
 ## 目次
 * [1. dConnectIRKitのBuildに必要なパッケージ](#section1)
 * [2. プロジェクトのImport手順](#section2)
-  * [2.1. dConnectDeviceIrKitのImport](#section2.1)
-  * [2.2. IRKitのAPI Keyの取得方法](#section2.2)
+  * [2.1. IRKitのAPI Keyの取得方法](#section2.1)
+  * [2.2. dConnectDeviceIrKitのImport](#section2.2)
   * [2.3. dConnectDeviceIrKitのBuild](#section2.3)
 
 ## <a name="section1">1. dConnectIRKitのBuildに必要なパッケージ</a>
@@ -15,23 +15,7 @@ dConnectIRKitのBuildに必要なパッケージは以下の通りになりま�
 
 ## <a name="section2">2. プロジェクトのImport手順</a>
 
-### <a name="section2.2.1">2.2.1 dConnectDeviceIrKit のImport</a>
-
-まずAndroid Studioを起動してください。<br>
-Quick Startの[Open an existing Android Studio project]を選択してください。
-
-<a href="IRKItAndroid/IrkitImage1.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage1.png" border="0" width="364" alt="" />
-</a>
-
-dConnectDeviceIrKitを選択してください。<br>
-dConnectDeviceIrKitは<br>
-{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceIrKitにあります。
-
-<a href="IRKItAndroid/IrkitImage2.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage2.png" border="0" width="443" alt="" />
-</a>
-### <a name="section2.2">2.2. IRKitのAPI Keyの取得方法</a>
+### <a name="section2.1">2.1. IRKitのAPI Keyの取得方法</a>
 IRKitでは、API Keyを取得しなければなりません。<br>
 こちらの方法でAPI Keyを取得してください。<br>
 [http://getirkit.com/#IRKit-Internet-POST-1-apps](http://getirkit.com/#IRKit-Internet-POST-1-apps)
@@ -47,7 +31,25 @@ IRKitでは、API Keyを取得しなければなりません。<br>
 
 ```
 
-### <a name="section2.3">2.3 dConnectDeviceIrKit のBuild</a>
+### <a name="section2.2">2.2 dConnectDeviceIRKit のImport</a>
+
+まずAndroid Studioを起動してください。<br>
+Quick Startの[Open an existing Android Studio project]を選択してください。
+
+<a href="IRKItAndroid/IrkitImage1.png" target="_blank">
+<img src="IRKItAndroid/IrkitImage1.png" border="0" width="364" alt="" />
+</a>
+
+dConnectDeviceIrKitを選択してください。<br>
+dConnectDeviceIrKitは<br>
+{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceIrKitにあります。
+
+<a href="IRKItAndroid/IrkitImage2.png" target="_blank">
+<img src="IRKItAndroid/IrkitImage2.png" border="0" width="443" alt="" />
+</a>
+
+
+### <a name="section2.3">2.3 dConnectDeviceIRKit のBuild</a>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
@@ -82,6 +84,7 @@ Importが終わったら、このようなウィンドウが表示されます�
 </a>
 
 そうするとこの画面に戻ります。<br>
+strings.xmlを書き換えてください。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
 <a href="IRKItAndroid/IrkitImage8.png" target="_blank">
