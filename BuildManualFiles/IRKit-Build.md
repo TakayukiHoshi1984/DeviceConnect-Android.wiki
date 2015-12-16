@@ -84,7 +84,7 @@ Importが終わったら、このようなウィンドウが表示されます�
 </a>
 
 そうするとこの画面に戻ります。<br>
-strings.xmlを書き換えてください。<br>
+実行する前に、strings.xmlを書き換えてください。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
 <a href="IRKItAndroid/IrkitImage8.png" target="_blank">
