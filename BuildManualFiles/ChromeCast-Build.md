@@ -3,8 +3,8 @@
 * [2. プロジェクトのBuild手順](#section2)
      * [2.1. 必要なライブラリのインストール](#section2.1)
      * [2.2. dConnectDeviceChromeCast のImport](#section2.2)
-     * [2.3. dConnectDeviceChromeCast のBuild](#section2.3)
-* [3. Application IDの取得方法](#section3)
+     * [2.3. Application IDの取得方法](#section2.3)
+     * [2.4. dConnectDeviceChromeCast のBuild](#section2.4)
 
 ##<a name="section1">1. dConnectChromeCastのBuildに必要なパッケージ</a>
 
@@ -55,7 +55,20 @@ dConnectDeviceChromeCastは<br>
 <img src="ChromeCastAndroid/ChromeCastImage2.png" border="0" width="443" alt="" />
 </a>
 
-### <a name="section2.3">2.3 dConnectDeviceChromeCastのBuild</a>
+
+###<a name="section2.3">2.3. Application IDの取得方法</a>
+ChromeCastを使用する場合は、Application IDを以下のサイトの手順により取得しなければいけません。
+https://developers.google.com/cast/docs/registration
+
+取得したApplication IDをChromeCastデバイスプラグインのプロジェクトのres/values/strings.xml
+の中のapplication_idに書き換えてください。
+```xml
+   	<string name="application_id">[YOUR APPLICATION ID]</string>
+```
+
+Application IDが開発者用の場合は、ChromeCastに刻印されたIDをConsole画面に登録する必要があるので注意してください。
+
+### <a name="section2.4">2.4 dConnectDeviceChromeCastのBuild</a>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
@@ -105,14 +118,3 @@ Importが終わったら、このようなウィンドウが表示されます�
 #### ※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
 
 
-##<a name="section3">3. Application IDの取得方法</a>
-ChromeCastを使用する場合は、Application IDを以下のサイトの手順により取得しなければいけません。
-https://developers.google.com/cast/docs/registration
-
-取得したApplication IDをChromeCastデバイスプラグインのプロジェクトのres/values/strings.xml
-の中のapplication_idに書き換えてください。
-```xml
-   	<string name="application_id">[YOUR APPLICATION ID]</string>
-```
-
-Application IDが開発者の場合は、ChromeCastに刻印されたIDをConsole画面に登録する必要があるので注意してください。
