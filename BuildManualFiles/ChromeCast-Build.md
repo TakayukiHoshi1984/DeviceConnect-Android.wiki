@@ -105,8 +105,8 @@ Importが終わったら、このようなウィンドウが表示されます�
 </a>
 
 そうするとこの画面に戻ります。<br>
-この状態になったら、strings.xmlを書き換えてください。
-その後、赤く囲まれているRunボタンを押してください。
+実行する前に、strings.xmlを書き換えてください。<br>
+この状態になったら、赤く囲まれているRunボタンを押してください。
 
 <a href="ChromeCastAndroid/ChromeCastImage8.png" target="_blank">
 <img src="ChromeCastAndroid/ChromeCastImage8.png" border="0" width="608" alt="" />
