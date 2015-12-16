@@ -1,9 +1,9 @@
 ## 目次
 * [1. dConnectChromeCastのBuildに必要なパッケージ](#section1)
 * [2. プロジェクトのBuild手順](#section2)
-     * [2.1. 必要なライブラリのインストール](#section2.1)
-     * [2.2. dConnectDeviceChromeCast のImport](#section2.2)
-     * [2.3. Application IDの取得方法](#section2.3)
+     * [2.1. Application IDの取得方法](#section2.1)
+     * [2.2. 必要なライブラリのインストール](#section2.2)
+     * [2.3. dConnectDeviceChromeCast のImport](#section2.3)
      * [2.4. dConnectDeviceChromeCast のBuild](#section2.4)
 
 ##<a name="section1">1. dConnectChromeCastのBuildに必要なパッケージ</a>
@@ -23,7 +23,20 @@ dConnectChromeCastのBuildに必要なパッケージは以下の通りになり
 また、本書ではandroidフォルダにプロジェクトをチェックアウトしたことを前提で説明を行います。<br>
 {AndroidSDKのルートフォルダ}はAndroidSDKをインストールしたフォルダであることを前提で説明を行います。以下の画像では、sdkが{Android SDKのルートフォルダ}にあたります。
 
-### <a name="section2.1">2.1 必要なライブラリのインストール</a>
+
+###<a name="section2.1">2.1. Application IDの取得方法</a>
+ChromeCastを使用する場合は、Application IDを以下のサイトの手順により取得しなければいけません。
+https://developers.google.com/cast/docs/registration
+
+取得したApplication IDをChromeCastデバイスプラグインのプロジェクトのres/values/strings.xml
+の中のapplication_idに書き換えてください。
+```xml
+   	<string name="application_id">[YOUR APPLICATION ID]</string>
+```
+
+Application IDが開発者用の場合は、ChromeCastに刻印されたIDをConsole画面に登録する必要があるので注意してください。
+
+### <a name="section2.2">2.2 必要なライブラリのインストール</a>
 
 Android SDK ManagerからExtrasのAndroid Support Libraryをインストールしてください。
 
@@ -37,7 +50,7 @@ Android SDK ManagerからExtrasのAGoogle Play servicesをインストールし�
 <img src="ChromeCastAndroid/image11.png" border="0" width="364" alt="" />
 </a>
 
-### <a name="section2.2">2.2 dConnectDeviceChromeCastのImport</a>
+### <a name="section2.3">2.3 dConnectDeviceChromeCastのImport</a>
 
 まずAndroid Studioを起動してください。<br>
 
@@ -56,17 +69,6 @@ dConnectDeviceChromeCastは<br>
 </a>
 
 
-###<a name="section2.3">2.3. Application IDの取得方法</a>
-ChromeCastを使用する場合は、Application IDを以下のサイトの手順により取得しなければいけません。
-https://developers.google.com/cast/docs/registration
-
-取得したApplication IDをChromeCastデバイスプラグインのプロジェクトのres/values/strings.xml
-の中のapplication_idに書き換えてください。
-```xml
-   	<string name="application_id">[YOUR APPLICATION ID]</string>
-```
-
-Application IDが開発者用の場合は、ChromeCastに刻印されたIDをConsole画面に登録する必要があるので注意してください。
 
 ### <a name="section2.4">2.4 dConnectDeviceChromeCastのBuild</a>
 
@@ -103,7 +105,8 @@ Importが終わったら、このようなウィンドウが表示されます�
 </a>
 
 そうするとこの画面に戻ります。<br>
-この状態になったら赤く囲まれているRunボタンを押してください。
+この状態になったら、strings.xmlを書き換えてください。
+その後、赤く囲まれているRunボタンを押してください。
 
 <a href="ChromeCastAndroid/ChromeCastImage8.png" target="_blank">
 <img src="ChromeCastAndroid/ChromeCastImage8.png" border="0" width="608" alt="" />
