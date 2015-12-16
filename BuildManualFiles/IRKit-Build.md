@@ -84,8 +84,8 @@ Importが終わったら、このようなウィンドウが表示されます�
 </a>
 
 そうするとこの画面に戻ります。<br>
-実行する前に、strings.xmlを書き換えてください。<br>
-この状態になったら赤く囲まれているRunボタンを押してください。
+app/res/values/strings.xmlの[YOUR API KEY]を[2.1. ](#section2.1)で取得したApplication Idに書き換えてください。<br>
+書き換えができたら、赤く囲まれているRunボタンを押してください。<br>
 
 <a href="IRKItAndroid/IrkitImage8.png" target="_blank">
 <img src="IRKItAndroid/IrkitImage8.png" border="0" width="304" alt="" />
