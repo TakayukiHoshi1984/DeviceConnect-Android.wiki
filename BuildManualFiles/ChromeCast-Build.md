@@ -105,8 +105,8 @@ Importが終わったら、このようなウィンドウが表示されます�
 </a>
 
 そうするとこの画面に戻ります。<br>
-実行する前に、strings.xmlを書き換えてください。<br>
-この状態になったら、赤く囲まれているRunボタンを押してください。
+app/res/values/strings.xmlの[YOUR APPLICATION ID]を[2.1.](#section2.1)で取得したApplication Idに書き換えてください。<br>
+書き換えができたら、赤く囲まれているRunボタンを押してください。<br>
 
 <a href="ChromeCastAndroid/ChromeCastImage8.png" target="_blank">
 <img src="ChromeCastAndroid/ChromeCastImage8.png" border="0" width="608" alt="" />
@@ -119,5 +119,4 @@ Importが終わったら、このようなウィンドウが表示されます�
 </a>
 
 #### ※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
-
 
