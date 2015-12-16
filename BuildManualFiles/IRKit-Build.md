@@ -2,8 +2,8 @@
 * [1. dConnectIRKitのBuildに必要なパッケージ](#section1)
 * [2. プロジェクトのImport手順](#section2)
   * [2.1. dConnectDeviceIrKitのImport](#section2.1)
-  * [2.2. dConnectDeviceIrKitのBuild](#section2.2)
-* [3. IRKitのAPI Keyの取得方法](#section3)
+  * [2.2. IRKitのAPI Keyの取得方法](#section2.2)
+  * [2.3. dConnectDeviceIrKitのBuild](#section2.3)
 
 ## <a name="section1">1. dConnectIRKitのBuildに必要なパッケージ</a>
 dConnectIRKitのBuildに必要なパッケージは以下の通りになります。
@@ -31,8 +31,23 @@ dConnectDeviceIrKitは<br>
 <a href="IRKItAndroid/IrkitImage2.png" target="_blank">
 <img src="IRKItAndroid/IrkitImage2.png" border="0" width="443" alt="" />
 </a>
+### <a name="section2.2">2.2. IRKitのAPI Keyの取得方法</a>
+IRKitでは、API Keyを取得しなければなりません。<br>
+こちらの方法でAPI Keyを取得してください。<br>
+[http://getirkit.com/#IRKit-Internet-POST-1-apps](http://getirkit.com/#IRKit-Internet-POST-1-apps)
 
-### <a name="section2.2">2.2 dConnectDeviceIrKit のBuild</a>
+プロジェクトの/res/values/strings.xmlの以下の要素を取得したAPI Keyで書き換える必要があります。
+
+```
+    <!--
+    IRKit Parameters.
+    IRKitから取得したAPI KEYを記載してください。
+     -->
+    <string name="apikey">[YOUR API KEY]</string>
+
+```
+
+### <a name="section2.3">2.3 dConnectDeviceIrKit のBuild</a>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
@@ -81,18 +96,3 @@ Importが終わったら、このようなウィンドウが表示されます�
 
 #### ※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
 
-## <a name="section3">3. IRKitのAPI Keyの取得方法</a>
-IRKitでは、API Keyを取得しなければなりません。<br>
-こちらの方法でAPI Keyを取得してください。<br>
-[http://getirkit.com/#IRKit-Internet-POST-1-apps](http://getirkit.com/#IRKit-Internet-POST-1-apps)
-
-プロジェクトの/res/values/strings.xmlの以下の要素を取得したAPI Keyで書き換える必要があります。
-
-```
-    <!--
-    IRKit Parameters.
-    IRKitから取得したAPI KEYを記載してください。
-     -->
-    <string name="apikey">[YOUR API KEY]</string>
-
-```
