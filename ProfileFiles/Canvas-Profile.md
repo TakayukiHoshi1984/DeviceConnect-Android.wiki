@@ -31,7 +31,8 @@ http://www.w3.org/TR/2dcontext/#drawing-images-to-the-canvas
 |Extra|プロファイル名|profile|String|-|canvas|
 |Extra|アトリビュート|attribute|String|-|drawimage|
 |Extra|MIMEタイプ|mimeType|String|○|表示する画像のMimeType。|
-|Extra|ファイルのbinary|data|byte[]|-|表示する画像ファイルのbinary。|
+|Extra|ファイルのbinary|data|byte[]|○|表示する画像ファイルのbinary。uriと同時に省略することはできない。両方指定した場合の挙動は未定義。|
+|Extra|ファイルのURI|uri|String|○|表示する画像ファイルのURI。dataと同時に省略することはできない。両方指定した場合の挙動は未定義。|
 |Extra|デバイスが持つ空間の左上を原点としたx座標|x|int|○|0～デバイスの空間領域。等倍描画モードの場合のみ有効。|
 |Extra|デバイスが持つ空間の左上を原点としたy座標|y|int|○|0～デバイスの空間領域。等倍描画モードの場合のみ有効。|
 |Extra|画像描画モード|mode|String|○|(省略時)：等倍描画モード。座標(x, y)に画像の左上隅がくるように描画する。<br>scales：スケールモード。アスペクト比を保持して最大限に拡大して画面中央に描画する。x, y座標は無効。<br>fills：フィルモード。等倍の画像を並べて画面全体に敷き詰めるように描画する。x, y座標は無効。|
