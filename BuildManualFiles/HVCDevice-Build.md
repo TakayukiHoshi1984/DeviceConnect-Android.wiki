@@ -61,7 +61,7 @@ Importが終わったら、このようなウィンドウが表示されます�
 <img src="HVCAndroid/screenshot004b.png" border="0" width="400" alt="" />
 </a>
 
-新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceSpheroを選択すると右側のような画面が出てきます。
+新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceHVCを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。<br>
 
 <a href="HVCAndroid/screenshot006.png" target="_blank">
