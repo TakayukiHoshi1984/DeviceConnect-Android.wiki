@@ -51,7 +51,7 @@ Android LinkingプラグインのBuildに必要なパッケージは以下の通
 
 以上により、外部SDKへの依存関係が解決されます。
 
-### <a name="section2.1">2.2. Android Studio</a>
+### <a name="section2.2">2.2. Android Studio</a>
 #### <a name="section2.2.1">2.2.1. dConnectDeviceLinkingのImport</a>
 
 まずAndroid Studioを起動してください。<br>
