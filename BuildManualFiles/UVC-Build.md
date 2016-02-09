@@ -11,7 +11,7 @@
 
 
 ##<a name="section1"> 1. Android UVCプラグインのBuildに必要なパッケージ</a>
-Android UVCプラグインのBuildに必要なパッケージは以下の通りになります。
+Android UVCプラグインのBuildに必要なパッケージは以下の通りになります。なお、本プラグインのプロジェクト設定では以下のパッケージは自動的にインポートされるため、手動でインポートする必要はありません。
 
 ### <a name="section1.1"> 1.1. Device Connect SDK</a><br>
 
@@ -20,11 +20,11 @@ Android UVCプラグインのBuildに必要なパッケージは以下の通り�
 |dConnectDevicePluginSDK|デバイスプラグイン用のSDK。dConnectSDKAndroidをライブラリとして参照。|
 |dConnectSDKAndroid|Androidに関連する部分のSDK。|
 
-### <a name="section1.2"> 1.2. 外部ライブラリ</a><br>
+### <a name="section1.2"> 1.2. 依存するライブラリ</a><br>
 
 |項目|説明|
 |:--|:--|
-|<a href="https://github.com/saki4510t/UVCCamera">UVCCamera</a>|UVCデバイスとの通信用ライブラリ。本プラグイン向けに改修した上で使用。|
+|<a href="https://github.com/saki4510t/UVCCamera">UVCCamera</a>|UVCデバイスとの通信用ライブラリ。（USBカメラの映像をJava側へ通知するように改修済み）|
 
 ## <a name="section2">2. プロジェクトのBuild手順</a>
 {レポジトリフォルダ}は、githubからプロジェクトをチェックアウトしたフォルダを指します。<br>
