@@ -5,11 +5,12 @@
     * [2.2. dConnectManagerのBuild](#section2.2)
 
 
-####※注意：本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="utf-8.png" target="_blank">
 <img src="utf-8.png" border="0" width="352" alt="" />
-</a>
-
+</a><br>
+####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートディレクトリに展開してください。<br>
+詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
 ## <a name="section1"> 1. dConnectManagerのBuildに必要なパッケージ</a>
 
