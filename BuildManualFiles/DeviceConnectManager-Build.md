@@ -4,6 +4,13 @@
     * [2.1. dConnectManagerのImport](#section2.1)
     * [2.2. dConnectManagerのBuild](#section2.2)
 
+
+####※注意：本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+<a href="utf-8.png" target="_blank">
+<img src="utf-8.png" border="0" width="352" alt="" />
+</a>
+
+
 ## <a name="section1"> 1. dConnectManagerのBuildに必要なパッケージ</a>
 
 dConnectManagerのBuildに必要なパッケージは、以下の通りです。<br>
