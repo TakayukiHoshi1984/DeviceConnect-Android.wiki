@@ -11,6 +11,13 @@
 * [4. 通信プログラム作成時の注意点](#section4)
   * [4.1. 通信プログラム作成上の注意(Android側)](#section4.1)
 
+####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+<a href="utf-8.png" target="_blank">
+<img src="utf-8.png" border="0" width="352" alt="" />
+</a><br>
+####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートディレクトリに展開してください。<br>
+詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
+
 ## <a name="section1">1. dConnectDevicePebbleのBuildに必要なパッケージ</a>
 Android PebbleプラグインのBuildに必要なパッケージは以下の通りです。
 
