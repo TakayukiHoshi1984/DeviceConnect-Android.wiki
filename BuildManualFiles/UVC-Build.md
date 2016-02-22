@@ -13,8 +13,10 @@
 <a href="utf-8.png" target="_blank">
 <img src="utf-8.png" border="0" width="352" alt="" />
 </a><br>
-####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートディレクトリに展開してください。<br>
+####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
 詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
+
 
 ##<a name="section1"> 1. Android UVCプラグインのBuildに必要なパッケージ</a>
 Android UVCプラグインのBuildに必要なパッケージは以下の通りになります。なお、本プラグインのプロジェクト設定では以下のパッケージは自動的にインポートされるため、手動でインポートする必要はありません。
