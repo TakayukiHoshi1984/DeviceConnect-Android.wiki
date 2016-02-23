@@ -2,7 +2,7 @@
 ## 目次
 |API|機能概要|
 |:--|:--|
-|[MediaStream Recording MediaRecorder API](#mediastream_mediarecorder)|スマートデバイスから使用可能なカメラの一覧を取得する。|
+|[MediaStream Recording MediaRecorder API](#mediastream_mediarecorder)|スマートデバイスから使用可能なレコーダーの一覧を取得する。|
 |[MediaStream Recording Take Photo API](#mediastream_takephoto)|スマートデバイスに対して写真撮影依頼を送る。|
 |[MediaStream Recording Record API](#mediastream_record)|スマートデバイスに対して、動画撮影や音声録音の開始依頼を送る。MediaStreamRecording Stopされない場合は各デバイスが撮影できる最大時間まで撮影を行い、その後撮影を停止する。|
 |[MediaStream Recording Pause API](#mediastream_pause)|スマートデバイスに対して動画撮影または音声録音の一時停止依頼を送る。|
@@ -32,7 +32,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
 |MediaStream Recording MediaRecorder API|2.0.0|同期I/F|
 
 ### 概要
-スマートデバイスから使用可能なカメラの一覧を取得する。
+スマートデバイスから使用可能なレコーダーの一覧を取得する。
 
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -51,7 +51,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td><b>Intent</b></td>
     <td><b>論理名</b></td>
-    <td colspan="2" text-align="center"><b>物理名</b></td>
+    <td colspan="3" text-align="center"><b>物理名</b></td>
     <td><b>データ型</b></td>
     <td><b>省略</b></td>
     <td><b>設定値</b></td>
@@ -59,7 +59,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Action</td>
     <td>操作内容</td>
-    <td colspan="2" text-align="center">-</td>
+    <td colspan="3" text-align="center">-</td>
     <td>String</td>
     <td>-</td>
     <td>org.deviceconnect.action.RESPONSE</td>
@@ -68,7 +68,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Component</td>
     <td>呼び出し先Receiver名</td>
-    <td colspan="2" text-align="center">-</td>
+    <td colspan="3" text-align="center">-</td>
     <td>ComponentName</td>
     <td>-</td>
     <td>リクエスト送信先Receiver</td>
@@ -77,7 +77,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>セッションID</td>
-    <td colspan="2" text-align="center">requestCode</td>
+    <td colspan="3" text-align="center">requestCode</td>
     <td>int</td>
     <td>-</td>
     <td>リクエスト/レスポンスセッションID</td>
@@ -85,7 +85,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>処理結果</td>
-    <td colspan="2" text-align="center">result</td>
+    <td colspan="3" text-align="center">result</td>
     <td>int</td>
     <td>-</td>
     <td>0:正常応答<br>0以外:異常応答</td>
@@ -93,7 +93,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>オブジェクト</td>
-    <td colspan="2" text-align="center">recorder</td>
+    <td colspan="3" text-align="center">recorder</td>
     <td>Bundle[]</td>
     <td>-</td>
     <td>カメラデータ(Bundle)の配列</td>
@@ -101,8 +101,8 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td rowspan="7"></td>
-    <td >id</td>
+    <td rowspan="15"></td>
+    <td colspan="2">id</td>
     <td>String</td>
     <td>-</td>
     <td>カメラを識別するID</td>
@@ -110,7 +110,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >name</td>
+    <td colspan="2">name</td>
     <td>String</td>
     <td>-</td>
     <td>カメラの名前</td>
@@ -118,7 +118,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >state</td>
+    <td colspan="2">state</td>
     <td>String</td>
     <td>-</td>
     <td>"inactive": 停止中<br>"recording": レコーディング中<br>"paused": 一時停止中</td>
@@ -126,23 +126,88 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >imageWidth</td>
+    <td colspan="2">imageWidth</td>
     <td>int</td>
-    <td>-</td>
-    <td>レコーダーの横幅。単位はピクセル。</td>
+    <td>○</td>
+    <td>現在のレコーダーの横幅。単位はピクセル。録音の場合は省略可。</td>
   </tr>
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >imageHeight</td>
+    <td colspan="2">imageHeight</td>
     <td>int</td>
-    <td>-</td>
-    <td>レコーダーの縦幅。単位はピクセル。</td>
+    <td>○</td>
+    <td>現在のレコーダーの縦幅。単位はピクセル。録音の場合は省略可。</td>
   </tr>
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >mimeType</td>
+    <td colspan="2">previewWidth</td>
+    <td>int</td>
+    <td>○</td>
+    <td>現在のプレビューの横幅。単位はピクセル。録音の場合は省略可。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td colspan="2">previewHeight</td>
+    <td>int</td>
+    <td>○</td>
+    <td>現在のプレビューの縦幅。単位はピクセル。録音の場合は省略可。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td colspan="2">previewMaxFrameRate</td>
+    <td>double</td>
+    <td>○</td>
+    <td>現在のプレビューのフレームレートの最大値。単位はfps。録音の場合は省略可。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td colspan="2">audio</td>
+    <td>Bundle</td>
+    <td>○</td>
+    <td>音声に関する情報。省略可。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td rowspan="4"></td>
+    <td>channels</td>
+    <td>int</td>
+    <td>-</td>
+    <td>音声のチャンネル数。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td>sampleRate</td>
+    <td>int</td>
+    <td>-</td>
+    <td>音声のサンプルレート。単位はHz。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td>sampleSize</td>
+    <td>int</td>
+    <td>-</td>
+    <td>音声のサンプルサイズ。単位はビット。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td>blockSize</td>
+    <td>int</td>
+    <td>-</td>
+    <td>音声のブロックサイズ。単位はバイト。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td colspan="2">mimeType</td>
     <td>String</td>
     <td>-</td>
     <td>レコーダーのエンコードするタイプ。</td>
@@ -150,7 +215,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >config</td>
+    <td colspan="2">config</td>
     <td>String</td>
     <td>-</td>
     <td>カメラに設定がある場合には、ここに文字列としてデータが格納されている。</td>
@@ -440,53 +505,53 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
   </tr>
   <tr>
     <td>Extra</td>
-    <td>画像の横幅</td>
-    <td colspan="2" text-align="center">imageWidth</td>
-    <td>Bundle</td>
-    <td>-</td>
-    <td>サポートしているカメラの横幅の範囲。</td>
+    <td>撮影時の解像度</td>
+    <td colspan="2" text-align="center">imageSizes</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td>レコーダーのサポートする画像の解像度の一覧。録音の場合は省略可。プラグイン側でリサイズすることでサポートするサイズも含めてよい。</td>
   </tr>
   <tr>
     <td>Extra</td>
     <td>属性値</td>
     <td rowspan="2"></td>
-    <td >min</td>
+    <td >width</td>
     <td>int</td>
     <td>-</td>
-    <td>サポートしているカメラの横幅の最小値単位はピクセル。</td>
+    <td>画像の横幅。単位はピクセル。</td>
   </tr>
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >max</td>
+    <td >height</td>
     <td>int</td>
     <td>-</td>
-    <td>サポートしているカメラの横幅の最大値単位はピクセル。</td>
+    <td>画像の縦幅。単位はピクセル。</td>
   </tr>
   <tr>
     <td>Extra</td>
     <td>画像の縦幅</td>
-    <td colspan="2" text-align="center">imageHeight</td>
-    <td>Bundle</td>
-    <td>-</td>
-    <td>サポートしているカメラの縦幅の範囲。</td>
+    <td colspan="2" text-align="center">previewSizes</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td>プレビューで利用可能な解像度の一覧。録音の場合、またはプレビューを提供しない場合は省略可。プラグイン側でリサイズすることでサポートするサイズも含めてよい。</td>
   </tr>
   <tr>
     <td>Extra</td>
     <td>属性値</td>
     <td rowspan="2"></td>
-    <td >min</td>
+    <td >width</td>
     <td>int</td>
     <td>-</td>
-    <td>サポートしているカメラの縦幅の最小値単位はピクセル。</td>
+    <td>画像の横幅。単位はピクセル。</td>
   </tr>
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td >max</td>
+    <td >height</td>
     <td>int</td>
     <td>-</td>
-    <td>サポートしているカメラの縦幅の最大値単位はピクセル。</td>
+    <td>画像の縦幅。単位はピクセル。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -519,8 +584,11 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|プロファイル名|profile|String|-|mediastream_recording|
 |Extra|取得対象属性|attribute|String|-|options|
 |Extra|ターゲット|target|String|○|撮影するカメラを識別するID。|
-|Extra|動画録画するときの横幅|imageWidth|int|-|単位はピクセル。|
-|Extra|動画録画するときの縦幅|imageHeight|int|-|単位はピクセル。|
+|Extra|撮影時の横幅|imageWidth|int|○|単位はピクセル。imageHeightを指定するときは省略不可。Options API GETで返された値以外を指定した場合はパラメータエラー。|
+|Extra|撮影時の縦幅|imageHeight|int|○|単位はピクセル。imageWidthを指定するときは省略不可。Options API GETで返された値以外を指定した場合はパラメータエラー。|
+|Extra|プレビュー時の横幅|previewWidth|int|○|単位はピクセル。previewHeightを指定するときは省略不可。Options API GETで返された値以外を指定した場合はパラメータエラー。|
+|Extra|プレビュー時の縦幅|previewHeight|int|○|単位はピクセル。previewWidthを指定するときは省略不可。Options API GETで返された値以外を指定した場合はパラメータエラー。|
+|Extra|プレビュー時の最大フレームレート|previewMaxFrameRate|double|○|単位はfps。範囲は0.0より大きい小数値。|
 |Extra|MIMEタイプ|mimeType|String|-|動画録画・音声録音するときのエンコードするタイプ|
 
 ### レスポンス
@@ -644,15 +712,79 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|API名|api|String|-|API名|
 |Extra|プロファイル|profile|String|-|mediastream_recording|
 |Extra|アトリビュート|attribute|String|-|preview|
+|Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
 ### レスポンス
-|Intent|論理名|物理名|データ型|省略|設定値|
-|:--|:--|:--|:--|:--|:--|
-|Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
-|Component|呼び出し先Receiver名|-|ComponentName|レスポンス送信先Receiver|
-|Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
-|Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-|Extra|画像URI|uri|String|-|MotionJPEGのURI。|
+
+<table>
+  <tr>
+    <td><b>Intent</b></td>
+    <td><b>論理名</b></td>
+    <td colspan="2" text-align="center"><b>物理名</b></td>
+    <td><b>データ型</b></td>
+    <td><b>省略</b></td>
+    <td><b>設定値</b></td>
+  </tr>
+  <tr>
+    <td>Action</td>
+    <td>操作内容</td>
+    <td colspan="2" text-align="center">-</td>
+    <td>String</td>
+    <td>-</td>
+    <td>org.deviceconnect.action.RESPONSE</td>
+  </tr>
+
+  <tr>
+    <td>Component</td>
+    <td>呼び出し先Receiver名</td>
+    <td colspan="2" text-align="center">-</td>
+    <td>ComponentName</td>
+    <td>-</td>
+    <td>リクエスト送信先Receiver</td>
+  </tr>
+
+  <tr>
+    <td>Extra</td>
+    <td>セッションID</td>
+    <td colspan="2" text-align="center">requestCode</td>
+    <td>int</td>
+    <td>-</td>
+    <td>リクエスト/レスポンスセッションID。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>処理結果</td>
+    <td colspan="2" text-align="center">result</td>
+    <td>int</td>
+    <td>-</td>
+    <td>0:正常応答<br>0以外:異常応答</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>画像URI</td>
+    <td colspan="2" text-align="center">uri</td>
+    <td>String</td>
+    <td>-</td>
+    <td>MotionJPEGのURI。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>撮影時の解像度</td>
+    <td colspan="2" text-align="center">audio</td>
+    <td>Bundle</td>
+    <td>○</td>
+    <td>音声配信に関する情報。音声のみの配信をサポートしない場合は省略可。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
+    <td></td>
+    <td>uri</td>
+    <td>String</td>
+    <td>-</td>
+    <td>音声配信URI。</td>
+  </tr>
+</table>
 
 ## <a name="mediastream_preview_delete">MediaStream Recording Preview API DELETE
 |インターフェース名称|Version|種別|
@@ -673,6 +805,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|API名|api|String|-|API名|
 |Extra|プロファイル|profile|String|-|mediastream_recording|
 |Extra|アトリビュート|attribute|String|-|preview|
+|Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
