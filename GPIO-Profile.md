@@ -56,7 +56,7 @@ WebGPIO Draft Specification<br>
 |GPIO Digital API GET|1.0.0|同期I/F|
 
 ### 概要
-指定されたPINからデジタル値(0 or 1)を入力。
+指定されたPINからデジタル値 HIGH(1)またはLOW(1)を入力。
 
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
