@@ -50,7 +50,7 @@ WebGPIO Draft Specification<br>
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
 
-## <a name="digital">GPIO Digital API
+## <a name="digital_get">GPIO Digital API GET
 |インターフェース名称|Version|種別|
 |:--|:--|:--|
 |GPIO Digital API|1.0.0|同期I/F|
@@ -61,14 +61,15 @@ WebGPIO Draft Specification<br>
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
 |:--|:--|:--|:--|:--|:--|
-|Action|操作内容|-|String|-|org.deviceconnect.action.DELETE|
+|Action|操作内容|-|String|-|org.deviceconnect.action.GET|
 |Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
 |Extra|Receiver名|receiver|ComponentName|-|レスポンス返却先Receiver|
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|drive_controller|
-|Extra|取得対象属性|attribute|String|-|stop|
+|Extra|プロファイル名|profile|String|-|gpio|
+|Extra|アトリビュート|attribute|String|-|digital|
+|Extra|インターフェース|interface|String|-|pin番号|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -77,34 +78,4 @@ WebGPIO Draft Specification<br>
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-
-
-## <a name="rotate">Drive Controller Rotate API
-
-|インターフェース名称|Version|種別|
-|:--|:--|:--|
-|Drive Controller Rotate API|2.0.0|同期I/F|
-
-### 概要
-スマートデバイスを指定された向きに回転を開始する。
-
-### リクエスト
-|Intent|論理名|物理名|データ型|省略|設定値|
-|:--|:--|:--|:--|:--|:--|
-|Action|操作内容|-|String|-|org.deviceconnect.action.PUT|
-|Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
-|Extra|Receiver名|receiver|ComponentName|-|レスポンス返却先Receiver|
-|Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
-|Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
-|Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|drive_controller|
-|Extra|取得対象属性|attribute|String|-|rotate|
-|Extra|角度|angle|int|-|デバイスの方向(degree)<br>0~360|
-
-### レスポンス
-|Intent|論理名|物理名|データ型|省略|設定値|
-|:--|:--|:--|:--|:--|:--|
-|Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
-|Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
-|Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
-|Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
+|Extra|処理結果|value|int|-|PINの値、1 or 0が返ってくる。|
