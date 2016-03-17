@@ -35,7 +35,7 @@ WebGPIO Draft Specification<br>
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|gpio|
 |Extra|アトリビュート|attribute|String|-|export|
-|Extra|インターフェース|attribute|String|-|pin番号|
+|Extra|インターフェース|interface|String|-|pin番号|
 |Extra|値|mode|int|-|設定するモード<br>0:デジタルIN, 1:デジタルOUT, 2:アナログIN, 3:アナログOUT|
 
 ### レスポンス
@@ -46,10 +46,10 @@ WebGPIO Draft Specification<br>
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
 
-## <a name="stop">Drive Controller Stop API
+## <a name="digital">GPIO Digital API
 |インターフェース名称|Version|種別|
 |:--|:--|:--|
-|Drive Controller Stop API|2.0.0|同期I/F|
+|GPIO Digital API|1.0.0|同期I/F|
 
 ### 概要
 スマートデバイスに移動停止命令を送る。
