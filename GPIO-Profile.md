@@ -34,9 +34,9 @@ WebGPIO Draft Specification<br>
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|gpio|
-|Extra|取得対象属性|attribute|String|-|export|
-|Extra|角度|angle|int|-|デバイスの方向(degree)<br>0~360|
-|Extra|速度|speed|double|-|デバイスの動く速度<br>0.0~1.0|
+|Extra|アトリビュート|attribute|String|-|export|
+|Extra|インターフェース|attribute|String|-|pin番号|
+|Extra|値|mode|int|-|設定するモード<br>0:デジタルIN, 1:デジタルOUT, 2:アナログIN, 3:アナログOUT|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -45,7 +45,6 @@ WebGPIO Draft Specification<br>
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-
 
 ## <a name="stop">Drive Controller Stop API
 |インターフェース名称|Version|種別|
