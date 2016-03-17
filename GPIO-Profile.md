@@ -8,10 +8,11 @@
 
 
 ### 機能概要
-スマートデバイスの駆動処理を提供するAPI。
+General Purpose Input/Output（汎用入出力）にアクセスする機能を提供するProfile。
 
 ### 参考API
-なし
+WebGPIO Draft Specification
+[https://rawgit.com/browserobo/WebGPIO/master/index.html](https://rawgit.com/browserobo/WebGPIO/master/index.html)
 
 
 ## <a name="move">Drive Controller Move API
