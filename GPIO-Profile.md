@@ -120,7 +120,7 @@ WebGPIO Draft Specification<br>
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
 |:--|:--|:--|:--|:--|:--|
-|Action|操作内容|-|String|-|org.deviceconnect.action.PUT|
+|Action|操作内容|-|String|-|org.deviceconnect.action.DELETE|
 |Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
 |Extra|Receiver名|receiver|ComponentName|-|レスポンス返却先Receiver|
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
@@ -149,7 +149,7 @@ WebGPIO Draft Specification<br>
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
 |:--|:--|:--|:--|:--|:--|
-|Action|操作内容|-|String|-|org.deviceconnect.action.PUT|
+|Action|操作内容|-|String|-|org.deviceconnect.action.POST|
 |Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
 |Extra|Receiver名|receiver|ComponentName|-|レスポンス返却先Receiver|
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
