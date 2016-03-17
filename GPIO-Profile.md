@@ -167,3 +167,65 @@ WebGPIO Draft Specification<br>
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
+
+## <a name="analog_get">GPIO Analog API GET
+|インターフェース名称|Version|種別|
+|:--|:--|:--|
+|GPIO Analog API GET|1.0.0|同期I/F|
+
+### 概要
+指定されたPINのアナログ値を入力。
+
+### リクエスト
+|Intent|論理名|物理名|データ型|省略|設定値|
+|:--|:--|:--|:--|:--|:--|
+|Action|操作内容|-|String|-|org.deviceconnect.action.GET|
+|Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
+|Extra|Receiver名|receiver|ComponentName|-|レスポンス返却先Receiver|
+|Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
+|Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
+|Extra|API名|api|String|-|gotapi|
+|Extra|プロファイル名|profile|String|-|gpio|
+|Extra|アトリビュート|attribute|String|-|analog|
+|Extra|インターフェース|interface|String|-|pin番号|
+
+### レスポンス
+|Intent|論理名|物理名|データ型|省略|設定値|
+|:--|:--|:--|:--|:--|:--|
+|Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
+|Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
+|Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
+|Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
+|Extra|値|value|int|-|指定したPINのアナログの値|
+
+## <a name="analog_get">GPIO Analog API POST
+|インターフェース名称|Version|種別|
+|:--|:--|:--|
+|GPIO Analog API GET|1.0.0|同期I/F|
+
+### 概要
+指定されたPINのアナログ値を出力。
+
+### リクエスト
+|Intent|論理名|物理名|データ型|省略|設定値|
+|:--|:--|:--|:--|:--|:--|
+|Action|操作内容|-|String|-|org.deviceconnect.action.POST|
+|Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
+|Extra|Receiver名|receiver|ComponentName|-|レスポンス返却先Receiver|
+|Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
+|Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
+|Extra|API名|api|String|-|gotapi|
+|Extra|プロファイル名|profile|String|-|gpio|
+|Extra|アトリビュート|attribute|String|-|analog|
+|Extra|インターフェース|interface|String|-|pin番号|
+|Extra|値|value|int|-|出力するアナログ値|
+
+### レスポンス
+|Intent|論理名|物理名|データ型|省略|設定値|
+|:--|:--|:--|:--|:--|:--|
+|Action|操作内容|-|String|-|org.deviceconnect.action.RESPONSE|
+|Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
+|Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
+|Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
+
+
