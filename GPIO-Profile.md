@@ -9,7 +9,7 @@
 |[GPIO Digital API POST](#digital_post)|デジタルの出力。HIGH, LOWいずれかを出力|
 |[GPIO Analog API GET](#analog_get)|アナログの入力。|
 |[GPIO Analog API POST](#analog_post)|アナログの出力。PWMで出力。|
-|[GPIO On Change API](#onchange)|定期的な値の取得。|
+|[GPIO Change Event API](#onchange)|定期的な値の取得。|
 
 ### 機能概要
 General Purpose Input/Output（汎用入出力）にアクセスする機能を提供するProfile。
@@ -228,4 +228,11 @@ WebGPIO Draft Specification<br>
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
 
+## <a name="onchange">GPIO Change Event API
+|インターフェース名称|Version|種別|
+|:--|:--|:--|
+|GPIO Change Event API|1.0.0|非同期I/F(イベントI/F)|
+
+### 概要
+各PINで、入力状態のモードに設定されているPINの値を定期的に送信する。
 
