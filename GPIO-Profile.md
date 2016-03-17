@@ -3,9 +3,13 @@
 |API|機能概要|
 |:--|:--|
 |[GPIO Export API](#export)|出力/入力の種類を設定する。|
-|[GPIO Digital API](#digital)|デジタルの入出力。|
-|[GPIO Analog API](#analog)|アナログの入出力。|
-|[GPIO Event API](#event)|定期的な値の取得。|
+|[GPIO Digital API GET](#digital_get)|デジタルの入力。|
+|[GPIO Digital API PUT](#digital_put)|デジタルの出力。HIGHを出力。|
+|[GPIO Digital API DELECT](#digital_delete)|デジタルの出力。LOWを出力。|
+|[GPIO Digital API POST](#digital_post)|デジタルの出力。HIGH, LOWいずれかを出力|
+|[GPIO Analog API GET](#analog_get)|アナログの入力。|
+|[GPIO Analog API POST](#analog_post)|アナログの出力。PWMで出力。|
+|[GPIO On Change API](#onchange)|定期的な値の取得。|
 
 ### 機能概要
 General Purpose Input/Output（汎用入出力）にアクセスする機能を提供するProfile。
