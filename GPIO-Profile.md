@@ -236,3 +236,72 @@ WebGPIO Draft Specification<br>
 ### 概要
 各PINで、入力状態のモードに設定されているPINの値を定期的に送信する。
 
+### メッセージ
+<table>
+  <tr>
+    <td><b>Intent</b></td>
+    <td><b>論理名</b></td>
+    <td colspan="2" text-align="center"><b>物理名</b></td>
+    <td><b>データ型</b></td>
+    <td><b>省略</b></td>
+    <td><b>設定値</b></td>
+  </tr>
+  <tr>
+    <td>Action</td>
+    <td>操作内容</td>
+    <td colspan="2" text-align="center">-</td>
+    <td>String</td>
+    <td>-</td>
+    <td>org.deviceconnect.action.EVENT</td>
+  </tr>
+  <tr>
+    <td>Component</td>
+    <td>呼び出し先Receiver名</td>
+    <td colspan="2" text-align="center">-</td>
+    <td>ComponentName</td>
+    <td>-</td>
+    <td>リクエスト送信先Receiver</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>サービスID</td>
+    <td colspan="2" text-align="center">serviceId</td>
+    <td>String</td>
+    <td>-</td>
+    <td>取得対象スマートデバイス</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>プロファイル名</td>
+    <td colspan="2" text-align="center">profile</td>
+    <td>String</td>
+    <td>-</td>
+    <td>gpio</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>コールバック名</td>
+    <td colspan="2" text-align="center">attribute</td>
+    <td>String</td>
+    <td>-</td>
+    <td>onchange</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>セッションキー</td>
+    <td colspan="2" text-align="center">sessionKey</td>
+    <td>String</td>
+    <td>-</td>
+    <td>イベントセッションID</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>オブジェクト</td>
+    <td colspan="2" text-align="center">pins</td>
+    <td>Bundle</td>
+    <td>-</td>
+    <td>各ピンの値</td>
+  </tr>
+ 
+
+</table>
