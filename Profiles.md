@@ -38,3 +38,4 @@
 |[[TV|TV-Profile]]|TV機器を操作する機能を提供するProfile|
 |[[Vibration|Vibration-Profile]]|バイブレーション操作機能を提供するProfile|
 |[[VideoChat|VideoChat-Profile]]|ビデオチャット機能を提供するProfile|
+|[[GPIO|GPIO-Profile]]|General Purpose Input/Output（汎用入出力）にアクセスする機能を提供するProfile|
