@@ -78,7 +78,7 @@ WebGPIO Draft Specification<br>
 |Component|呼び出し先Receiver名|-|ComponentName|-|レスポンス送信先Receiver|
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
-|Extra|処理結果|value|int|-|PINの値、1 or 0が返ってくる。|
+|Extra|処理結果|value|int|-|PINの値、HIGH(1) or LOW(0)が返ってくる。|
 
 ## <a name="digital_put">GPIO Digital API PUT
 |インターフェース名称|Version|種別|
