@@ -11,7 +11,7 @@
 General Purpose Input/Output（汎用入出力）にアクセスする機能を提供するProfile。
 
 ### 参考API
-WebGPIO Draft Specification
+WebGPIO Draft Specification<br>
 [https://rawgit.com/browserobo/WebGPIO/master/index.html](https://rawgit.com/browserobo/WebGPIO/master/index.html)
 
 
