@@ -5,7 +5,7 @@
 |[GPIO Export API](#export)|出力/入力の種類を設定する。|
 |[GPIO Digital API](#digital)|デジタルの入出力。|
 |[GPIO Analog API](#analog)|アナログの入出力。|
-
+|[GPIO Event API](#event)|定期的な値の取得。|
 
 ### 機能概要
 General Purpose Input/Output（汎用入出力）にアクセスする機能を提供するProfile。
@@ -15,14 +15,14 @@ WebGPIO Draft Specification<br>
 [https://rawgit.com/browserobo/WebGPIO/master/index.html](https://rawgit.com/browserobo/WebGPIO/master/index.html)
 
 
-## <a name="move">Drive Controller Move API
+## <a name="export">GPIO Export API
 
 |インターフェース名称|Version|種別|
 |:--|:--|:--|
-|Drive Controller Move API|2.0.0|同期I/F|
+|GPIO Export API|1.0.0|同期I/F|
 
 ### 概要
-スマートデバイスを指定された方向に移動開始する。
+出力/入力の種類を設定する。
 
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -33,8 +33,8 @@ WebGPIO Draft Specification<br>
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|drive_controller|
-|Extra|取得対象属性|attribute|String|-|move|
+|Extra|プロファイル名|profile|String|-|gpio|
+|Extra|取得対象属性|attribute|String|-|export|
 |Extra|角度|angle|int|-|デバイスの方向(degree)<br>0~360|
 |Extra|速度|speed|double|-|デバイスの動く速度<br>0.0~1.0|
 
