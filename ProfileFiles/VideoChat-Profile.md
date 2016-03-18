@@ -453,7 +453,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td rowspan=4></td>
+    <td rowspan=5></td>
     <td colspan=3>name</td>
     <td>String</td>
     <td>-</td>
@@ -483,6 +483,15 @@ VideoChatの接続を行う。
     <td>Bundle[]</td>
     <td>○</td>
     <td>.</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>オブジェクト</td>
+    <td rowspan=4></td>
+    <td colspan=1>uri</td>
+    <td>String</td>
+    <td>○</td>
+    <td>映像のリソースURI。省略された場合は映像無し。但し、videoとaudioの両方が省略されることは無い。</td>
   </tr>
 </table>
 
