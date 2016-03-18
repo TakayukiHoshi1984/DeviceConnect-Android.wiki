@@ -454,7 +454,7 @@ VideoChatの接続を行う。
     <td>Extra</td>
     <td>属性値</td>
     <td rowspan=4></td>
-    <td> colspan="3" name</td>
+    <td colspan=3>name</td>
     <td>String</td>
     <td>-</td>
     <td>発信元デバイスの名前。</td>
@@ -462,7 +462,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td> colspan="3" addressId</td>
+    <td colspan=3>addressId</td>
     <td>String</td>
     <td>-</td>
     <td>発信元デバイスのアドレス。</td>
