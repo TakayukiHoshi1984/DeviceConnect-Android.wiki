@@ -469,19 +469,20 @@ VideoChatの接続を行う。
   </tr>
   <tr>
     <td>Extra</td>
-    <td>属性値</td>
-    <td>video</td>
-    <td>String</td>
+    <td>オブジェクト</td>
+    <td>remote</td>
+    <td>Bundle[]</td>
     <td>○</td>
-    <td>映像のリソースURI。</td>
+    <td></td>
   </tr>
   <tr>
     <td>Extra</td>
-    <td>属性値</td>
-    <td>audio</td>
-    <td>String</td>
+    <td>オブジェクト</td>
+    <td rowspan=4></td>
+    <td>video</td>
+    <td>Bundle[]</td>
     <td>○</td>
-    <td>音声のリソースURI。</td>
+    <td>.</td>
   </tr>
 </table>
 
