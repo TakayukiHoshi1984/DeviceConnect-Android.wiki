@@ -482,7 +482,7 @@ VideoChatの接続を行う。
     <td colspan=2>video</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td>.</td>
+    <td></td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -524,7 +524,63 @@ VideoChatの接続を行う。
     <td>○</td>
     <td>通知時点での高さ（可変）</td>
   </tr>
-
+  <tr>
+    <td>Extra</td>
+    <td>音声関連情報</td>
+    <td rowspan=7></td>
+    <td colspan=2>audio</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>音声リソースURI</td>
+    <td rowspan=6></td>
+    <td colspan=1>uri</td>
+    <td>String</td>
+    <td>○</td>
+    <td>音声のリソースURI。省略された場合は音声無し。但し、videoとaudioの両方が省略されることは無い。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルレート</td>
+    <td colspan=1>sampleRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>チャンネル数</td>
+    <td colspan=1>channels</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルサイズ</td>
+    <td colspan=1>sampleSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>ブロックサイズ</td>
+    <td colspan=1>blockSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
 </table>
 
 ## <a name="videochat_hangup">VideoChat Hangup Event API
