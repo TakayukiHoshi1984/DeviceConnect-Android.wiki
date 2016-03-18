@@ -469,8 +469,122 @@ VideoChatの接続を行う。
   </tr>
   <tr>
     <td>Extra</td>
-    <td>オブジェクト</td>
+    <td>相手局リソース情報</td>
     <td colspan=3>remote</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>映像関連情報</td>
+    <td rowspan=6></td>
+    <td colspan=2>video</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>映像リソースURI</td>
+    <td rowspan=5></td>
+    <td colspan=1>uri</td>
+    <td>String</td>
+    <td>○</td>
+    <td>映像のリソースURI。省略された場合は映像無し。但し、videoとaudioの両方が省略されることは無い。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>フレームレート</td>
+    <td colspan=1>frameRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>幅</td>
+    <td colspan=1>width</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での幅（可変）</td>
+  <tr>
+    <td>Extra</td>
+    <td>高さ</td>
+    <td colspan=1>height</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での高さ（可変）</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>音声関連情報</td>
+    <td rowspan=7></td>
+    <td colspan=2>audio</td>
+    <td>Bundle[]</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>音声リソースURI</td>
+    <td rowspan=6></td>
+    <td colspan=1>uri</td>
+    <td>String</td>
+    <td>○</td>
+    <td>音声のリソースURI。省略された場合は音声無し。但し、videoとaudioの両方が省略されることは無い。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルレート</td>
+    <td colspan=1>sampleRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>チャンネル数</td>
+    <td colspan=1>channels</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  <tr>
+    <td>Extra</td>
+    <td>サンプルサイズ</td>
+    <td colspan=1>sampleSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>ブロックサイズ</td>
+    <td colspan=1>blockSize</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>自局リソース情報</td>
+    <td colspan=3>local</td>
     <td>Bundle[]</td>
     <td>○</td>
     <td></td>
