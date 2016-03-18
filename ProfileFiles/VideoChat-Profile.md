@@ -470,7 +470,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>オブジェクト</td>
-    <td>remote</td>
+    <td colspan=3>remote</td>
     <td>Bundle[]</td>
     <td>○</td>
     <td></td>
