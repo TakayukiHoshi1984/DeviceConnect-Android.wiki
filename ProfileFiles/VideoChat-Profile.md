@@ -473,7 +473,7 @@ VideoChatの接続を行う。
     <td colspan=3>remote</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td></td>
+    <td>相手局リソース情報</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -482,7 +482,7 @@ VideoChatの接続を行う。
     <td colspan=2>video</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td></td>
+    <td>映像関連情報</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -499,7 +499,7 @@ VideoChatの接続を行う。
     <td colspan=1>mimeType</td>
     <td>String</td>
     <td>○</td>
-    <td></td>
+    <td>映像リソースのMIMEタイプ。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -507,7 +507,7 @@ VideoChatの接続を行う。
     <td colspan=1>frameRate</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>映像リソースのフレームレート。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -531,7 +531,7 @@ VideoChatの接続を行う。
     <td colspan=2>audio</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td></td>
+    <td>音声関連情報</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -548,7 +548,7 @@ VideoChatの接続を行う。
     <td colspan=1>mimeType</td>
     <td>String</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのMIMEタイプ。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -556,7 +556,7 @@ VideoChatの接続を行う。
     <td colspan=1>sampleRate</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのサンプルレート。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -564,14 +564,14 @@ VideoChatの接続を行う。
     <td colspan=1>channels</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのチャンネル数。</td>
   <tr>
     <td>Extra</td>
     <td>サンプルサイズ</td>
     <td colspan=1>sampleSize</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのサンプルサイズ。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -579,7 +579,7 @@ VideoChatの接続を行う。
     <td colspan=1>blockSize</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのブロックサイズ。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -596,7 +596,7 @@ VideoChatの接続を行う。
     <td colspan=2>video</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td></td>
+    <td>映像関連情報</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -613,7 +613,7 @@ VideoChatの接続を行う。
     <td colspan=1>mimeType</td>
     <td>String</td>
     <td>○</td>
-    <td></td>
+    <td>映像リソースのMIMEタイプ。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -621,7 +621,7 @@ VideoChatの接続を行う。
     <td colspan=1>frameRate</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>映像リソースのフレームレート。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -645,7 +645,7 @@ VideoChatの接続を行う。
     <td colspan=2>audio</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td></td>
+    <td>音声関連情報</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -662,7 +662,7 @@ VideoChatの接続を行う。
     <td colspan=1>mimeType</td>
     <td>String</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのMIMEタイプ。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -670,7 +670,7 @@ VideoChatの接続を行う。
     <td colspan=1>sampleRate</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのサンプルレート。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -678,14 +678,14 @@ VideoChatの接続を行う。
     <td colspan=1>channels</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのチャンネル数。</td>
   <tr>
     <td>Extra</td>
     <td>サンプルサイズ</td>
     <td colspan=1>sampleSize</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのサンプルサイズ。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -693,7 +693,7 @@ VideoChatの接続を行う。
     <td colspan=1>blockSize</td>
     <td>int</td>
     <td>○</td>
-    <td></td>
+    <td>音声リソースのブロックサイズ。</td>
   </tr>
 </table>
 
