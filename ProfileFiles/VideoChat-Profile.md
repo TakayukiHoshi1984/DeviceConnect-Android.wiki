@@ -479,7 +479,7 @@ VideoChatの接続を行う。
     <td>Extra</td>
     <td>オブジェクト</td>
     <td rowspan=4></td>
-    <td>video</td>
+    <td colspan=2>video</td>
     <td>Bundle[]</td>
     <td>○</td>
     <td>.</td>
