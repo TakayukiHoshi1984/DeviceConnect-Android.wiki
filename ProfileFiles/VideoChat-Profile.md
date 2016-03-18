@@ -389,7 +389,7 @@ VideoChatの接続を行う。
   <tr>
     <td><b>Intent</b></td>
     <td><b>論理名</b></td>
-    <td colspan="2" text-align="center"><b>物理名</b></td>
+    <td colspan="4" text-align="center"><b>物理名</b></td>
     <td><b>データ型</b></td>
     <td><b>省略</b></td>
     <td><b>設定値</b></td>
