@@ -453,7 +453,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td rowspan=5></td>
+    <td rowspan=30></td>
     <td colspan=3>name</td>
     <td>String</td>
     <td>-</td>
@@ -477,7 +477,7 @@ VideoChatの接続を行う。
   </tr>
   <tr>
     <td>Extra</td>
-    <td>オブジェクト</td>
+    <td>映像関連情報</td>
     <td rowspan=4></td>
     <td colspan=2>video</td>
     <td>Bundle[]</td>
@@ -486,13 +486,49 @@ VideoChatの接続を行う。
   </tr>
   <tr>
     <td>Extra</td>
-    <td>オブジェクト</td>
+    <td>映像リソースURI</td>
     <td rowspan=4></td>
     <td colspan=1>uri</td>
     <td>String</td>
     <td>○</td>
     <td>映像のリソースURI。省略された場合は映像無し。但し、videoとaudioの両方が省略されることは無い。</td>
   </tr>
+  <tr>
+    <td>Extra</td>
+    <td>MIME Type</td>
+    <td rowspan=4></td>
+    <td colspan=1>mimeType</td>
+    <td>String</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>フレームレート</td>
+    <td rowspan=4></td>
+    <td colspan=1>frameRate</td>
+    <td>int</td>
+    <td>○</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>幅</td>
+    <td rowspan=4></td>
+    <td colspan=1>width</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での幅（可変）</td>
+  <tr>
+    <td>Extra</td>
+    <td>高さ</td>
+    <td rowspan=4></td>
+    <td colspan=1>height</td>
+    <td>int</td>
+    <td>○</td>
+    <td>通知時点での高さ（可変）</td>
+  </tr>
+
 </table>
 
 ## <a name="videochat_hangup">VideoChat Hangup Event API
