@@ -478,7 +478,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>映像関連情報</td>
-    <td rowspan=4></td>
+    <td rowspan=6></td>
     <td colspan=2>video</td>
     <td>Bundle[]</td>
     <td>○</td>
@@ -487,7 +487,7 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>映像リソースURI</td>
-    <td rowspan=4></td>
+    <td rowspan=5></td>
     <td colspan=1>uri</td>
     <td>String</td>
     <td>○</td>
