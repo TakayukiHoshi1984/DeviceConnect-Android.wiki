@@ -587,7 +587,7 @@ VideoChatの接続を行う。
     <td colspan=3>local</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td></td>
+    <td>自局リソース情報</td>
   </tr>
   <tr>
     <td>Extra</td>
