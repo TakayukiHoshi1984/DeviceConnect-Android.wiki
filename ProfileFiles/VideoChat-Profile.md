@@ -496,7 +496,6 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>MIME Type</td>
-    <td rowspan=4></td>
     <td colspan=1>mimeType</td>
     <td>String</td>
     <td>○</td>
@@ -505,7 +504,6 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>フレームレート</td>
-    <td rowspan=4></td>
     <td colspan=1>frameRate</td>
     <td>int</td>
     <td>○</td>
@@ -514,7 +512,6 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>幅</td>
-    <td rowspan=4></td>
     <td colspan=1>width</td>
     <td>int</td>
     <td>○</td>
@@ -522,7 +519,6 @@ VideoChatの接続を行う。
   <tr>
     <td>Extra</td>
     <td>高さ</td>
-    <td rowspan=4></td>
     <td colspan=1>height</td>
     <td>int</td>
     <td>○</td>
