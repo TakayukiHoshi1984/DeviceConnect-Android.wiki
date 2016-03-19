@@ -90,14 +90,31 @@ Importが終わったら、このようなウィンドウが表示されます�
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
 
-## <a name="section3">3. デバイス(Genuino)との接続</a>
+## <a name="section3">3. デバイス(Arduino/Genuino)との接続</a>
 
-AndroidデバイスとGenuinoをUSBで接続します。
+AndroidデバイスとArduino/GenuinoをUSBで接続します。
 
 <a href="FaBoAndroid/FaBoImage10.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage10.png" border="0" width="304" alt="" />
+<img src="FaBoAndroid/FaBoImage10.png" border="0" width="500" alt="" />
 </a>
 
-Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に内部分裂しています。本プラグインは、Arduino LLC(Ardiono.cc)のArduino/Geduinoに対応しています。Arduino LLC(Ardiono.cc)は、米国では商標を保持しているためArduinoという製品名で売られ、米国意外ではGeduinoという製品名で売られています。本プラグインでは、国内で流通するGeduinoをサポートしています。Arduino.org製のArduinoは現時点ではサポートしていません。
+Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に内部分裂しています。本プラグインは、Arduino LLC(Ardiono.cc)のArduino/Geduinoに対応しています。Arduino LLC(Ardiono.cc)製のArduino/Geduinoは、米国では商標を保持しているためArduinoという製品名で売られ、米国以外ではGeduinoという製品名で売られています。本プラグインでは、国内で流通するGeduinoをサポートしています。Arduino.org製のArduinoは現時点ではサポートしていません。
+
+対応デバイス
+|製品名|説明|
+|:--|:--|
+|<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno">Geduino Uno</a>|Arduino LLC(Ardiono.cc)製のArduino|
+|<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno">Arduino Uno</a>|Arduino LLC(Ardiono.cc)製のArduino|
+
+非対応デバイス
+|製品名|説明|
+|:--|:--|
+|<a href="http://www.arduino.org/products/boards/4-arduino-boards/arduino-uno">Arduino Uno</a>|Arduino SRL(Ardiono.org)製のArduino|
+
+Arduino/GenuinoにFaBo Out/In Shieldを追加する事で、FaBoのモジュール群も追加できるようになります。
+
+<a href="FaBoAndroid/FaBoImage11.png" target="_blank">
+<img src="FaBoAndroid/FaBoImage11.png" border="0" width="500" alt="" />
+</a>
 
 
