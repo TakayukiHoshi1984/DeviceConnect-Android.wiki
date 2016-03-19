@@ -4,7 +4,7 @@
 * [2. プロジェクトのImport手順](#section2)
    * [2.1. dConnectDeviceFaBoのImport](#section2.1)
    * [2.2. dConnectDeviceFaBoのBuild](#section2.2)
-* [3. デバイス(Arduino/Geduino)との接続](#section3)
+* [3. デバイス(Genuino)との接続](#section3)
 
 ####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="utf-8.png" target="_blank">
@@ -90,5 +90,14 @@ Importが終わったら、このようなウィンドウが表示されます�
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
 
-## <a name="section3">3. デバイス(Arduino/Geduino)との接続</a>
+## <a name="section3">3. デバイス(Genuino)との接続</a>
+
+AndroidデバイスとGenuinoをUSBで接続します。
+
+<a href="FaBoAndroid/FaBoImage10.png" target="_blank">
+<img src="FaBoAndroid/FaBoImage10.png" border="0" width="304" alt="" />
+</a>
+
+Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に内部分裂しています。本プラグインは、Arduino LLC(Ardiono.cc)のArduino/Geduinoに対応しています。Arduino LLC(Ardiono.cc)は、米国では商標を保持しているためArduinoという製品名で売られ、米国意外ではGeduinoという製品名で売られています。本プラグインでは、国内で流通するGeduinoをサポートしています。Arduino.org製のArduinoは現時点ではサポートしていません。
+
 
