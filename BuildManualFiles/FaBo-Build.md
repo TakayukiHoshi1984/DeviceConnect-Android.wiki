@@ -111,7 +111,7 @@ Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に
 |:--|:--|
 |<a href="http://www.arduino.org/products/boards/4-arduino-boards/arduino-uno">Arduino Uno</a>|Arduino SRL(Ardiono.org)製のArduino|
 
-Arduino/GenuinoにFaBo Out/In Shieldを追加する事で、FaBoのモジュール群も追加できるようになります。
+Arduino/GenuinoにFaBo Out/In Shieldを追加する事で、<a href="http://wwww.fabo.io">FaBo</a>のモジュール群も追加できるようになります。
 
 <a href="FaBoAndroid/FaBoImage11.png" target="_blank">
 <img src="FaBoAndroid/FaBoImage11.png" border="0" width="500" alt="" />
