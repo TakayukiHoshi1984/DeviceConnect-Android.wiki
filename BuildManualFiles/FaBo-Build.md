@@ -101,12 +101,14 @@ AndroidデバイスとArduino/GenuinoをUSBで接続します。
 Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に内部分裂しています。本プラグインは、Arduino LLC(Ardiono.cc)のArduino/Geduinoに対応しています。Arduino LLC(Ardiono.cc)製のArduino/Geduinoは、米国では商標を保持しているためArduinoという製品名で売られ、米国以外ではGeduinoという製品名で売られています。本プラグインでは、国内で流通するGeduinoをサポートしています。Arduino.org製のArduinoは現時点ではサポートしていません。
 
 対応デバイス
+
 |製品名|説明|
 |:--|:--|
 |<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno">Geduino Uno</a>|Arduino LLC(Ardiono.cc)製のArduino|
 |<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno">Arduino Uno</a>|Arduino LLC(Ardiono.cc)製のArduino|
 
 非対応デバイス
+
 |製品名|説明|
 |:--|:--|
 |<a href="http://www.arduino.org/products/boards/4-arduino-boards/arduino-uno">Arduino Uno</a>|Arduino SRL(Ardiono.org)製のArduino|
