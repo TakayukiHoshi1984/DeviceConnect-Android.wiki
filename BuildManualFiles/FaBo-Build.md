@@ -44,7 +44,6 @@ dConnectDeviceFaBoは<br>
 ### <a name="section2.2">2.2 dConnectDeviceFaBo のBuild</a>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
-赤く囲まれたところを押してProjectを選択してください。
 
 <a href="FaBoAndroid/FaBoImage3.png" target="_blank">
 <img src="FaBoAndroid/FaBoImage3.png" border="0" width="304" alt="" />
