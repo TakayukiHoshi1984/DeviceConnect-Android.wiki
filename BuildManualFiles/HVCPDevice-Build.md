@@ -31,7 +31,7 @@ Android HVCプラグインのBuildに必要なパッケージは以下の通り�
 
 ### <a name="section2.1">2.1 usb-serial-for-androidのImport
 
-dConnectDeviceHVCPデバイスプラグインをビルドするためには、mik3y様の[usb-serial-for-android](https://github.com/mik3y/usb-serial-for-android)というライブラリを以下の場所に配置する必要があります。
+dConnectDeviceHVCPデバイスプラグインをビルドするためには、mik3y様の[usb-serial-for-android-master](https://github.com/mik3y/usb-serial-for-android)というライブラリを以下の場所に配置する必要があります。
 
 ```
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHVCP 
