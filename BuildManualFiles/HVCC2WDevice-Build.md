@@ -58,7 +58,7 @@ HVC-C2Wのサンプルアプリは、GitHubの以下のサイトで公開され�
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHVCC2W/app/src/main/jniLibs
 ```
 
-**HVC_C2W_SDK_Android/libs/のlibHVCW.soにはjniのインターフェースが入っていないため、このままではデバイスプラグインインストール時に落ちてしまいます。そのため、libHVCW.soのみは、[こちら](https://github.com/OmronSensingEggProject/HVC_C2W_SDK_Android/tree/master/sample/demo/hvc_c2w_sample/app/src/main/jniLibs)のディレクトリに配置されているものを使用してください。**
+**HVC_C2W_SDK_Android/libs/のlibHVCW.soにはjni部分が入っていないため、このままではデバイスプラグインインストール時にエラーが起きてしまいます。そのため、libHVCW.soのみは、[こちら](https://github.com/OmronSensingEggProject/HVC_C2W_SDK_Android/tree/master/sample/demo/hvc_c2w_sample/app/src/main/jniLibs)のディレクトリに配置されているものを使用してください。**
 
 
 ### <a name="section2.3">2.3 dConnectDeviceHVCC2WのImport</a>
