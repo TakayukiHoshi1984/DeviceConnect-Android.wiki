@@ -198,3 +198,16 @@
   </tr>
 
 </table>
+
+
+## <a name="key_id_definition">KeyのID定義について
+KeyのIDは、Key type + Key codeで構成される。
+Key codeについては、デバイスに依存するため、デバイスで定義されたKey codeを使用すること。
+デバイスプラグインとしての再定義は行わない。
+
+|Key type 定義|設定値|定義内容|
+|:--|:--|:--|
+|KEYTYPE_STD_KEY|0x00000000|Key type (Standard Keyboard)|
+|KEYTYPE_MEDIA_CTRL|0x00000200|Key type (Media Control)|
+|KEYTYPE_DPAD_BUTTON|0x00000400|Key type (Directional Pad / Button)|
+|KEYTYPE_USER|0x00008000|Key type (User defined)|
