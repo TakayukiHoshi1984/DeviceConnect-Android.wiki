@@ -1,9 +1,12 @@
 
 ## 目次
 * [1. dConnectDeviceSpheroのBuildに必要なパッケージ](#section1)
+   * [1.1. Device Connect SDK](#section1.1)
+   * [1.2. 外部SDK](#section1.2)
 * [2. プロジェクトのImport手順](#section2)
-   * [2.1. dConnectDeviceHostのImport](#section2.1)
-   * [2.2. dConnectDeviceHostのBuild](#section2.2)
+   * [2.1. 外部SDKの設定](#section2.1)
+   * [2.2. dConnectDeviceHostのImport](#section2.2)
+   * [2.3. dConnectDeviceHostのBuild](#section2.3)
 
 ####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="utf-8.png" target="_blank">
@@ -18,10 +21,17 @@
 
 Android SpheroプラグインのBuildに必要なパッケージは以下の通りになります。
 
-|プロジェクト|説明|
+### <a name="section1.1"> 1.1. Device Connect SDK</a>
+
+|項目|説明|
 |:--|:--|
 |dConnectDevicePluginSDK|デバイスプラグイン用のSDK。dConnectSDKAndroidをライブラリとして参照。|
-|dConnectSDKAndroid|Androidに関連する部分のSDK|
+|dConnectSDKAndroid|Androidに関連する部分のSDK。|
+
+### <a name="section1.2"> 1.2. 外部SDK</a>
+|項目|説明|
+|:--|:--|
+|Sphero for Android|Android端末からSpheroにアクセスするためのAPIを提供するSDK。|
 
 ## <a name="section2"> 2. プロジェクトのImport手順</a>
 
@@ -29,7 +39,41 @@ Android SpheroプラグインのBuildに必要なパッケージは以下の通�
 また、本書ではandroidフォルダにプロジェクトをチェックアウトしたことを前提で説明を行います。<br>
 {AndroidSDKのルートフォルダ}はAndroidSDKをインストールしたフォルダであることを前提で説明を行います。以下の画像では、sdkが{Android SDKのルートフォルダ}にあたります。
 
-### <a name="section2.1">2.1 dConnectDeviceSpheroのImport</a>
+### <a name="section2.1">2.1. 外部SDKの設定</a>
+下記のGitHubのページにて、Android用のSDKをダウンロードしてください。
+
+<a href="https://github.com/orbotix/Sphero-Android-SDK">https://github.com/orbotix/Sphero-Android-SDK</a>
+
+ダウンロード後、PC上の任意の場所に解凍してください。以下、解凍したフォルダのパスを{Sphero SDK}とします。
+
+下記のフォルダにSDKのJARファイルが配置されています。
+
+```
+{Sphero SDK}/library/RobotLibrary.jar
+```
+
+下記のlibsフォルダを作成し、そこに上記のJARファイルをコピーしてください。
+
+```
+{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSphero/app/libs
+```
+
+下記のフォルダにSDKのsoファイルが配置されています。
+
+```
+{Sphero SDK}/library/libs
+```
+
+下記のlibsフォルダを作成し、そこに上記のSOファイルをフォルダごとコピーしてください。
+
+```
+{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSphero/app/src/main/libs
+```
+
+以上により、外部SDKへの依存関係が解決されます。
+
+
+### <a name="section2.2">2.2 dConnectDeviceSpheroのImport</a>
 
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
@@ -46,7 +90,7 @@ dConnectDeviceSpheroは<br>
 <img src="SpheroAndroid/SpheroImage2.png" border="0" width="443" alt="" />
 </a>
 
-### <a name="section2.2">2.2 dConnectDeviceSpheroのBuild</a>
+### <a name="section2.3">2.3 dConnectDeviceSpheroのBuild</a>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
