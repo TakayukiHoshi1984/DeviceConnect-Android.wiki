@@ -1,0 +1,169 @@
+## 目次
+|API|機能概要|
+|:--|:--|
+|[ECG API](#ecg)|デバイスのECG計測イベントを通知する。|
+
+
+## 機能概要
+デバイスのECGのイベントを通知するための機能。
+
+## 参考API
+なし
+
+## <a name="ecg">ECG API</a>
+|インターフェース名称|Version|種別|
+|:--|:--|:--|
+|ECG API|2.0.0|非同期I/F(イベントI/F)|
+
+### 概要
+デバイスのECG計測イベントを通知する。
+
+### イベント情報
+|イベント名|Content-Type|
+|:--|:--|
+|/gotapi/ecg/onECG|application/json|
+
+### メッセージ
+<table>
+  <tr>
+    <td><b>Intent</b></td>
+    <td><b>論理名</b></td>
+    <td colspan="2" text-align="center"><b>物理名</b></td>
+    <td><b>データ型</b></td>
+    <td><b>省略</b></td>
+    <td><b>設定値</b></td>
+  </tr>
+  <tr>
+    <td>Action</td>
+    <td>操作内容</td>
+    <td colspan="2" text-align="center">-</td>
+    <td>String</td>
+    <td>-</td>
+    <td>org.deviceconnect.action.EVENT</td>
+  </tr>
+  <tr>
+    <td>Component</td>
+    <td>呼び出し先Receiver名</td>
+    <td colspan="2" text-align="center">-</td>
+    <td >ComponentName</td>
+    <td>-</td>
+    <td>リクエスト送信先Receiver</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>サービスID</td>
+    <td colspan="2" text-align="center">serviceId</td>
+    <td>String</td>
+    <td>-</td>
+    <td>取得対象スマートデバイス</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>プロファイル名</td>
+    <td colspan="2" text-align="center">profile</td>
+    <td>String</td>
+    <td>-</td>
+    <td>ecg</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>コールバック名</td>
+    <td colspan="2" text-align="center">attribute</td>
+    <td>String</td>
+    <td>-</td>
+    <td>onECG</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>セッションキー</td>
+    <td colspan="2" text-align="center">sessionKey</td>
+    <td>String</td>
+    <td>-</td>
+    <td>イベントセッションID</td>
+  </tr>
+
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGオブジェクト</td>
+    <td colspan="2" text-align="center">ecg</td>
+    <td>object</td>
+    <td>-</td>
+    <td>検出値、検出したデバイスの情報を取得する。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECG</td>
+    <td rowspan="50"></td>
+    <td >value</td>
+    <td>double</td>
+    <td>-</td>
+    <td>ターゲットデバイスによって測定されたECG。取得できない場合は-1を返す。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGのMDER Float値</td>
+    <td >mderFloat</td>
+    <td>String</td>
+    <td>-</td>
+    <td>ターゲットデバイスによって測定されたECGを、16進数のMDER Float値で表している。取得できない場合は-1の16進数文字列を返す。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGのタイプ</td>
+    <td >type</td>
+    <td>String</td>
+    <td>-</td>
+    <td>この値が「ecg beat」であることを表す文字列を返す。取得できない場合は、空文字を返す。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGのオブジェクトのタイプのコード</td>
+    <td >typeCode</td>
+    <td>String</td>
+    <td>-</td>
+    <td>「663568」という「ecg beat」を意味するコードを返す。取得できない場合は、空文字を返す。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGの単位</td>
+    <td >unit</td>
+    <td>String</td>
+    <td>-</td>
+    <td>「mVolt * miliSecond」のように人間がわかるように単位を返す。取得できない場合は、空文字を返す。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGの単位コード</td>
+    <td >unitCode</td>
+    <td>String</td>
+    <td>-</td>
+    <td>「3328」という「mVolt * miliSecond」を意味するコードを返す。取得できない場合は、空文字を返す。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGのタイムスタンプ</td>
+    <td >timeStamp</td>
+    <td>long</td>
+    <td>-</td>
+    <td>測定が行われた測定時間。ミリ秒のUnixタイムスタンプで返す。</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+
+    <td>ECGのタイムスタンプ文字列</td>
+    <td >timeStampString</td>
+    <td>String</td>
+    <td>-</td>
+    <td>タイムスタンプと同じタイムスタンプを「YYYYMMDDHHMMSS.sss+/-HHMM」の形式で返す。</td>
+  </tr>
+
+</table>
+
