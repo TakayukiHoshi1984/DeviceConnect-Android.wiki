@@ -40,13 +40,13 @@ Android LinkingプラグインのBuildに必要なパッケージは以下の通
 
 ### <a name="section2.1">2.1. 外部SDKの設定</a>
 #### <a name="section2.1.1">2.1.1. Linking SDK</a>
-下記のページにて、所定の手順に従い、Android用のSDK ver 1.1.0をダウンロードしてください。
+下記のページにて、所定の手順に従い、Android用のSDK ver 2.0.0をダウンロードしてください。
 
 <a href="https://linkingiot.com/developer/">https://linkingiot.com/developer/</a>
 
 ダウンロード後、PC上の任意の場所に解凍してください。以下、解凍したフォルダのパスを{Linking SDK}とします。
 
-現在の最新版 (v1.1.0) では、下記のフォルダにSDKのJARファイルが配置されています。
+現在の最新版 (v2.0.0) では、下記のフォルダにSDKのJARファイルが配置されています。
 
 ```
 {Linking SDK}/sdaiflib.jar
