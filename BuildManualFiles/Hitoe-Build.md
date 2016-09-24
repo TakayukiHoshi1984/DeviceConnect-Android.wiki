@@ -30,13 +30,15 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 
 [docomo Developer support](https://dev.smt.docomo.ne.jp/?p=docs.api.page&api_name=iot_control&p_name=sdk#tag01)
 
-* docomo-hitoetransmitter-android-sdk-1.0.0.jar
+* docomo-hitoetransmitter-android-sdk-1.1.0.jar
+(開発当時）
+
 以下のディレクトリに配置してください。
 ```
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHitoe/app/libs
 ```
 
-* docomo-hitoetransmittereai-android-sdk-1.0.0.jar
+* docomo-hitoetransmittereai-android-sdk-1.1.0.jar
 以下のディレクトリに配置してください。
 ```
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHitoe/app/libs
