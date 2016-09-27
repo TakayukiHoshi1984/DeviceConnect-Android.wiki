@@ -36,7 +36,7 @@ SlackBotバイスプラグインのBuildに必要なパッケージは以下の�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。<br>
 
-<a href="AWSIoTAndroid/SlackBot001.png" target="_blank">
+<a href="AWSIoTAndroid/AWSIoTImage001.png" target="_blank">
 <img src="AWSIoTAndroid/AWSIoTImage001.png" border="0"
  width="400" height="250" alt="" /></a>
 
