@@ -30,7 +30,7 @@ ProfileのAPI仕様書において、リクエストIntentは、RESTfulで定義
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|media_player|
+|Extra|プロファイル名|profile|String|-|mediaPlayer|
 |Extra|取得対象属性|attribute|String|-|media|
 |Extra|メディアID|mediaId|String|-|メディアを識別するID。メディアIDは同プロファイルのMediaList APIで取得する。|
 |Extra|アクセストークン|accessToken|String|-|Authorization Create Access Token APIで取得したアクセストークン。|
@@ -43,7 +43,7 @@ extra:
     receiver: org.deviceconnect.android.manager/.DConnectBroadcastReceiver
     requestCode: 123456
     api: "gotapi"
-    profile: "media_player"
+    profile: "mediaPlayer"
     attribute: "media"
     serviceId: "xxxxxx.yyyyy.deviceconnect.org"
     mediaId: "xxxxxxx"

@@ -43,7 +43,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|mediarecorder|
 
 ### レスポンス
@@ -161,7 +161,8 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
     <td colspan="2">previewMaxFrameRate</td>
     <td>double</td>
     <td>○</td>
-    <td>現在のプレビューのフレームレートの最大値。単位はfps。録音の場合は省略可。</td>
+    <td>現在のプレビューのフレームレートの最大値。単位はfps。録音の場合は
+省略可。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -239,7 +240,7 @@ W3Cではスマートデバイスの動画撮影または音声録音の開始�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|takephoto|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -271,7 +272,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|record|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 |Extra|タイムスライス|timeslice|long|○|動画・音声入力などから得られた1フレームを新たに出力先メディアに書き出すまでの待ち時間。単位はミリ秒。1000/timesliceが出力メディアの固定フレームレート（フレーム/秒）に相当する。省略された場合には、デバイス毎の挙動でフレーム書き出しを行う。|
@@ -303,7 +304,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|pause|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -333,7 +334,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|resume|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -363,7 +364,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|stop|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -394,7 +395,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|mutetrack|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -425,7 +426,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|unmutetrack|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -455,7 +456,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|options|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -534,7 +535,8 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
     <td colspan="2" text-align="center">previewSizes</td>
     <td>Bundle[]</td>
     <td>○</td>
-    <td>プレビューで利用可能な解像度の一覧。録音の場合、またはプレビューを提供しない場合は省略可。プラグイン側でリサイズすることでサポートするサイズも含めてよい。</td>
+    <td>プレビューで利用可能な解像度の一覧。録音の場合、またはプレビューを
+提供しない場合は省略可。プラグイン側でリサイズすることでサポートするサイズも含めてよい。</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -581,7 +583,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|mediastream_recording|
+|Extra|プロファイル名|profile|String|-|mediastreamRecording|
 |Extra|取得対象属性|attribute|String|-|options|
 |Extra|ターゲット|target|String|○|撮影するカメラを識別するID。|
 |Extra|撮影時の横幅|imageWidth|int|○|単位はピクセル。imageHeightを指定するときは省略不可。Options API GETで返された値以外を指定した場合はパラメータエラー。|
@@ -648,7 +650,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
     <td colspan="2" text-align="center">profile</td>
     <td>String</td>
     <td>-</td>
-    <td>mediastream_recording</td>
+    <td>mediastreamRecording</td>
   </tr>
   <tr>
     <td>Extra</td>
@@ -710,7 +712,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|API名|
-|Extra|プロファイル|profile|String|-|mediastream_recording|
+|Extra|プロファイル|profile|String|-|mediastreamRecording|
 |Extra|アトリビュート|attribute|String|-|preview|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -803,7 +805,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|API名|
-|Extra|プロファイル|profile|String|-|mediastream_recording|
+|Extra|プロファイル|profile|String|-|mediastreamRecording|
 |Extra|アトリビュート|attribute|String|-|preview|
 |Extra|ターゲット|target|String|○|レコーダーを識別するID。省略された場合にはデフォルトのレコーダーを使用する。デバイスが音声・動画の両方のレコーダーをサポートする場合、どちらのレコーダーが使用されるかどうかはデバイスプラグイン依存とする。|
 
@@ -866,7 +868,7 @@ MediaStreamRecording Stopされない場合は各デバイスが撮影できる�
     <td colspan="2" text-align="center">profile</td>
     <td>String</td>
     <td>-</td>
-    <td>mediastream_recording</td>
+    <td>mediastreamRecording</td>
   </tr>
   <tr>
     <td>Extra</td>
