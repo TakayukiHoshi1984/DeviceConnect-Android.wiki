@@ -38,7 +38,7 @@ Quick Startの[Open an existing Android Studio project]を選択してくださ�
 
 <a href="AWSIoTAndroid/AWSIoTImage001.png" target="_blank">
 <img src="AWSIoTAndroid/AWSIoTImage001.png" border="0"
- width="400" height="250" alt="" /></a>
+ width="400" height="240" alt="" /></a>
 
 dConnectDeviceSlackMessageHookを選択してください。<br>
 dConnectDeviceSlackMessageHookは<br>
