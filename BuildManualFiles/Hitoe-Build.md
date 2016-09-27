@@ -39,7 +39,7 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHitoe/app/libs
 ```
 
-<img src="/HitoeAndroid/hitoe10.png" border="0">
+<img src="HitoeAndroid/HitoeImage10.png" border="0" width="699" alt="" />
 
 
 * SOファイル
@@ -54,8 +54,7 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHitoe/app/src/main/jniLibs
 ```
 
-![](/HitoeAndroid/hitoe11.png)
-
+<img src="HitoeAndroid/HitoeImage11.png" border="0" width="699" alt="" />
 
 ### <a name="section2.2">2.2 dConnectDeviceHitoe のImport</a>
 
