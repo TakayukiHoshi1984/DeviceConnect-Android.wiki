@@ -26,6 +26,7 @@
  * 22 [[FaBo|FaBo-Build]]
  * 23 [[Hitoe|Hitoe-Build]]
  * 24 [[AWSIoT|AWSIoT-Build]]
+ * 25 [[SlackBot|SlackBot-Build]]
 1. [[Device Connect Android Intent API Specification]]
   * 1 [[Term Definition]]
   * 2 [[Specification]]
