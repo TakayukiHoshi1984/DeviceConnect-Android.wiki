@@ -31,7 +31,7 @@ Android AWS IoT デバイスプラグインのBuildに必要なパッケージ�
 また、本書ではAndroidフォルダにプロジェクトをチェックアウトしたことを前提で説明を行います。<br>
 
 ### <a name="section2.1">2.1. Android Studio</a>
-#### <a name="section2.1.1">2.1.1. dConnectDeviceWebRTCのImport</a>
+#### <a name="section2.1.1">2.1.1. dConnectDeviceAWSIoTのImport</a>
 
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。<br>
@@ -86,6 +86,8 @@ $ ndk-build
  width="316" alt="" /></a>
 
 ビルドに成功するとudt-core/src/main/libsにsoファイルが生成されます。
+
+####※注意：<br>NDK_PLATFORMS_ROOTのエラー等が発生する場合は、SDK Managerを起動し、NDKをUninstallし、再度 NDKをInstallしてやり直してみてください。r12bでBuildに成功することは確認しています。<br>
 
 #### <a name="section2.1.3">2.1.3. dConnectDeviceAWSIotのBuild</a>
 
