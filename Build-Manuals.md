@@ -26,3 +26,4 @@
 1. [[FaBo|FaBo-Build]]
 1. [[Hitoe|Hitoe-Build]]
 1. [[AWSIoT|AWSIoT-Build]]
+1. [[SlackBot|SlackBot-Build]]
