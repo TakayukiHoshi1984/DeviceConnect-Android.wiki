@@ -36,16 +36,16 @@ SlackBotバイスプラグインのBuildに必要なパッケージは以下の�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。<br>
 
-<a href="SlackBotAndroid/SlackBot001.png" target="_blank">
-<img src="SlackBotAndroid/SlackBot001.png" border="0"
- width="364" height="274" alt="" /></a>
+<a href="AWSIoTAndroid/SlackBot001.png" target="_blank">
+<img src="AWSIoTAndroid/AWSIoTImage001.png" border="0"
+ width="400" height="274" alt="" /></a>
 
 dConnectDeviceSlackMessageHookを選択してください。<br>
 dConnectDeviceSlackMessageHookは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSlackMessageHookにあります。<br>
 <br>
-<a href="AWSIoTAndroid/AWSIoTImage002.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage002.png" border="0"
+<a href="SlackBotAndroid/SlackBot001.png" target="_blank">
+<img src="SlackBotAndroid/SlackBot001.png" border="0"
  width="443" alt="" /></a>
 
  dConnectDeviceSlackMessageHookを選択すると、このようなウィンドウが表示されます。<br>
