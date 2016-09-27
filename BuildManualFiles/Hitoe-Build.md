@@ -39,9 +39,8 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHitoe/app/libs
 ```
 
-![](/HitoeAndroid/hitoe10.png)
+<img src="/HitoeAndroid/hitoe10.png" border="0">
 
-```
 
 * SOファイル
 	* /armeabi/libHitoeSDK.so
