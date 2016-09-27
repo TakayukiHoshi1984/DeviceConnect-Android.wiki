@@ -57,27 +57,13 @@ dConnectDeviceSlackMessageHookは<br>
 
 #### <a name="section2.1.3">2.1.3. ConnectDeviceSlackMessageHookのBuild</a>
 
-Android Studioの画面にて、以下の画像にあるように赤く囲まれたところを押してください。<br>
+slack-pluginを選択します。
 
-<a href="AWSIoTAndroid/AWSIoTImage007.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage007.png" border="0"
+<a href="SlackBotAndroid/SlackBot002.png" target="_blank">
+<img src="SlackBotAndroid/SlackBot002.png" border="0"
  width="400" alt="" /></a>
 
- [Edit Configurations...]を選択してください。<br>
-
- <a href="AWSIoTAndroid/AWSIoTImage008.png" target="_blank">
- <img src="AWSIoTAndroid/AWSIoTImage008.png" border="0"
-  width="400" alt="" /></a>
-
-新しくウィンドウが出てきます。まず左側のAndroid Application内のappを選択すると右側のような画面が出てきます。
-そこで、[Nothing]を選択してOKを押してください。<br>
-
-<a href="AWSIoTAndroid/AWSIoTImage009.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage009.png" border="0"
- width="435" alt="" /></a>
-
-そうするとこの画面に戻ります。<br>
-この状態になったら赤く囲まれているRunボタンを押してください。<br>
+赤く囲まれているRunボタンを押してください。<br>
 
 <a href="WebRTCAndroid/WebRTCImage010.png" target="_blank">
 <img src="WebRTCAndroid/WebRTCImage010.png" border="0"
