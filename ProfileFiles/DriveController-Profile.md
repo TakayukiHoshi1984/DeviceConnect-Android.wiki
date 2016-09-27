@@ -32,7 +32,7 @@
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|drive_controller|
+|Extra|プロファイル名|profile|String|-|driveController|
 |Extra|取得対象属性|attribute|String|-|move|
 |Extra|角度|angle|int|-|デバイスの方向(degree)<br>0~360|
 |Extra|速度|speed|double|-|デバイスの動く速度<br>0.0~1.0|
@@ -63,7 +63,7 @@
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|drive_controller|
+|Extra|プロファイル名|profile|String|-|driveController|
 |Extra|取得対象属性|attribute|String|-|stop|
 
 ### レスポンス
@@ -93,7 +93,7 @@
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|drive_controller|
+|Extra|プロファイル名|profile|String|-|driveController|
 |Extra|取得対象属性|attribute|String|-|rotate|
 |Extra|角度|angle|int|-|デバイスの方向(degree)<br>0~360|
 

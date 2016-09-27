@@ -27,7 +27,7 @@
 |Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|remote_controller|
+|Extra|プロファイル名|profile|String|-|remoteController|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -54,7 +54,7 @@
 |Component|呼び出し先Receiver名|-|ComponentName|-|リクエスト送信先Receiver|
 |Extra|サービスID|serviceId|String|-|取得対象デバイス|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|remote_controller|
+|Extra|プロファイル名|profile|String|-|remoteController|
 |Extra|メッセージ(赤外線など)|message|String|-|赤外線などの信号。|
 
 ### レスポンス

@@ -32,7 +32,7 @@ http://nodejs.org/api/fs.html
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|	
-|Extra|プロファイル名|profile|String|-|file_descriptor|
+|Extra|プロファイル名|profile|String|-|fileDescriptor|
 |Extra|取得対象属性|attribute|String|-|open|
 |Extra|ファイルパス|path|String|-|ファイルが存在するパス。ルートはデバイスプラグインごとに異なる。ディレクトリを指定した場合はエラーを返す。|
 |Extra|フラグ|flag|String|-|"r"読み込みのみ<br>"rw" 読み込み＆書き込み"|
@@ -63,7 +63,7 @@ http://nodejs.org/api/fs.html
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|	
-|Extra|プロファイル名|profile|String|-|file_descriptor|
+|Extra|プロファイル名|profile|String|-|fileDescriptor|
 |Extra|取得対象属性|attribute|String|-|open|
 |Extra|ファイルパス|path|String|-|ファイルが存在するパス。ルートはデバイスプラグインごとに異なる。ディレクトリを指定した場合はエラーを返す。|
 
@@ -93,7 +93,7 @@ http://nodejs.org/api/fs.html
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|	
-|Extra|プロファイル名|profile|String|-|file_descriptor|
+|Extra|プロファイル名|profile|String|-|fileDescriptor|
 |Extra|取得対象属性|attribute|String|-|read|
 |Extra|ファイルパス|path|String|-|ファイルが存在するパス。ルートはデバイスプラグインごとに異なる。ディレクトリを指定した場合はエラーを返す。|
 |Extra|読み込みサイズ|length|long|-|一度の読み込みで取得する最大サイズ。<br>length ＞ 0|
@@ -127,7 +127,7 @@ http://nodejs.org/api/fs.html
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|	
-|Extra|プロファイル名|profile|String|-|file_descriptor|
+|Extra|プロファイル名|profile|String|-|fileDescriptor|
 |Extra|取得対象属性|attribute|String|-|write|
 |Extra|ファイルパス|path|String|-|ファイルが存在するパス。ルートはデバイスプラグインごとに異なる。ディレクトリを指定した場合はエラーを返す。|
 |Extra|URI|uri|String|-|書き込むデータを保存したファイルのContentProviderのURI|
@@ -190,7 +190,7 @@ http://nodejs.org/api/fs.html
     <td colspan="2" text-align="center">profile</td>
     <td>String</td>
     <td>-</td>
-    <td>file_descriptor</td>
+    <td>fileDescriptor</td>
   </tr>
   <tr>
     <td>Extra</td>

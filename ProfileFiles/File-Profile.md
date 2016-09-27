@@ -4,7 +4,7 @@
 |:--|:--|
 |[File Send API](#file_send)|スマートデバイスに対して、テキストや画像、音声、動画（リソースも含む）を渡す。|
 |[File Receive API](#file_receive)|スマートデバイスへの、テキスト（歩数、消費カロリー、睡眠時間などのバイナリーの任意のデータ）や画像、音声、動画（リソースも含む）を受け取る。|
-|[File List API](#file_list)|スマートデバイスに対して、テキストや画像、音声、動画（リソースも含む）のファイル名の一覧を表示する。mimeTypeごとの検索範囲の指定ができる。orderを指定することにより、並び順を変えることもできる。|
+|[File List API](#file_list)|スマートデバイスに保存されているファイルの一覧を取得する。オプション機能として、マイムタイプによるフィルタリングや、並び順の指定が可能。|
 |[File Remove API](#file_remove)|スマートデバイスに対して、ファイルパスで指定したテキストや画像、音声、動画（リソースも含む）またはディレクトリを削除する。|
 |[Make Directory API](#file_make_directory)|スマートデバイスに対して、ディレクトリの作成要求を渡す。|
 |[Remove Directory API](#file_remove_directory)|スマートデバイスに対して、ディレクトリの削除要求を渡す。|
@@ -36,8 +36,9 @@ http://dev.w3.org/2009/dap/file-system/file-dir-sys.html
 |Extra|プロファイル名|profile|String|-|file|
 |Extra|取得対象属性|attribute|String|-|send|
 |Extra|ファイル名|fileName|String|-|ファイル名|
-|Extra|ファイルタイプ|type|number|-|作成するファイルのタイプを指定する。1:ディレクトリが指定された場合は、mediaの省略が可能|
-|Extra|URI|uri|String|-|ContentProviderのURI。このURIに送信するデータを格納する。。|
+|Extra|マイムタイプ|mimeType|Sting|-|送信するファイルのマイムタイプ|
+|Extra|ファイルのbinary|data|byte[]|○|送信するファイルのbinary。uriと同時に省略することはできない。両方指定した場合はdataが優先され、uriは無視される。|
+|Extra|URI|uri|String|○|ContentProviderのURI。このURIに送信するデータを格納する。dataと同時に省略することはできない。両方指定した場合はdataが優先され、uriは無視される。|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -87,8 +88,7 @@ http://dev.w3.org/2009/dap/file-system/file-dir-sys.html
 |File List API|2.0.0|同期I/F|
 
 ### 概要
-スマートデバイスに対して、テキストや画像、音声、動画（リソースも含む）のファイル名の一覧を表示する。
-mimeTypeごとの検索範囲の指定ができる。orderを指定することにより、並び順を変えることもできる。
+スマートデバイスに保存されているファイルの一覧を取得する。オプション機能として、マイムタイプによるフィルタリングや、並び順の指定が可能。
 
 ### リクエスト
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -189,6 +189,14 @@ mimeTypeごとの検索範囲の指定ができる。orderを指定すること�
   <tr>
     <td>Extra</td>
     <td>属性値</td>
+    <td >fileType</td>
+    <td>int</td>
+    <td>-</td>
+    <td>ファイルの種別<br><br>0: ファイル<br>1: ディレクトリ</td>
+  </tr>
+  <tr>
+    <td>Extra</td>
+    <td>属性値</td>
     <td >fileName</td>
     <td>String</td>
     <td>-</td>
@@ -262,7 +270,7 @@ mimeTypeごとの検索範囲の指定ができる。orderを指定すること�
 |Extra|API名|api|String|-|gotapi|	
 |Extra|プロファイル名|profile|String|-|file|
 |Extra|取得対象属性|attribute|String|-|mkdir|
-|Extra|パス|path|String|-|削除するディレクトリのパス|
+|Extra|パス|path|String|-|作成するディレクトリのパス|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|

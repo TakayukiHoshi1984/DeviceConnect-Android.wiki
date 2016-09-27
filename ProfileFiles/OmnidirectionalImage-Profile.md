@@ -33,7 +33,7 @@ ROI画像の受信を開始するAPI。
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|本APIを提供するサービスのID|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|omnidirectional_image|
+|Extra|プロファイル名|profile|String|-|omnidirectionalImage|
 |Extra|取得対象属性|attribute|String|-|roi|
 |Extra|全方位パノラマ画像URI|source|String|-|ROI画像に変換する全方位パノラマ画像のURI|
 
@@ -64,7 +64,7 @@ ROI画像の設定を変更する。
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |サービスID|serviceId|String|-|本APIを提供するサービスのID|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|omnidirectional_image|
+|Extra|プロファイル名|profile|String|-|omnidirectionalImage|
 |Extra|インターフェース名|interface|String|-|roi|
 |Extra|取得対象属性|attribute|String|-|settings|
 |ROI画像URI|uri|String|-|ROI画像のURI|
@@ -110,7 +110,7 @@ ROI画像の受信を終了する。
 |Extra|セッションID|requestCode|int|-|リクエスト/レスポンスセッションID|
 |Extra|サービスID|serviceId|String|-|本APIを提供するサービスのID|
 |Extra|API名|api|String|-|gotapi|
-|Extra|プロファイル名|profile|String|-|omnidirectional_image|
+|Extra|プロファイル名|profile|String|-|omnidirectionalImage|
 |Extra|取得対象属性|attribute|String|-|roi|
 |Extra|ROI画像URI|uri|String|-|ROI画像のURI|
 
