@@ -20,10 +20,10 @@
 
 ## <a name="section1">1. はじめに</a>
 
-本ドキュメントは、Device Connect API 1.0を用いてAndroid アプリケーションを開発する手法について解説します。Androidに関する一般的な知識と、Javaに関する一般的な知識を保持している事を提に解説していきます。<br>
-本ドキュメントでは、Android Studioを使用します。<br>
+本ドキュメントは、Device Connect APIを用いてAndroidネイティブアプリケーションを開発する手法について解説します。Androidに関する一般的な知識と、Javaに関する一般的な知識を保持している事を提に解説していきます。<br>
+本ドキュメントでは、開発環境としてAndroid Studioを使用します。<br>
 
-Android Studioは、<a href="http://developer.android.com/sdk/index.html">こちら</a>のからダウンロードを行ってください。<br>
+Android Studioは、<a href="http://developer.android.com/sdk/index.html">こちら</a>からダウンロードを行ってください。<br>
 
 
 ## <a name="section2">2. Device Connect について</a>
