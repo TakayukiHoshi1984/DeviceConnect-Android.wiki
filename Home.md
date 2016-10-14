@@ -1,6 +1,8 @@
 1. [[Development Manual]]
   * 1 [[Application Manual|Application-Manual-for-Android-Studio]]
-  * 2 [[DevicePlugin Manual|DevicePlugin-Manual-for-Android-Studio]]
+  * 2 DevicePlugin Manual
+    * 1 [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
+    * 2 [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
 1. [[Build Manuals]]
  * 1 [[DeviceConnectManager|DeviceConnectManager-Build]]
  * 2 [[ChromeCast|ChromeCast-Build]]
