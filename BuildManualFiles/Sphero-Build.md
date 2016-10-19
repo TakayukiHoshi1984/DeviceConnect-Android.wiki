@@ -67,7 +67,7 @@ Android SpheroプラグインのBuildに必要なパッケージは以下の通�
 下記のlibsフォルダを作成し、そこに上記のSOファイルをフォルダごとコピーしてください。
 
 ```
-{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSphero/app/src/main/libs
+{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSphero/app/src/main/jniLibs
 ```
 
 以上により、外部SDKへの依存関係が解決されます。
