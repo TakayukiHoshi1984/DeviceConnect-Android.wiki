@@ -35,7 +35,7 @@ http://dev.w3.org/2009/dap/file-system/file-dir-sys.html
 |Extra|API名|api|String|-|gotapi|	
 |Extra|プロファイル名|profile|String|-|file|
 |Extra|取得対象属性|attribute|String|-|send|
-|Extra|ファイル名|fileName|String|-|ファイル名|
+|Extra|ファイルパス|path|String|-|ファイルパス|
 |Extra|マイムタイプ|mimeType|Sting|-|送信するファイルのマイムタイプ|
 |Extra|ファイルのbinary|data|byte[]|○|送信するファイルのbinary。uriと同時に省略することはできない。両方指定した場合はdataが優先され、uriは無視される。|
 |Extra|URI|uri|String|○|ContentProviderのURI。このURIに送信するデータを格納する。dataと同時に省略することはできない。両方指定した場合はdataが優先され、uriは無視される。|
