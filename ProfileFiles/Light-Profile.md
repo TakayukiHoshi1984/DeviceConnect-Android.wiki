@@ -147,7 +147,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|light|
-|Extra|ライトID|lightId|String|-|対象ライト|
+|Extra|ライトID|lightId|String|○|操作の対象となるライト。省略された場合、デフォルトのライトが選択される。|
 |Extra|ライトの明るさ|brightness|String|○|ライトの明るさを0.0-1.0で表す。|
 |Extra|ライトの色|color|String|○|RGB形式の16進数で指定。|
 |Extra|ライトの点滅間隔|flashing|String|○|点滅間隔をカンマ区切りの msecで点灯、消灯を繰り返し指定できる。このパラメータを指定しなかった場合は、 常時点灯。|
@@ -180,7 +180,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|light|
-|Extra|ライトID|lightId|String|-|対象ライト|
+|Extra|ライトID|lightId|String|○|操作の対象となるライト。省略された場合、デフォルトのライトが選択される。|
 
 ### レスポンス
 |Intent|論理名|物理名|データ型|省略|設定値|
@@ -211,7 +211,7 @@
 |Extra|サービスID|serviceId|String|-|取得対象スマートデバイス|
 |Extra|API名|api|String|-|gotapi|
 |Extra|プロファイル名|profile|String|-|light|
-|Extra|ライトID|lightId|String|-|対象ライト|
+|Extra|ライトID|lightId|String|○|操作の対象となるライト。省略された場合、デフォルトのライトが選択される。|
 |Extra|ライト名|name|String|○|ライト名|
 |Extra|ライトの明るさ|brightness|String|○|ライトの明るさを0.0-1.0で表す。|
 |Extra|ライトの色|color|String|○|RGB形式の16進数で指定。|
