@@ -172,7 +172,7 @@ http://dev.w3.org/2009/dap/file-system/file-dir-sys.html
   <tr>
     <td>Extra</td>
     <td>属性値</td>
-    <td rowspan="5"></td>
+    <td rowspan="6"></td>
     <td >path</td>
     <td>String</td>
     <td>-</td>
