@@ -185,7 +185,7 @@ DeviceConnectManagerとデバイスプラグイン間のやりとりは、Intent
 以下に大まかなシーケンス図を示す。<br>
 <a href="img_Specification/resource_receive.png" target="_blank">
 <img src="img_Specification/resource_receive.png" border="0"
- width="862" height="608" alt="" /></a><br>
+ width="862" height="508" alt="" /></a><br>
 
 ### リソースの送信
 UIアプリからデバイスへバイナリデータを送信する場合の処理の流れを説明する。
@@ -203,4 +203,4 @@ UIアプリからデバイスへバイナリデータを送信する場合の処
 以下に大まかなシーケンス図を示す。<br>
 <a href="img_Specification/resource_send.png" target="_blank">
 <img src="img_Specification/resource_send.png" border="0"
- width="862" height="608" alt="" /></a><br>
+ width="862" height="508" alt="" /></a><br>
