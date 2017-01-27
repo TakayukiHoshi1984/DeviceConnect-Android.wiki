@@ -81,6 +81,7 @@ Device Connect Managerはレスポンスを返却する際に下記のパラメ�
 |Extra|マネージャ名|product|String|-|Device Connect ManagerのAndroidアプリとしての名前。|
 |Extra|バージョン|version|String|-|Device Connect Managerのバージョン名。|
 |Extra|HMAC|hmac|String|右記参照|Device Connect Managerの正当性を示すための署名。アプリケーションが事前にHMAC生成鍵を送信していなかった場合は省略される。|
+|Extra|処理結果|result|int|-|0:正常応答<br>0以外:異常応答|
 
 ### メッセージ例
 
