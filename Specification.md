@@ -202,7 +202,7 @@ DeviceConnectManagerとデバイスプラグイン間のやりとりは、Intent
 理由としてはIntentでは、1MBを超えるようなデータは送信することができないためである。AndroidAPIリファレンスなどにはバイナリデータに制限の説明はないが、、送信しようとするとエラーが発生する。この問題を回避するために、DeviceConnectでは、ContentProviderを使用してリソースのやりとりを行う。<br>
 <br>
 また、一度のやりとりで送信・受信できるバイナリの個数は1個とする。<br>
-　ここでは、FilesプロファイルをFileProviderという形で表現している。FileProviderは、Android側のFilesProfileを実現しているクラスで、デバイスプラグインで一時的にファイルを保持する機能を持つ。Android側では、FileProviderを使ってDeviceConnectManagerでファイルを送受信を行なっている。
+　ここでは、FilesプロファイルをFileProviderという形で表現している。FileProviderは、Android側のFilesProfileを実現しているクラスで、デバイスプラグインで一時的にファイルを保持する機能を持つ。Android側では、FileProviderを使ってDeviceConnectManagerでファイルの送受信を行なっている。
 　
 ### リソースの受信
 デバイスにあるリソースをUIアプリから取得する場合の処理の流れを説明する。<br>
