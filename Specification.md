@@ -1,3 +1,8 @@
+# はじめに
+　DeviceConnectAPIはスマートフォン上で仮想サーバとして動作するWebAPIで、様々なウェアラブルデバイスやIoTデバイスをWebブラウザやアプリから統一的な記述で簡単に利用することができる。<br>
+　本ページで定義されているAPIをDevice Connect Android Intent APIといい、Device Connect RESTful APIで定義されたAPIを、Android Broadcast Receiver Intentで読み替えたAPIとしている。<br>
+DeviceConnect-Androidは、Android版のDeviceConnectのプラットフォームである。
+
 この文書のキーワード
 * 「しなければならない（ MUST ）」
 * 「してはならない（ MUST NOT ）」
@@ -13,8 +18,6 @@
 は、[RFC 2119](https://www.ipa.go.jp/security/rfc/RFC2119JA.html)に記述されているように解釈される。
 
 ## API仕様
-Device Connect Android Intent APIはDevice Connect RESTful APIで定義されたAPIを、Android Broadcast Receiver Intentで読み替えたAPIとする。
-
 ### アクション一覧
 |Method|Action|
 |:--|:--|
