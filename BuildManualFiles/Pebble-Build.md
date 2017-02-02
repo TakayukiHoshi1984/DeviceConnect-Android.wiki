@@ -6,7 +6,7 @@
 * [2. Android プロジェクトのImport手順](#section2)
   * [2.1. dConnectDevicePebble のImport](#section2.1)
   * [2.2. dConnectDevicePebble のBuild](#section2.2)
-* [3. PebbleAppのビルドと、Android プロジェクトへの登録](#section3)
+* [3. PebbleAppのビルドとAndroidプロジェクトへの登録](#section3)
   * [3.1. Androidの設定](#section3.1)
 * [4. 通信プログラム作成時の注意点](#section4)
   * [4.1. 通信プログラム作成上の注意(Android側)](#section4.1)
@@ -115,8 +115,6 @@ dConnectDevicePebble.pbw をコピーします。<br>
 [例] cp PebbleApp/build/dConnectDevicePebble.pbw dConnectDevicePlugin/dConnectDevicePebble/res/raw/dc_pebble.pbw
 ```
 
-コピー後には、プロジェクトをリフレッシュして、再ビルドしてください。
-
 <a href="PebbleAndroid/image38.png" target="_blank">
 <img src="PebbleAndroid/image38.png" border="0" width="364" alt="" />
 </a>
@@ -124,6 +122,8 @@ dConnectDevicePebble.pbw をコピーします。<br>
 <a href="PebbleAndroid/image39.png" target="_blank">
 <img src="PebbleAndroid/image39.png" border="0" width="182" alt="" />
 </a>
+
+**pbwファイルは、デバイスプラグインをリリースビルドしないとインストールされませんので、ご注意ください。**
 
 ## <a name="section4">4. 通信プログラム作成時の注意点</a>
 ### <a name="section4.1">4.1 通信プログラム作成上の注意(Android側)</a>
