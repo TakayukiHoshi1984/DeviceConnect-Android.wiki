@@ -1,0 +1,565 @@
+## <a name="section1">1. はじめに</a>
+ここでは、Device Connect デバイスプラグインSDK v2.0.0を使用したDevice Connectデバイスプラグインの開発方法について説明します。
+
+なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
+
+* Java
+* Android フレームワーク
+* Android Studio
+* Swagger
+
+### <a name="section1_1">1.1. Device Connectの構成</a>
+
+<center>
+    <img src="./DevicePluginManual200/architecture.png" border="0" width="400" alt="デバイスプラグインの内部構造" />
+</center>
+
+## <a name="section2">2. 準備</a>
+ここでは、デバイスプラグインを作成するために必要な準備を説明します。
+
+### <a name="section2_1">2.1. 開発環境</a>
+
+* Android Studio 2.2.1
+* DeviceConnect Codegen
+
+Android Studioは、<a href="https://developer.android.com/studio/index.html?hl=ja">ここ</a>からインストールをしてください。<br>
+DeviceConnect Codegenは、<a href="https://github.com/TakayukiHoshi1984/DeviceConnect-Experiments/releases">ここ</a>からインストールをしてください。
+
+
+DeviceConnect Codegenをインストールする以下のようディレクトリが生成されます。
+<div>
+    <a href="./DevicePluginManual200/DeviceConnectCodegen_project.png">
+        <img src="./DevicePluginManual200/DeviceConnectCodegen_project.png" border="0" width="180" alt="DeviceConnect Codegen" />
+    </a>
+</div>
+
+### <a name="section2_2">2.2. スケルトーンコードの出力</a>
+DeviceConnect Codegenを使用して、デバイスプラグインのスケルトンコードを出力します。
+
+#### <a name="section2_2_1">2.2.1 サポートするAPIの決定</a>
+sample-profile-specsに使用したいAPIを定義したJSONファイルを配置します。<br>
+配置するJSONファイルは、<a href="http://swagger.io/specification/">swagger2.0</a>でAPIを定義したファイルになります。<br>
+
+標準で仕様を策定しているJSONファイルは、standard-profile-specsに格納してありますので、こちらからコピーして使用してください。
+
+JSONファイルを配置するディレクトリはsample-profile-specsから変更することもできます。<br>
+この後にDeviceConnect Codegenで詳しく説明します。
+
+#### <a name="section2_2_2">2.2.2 DeviceConnect Codegenの設定</a>
+android-plugin.sh に DeviceConnect Codegen の設定を行います。
+
+```
+# スケルトンコード種別: Androidプラグイン
+LANG="deviceConnectAndroidPlugin"
+```
+出力するスケルトンコードの種類を設定します。<br>
+ここでは、Androidデバイスプラグインを出力しますので、deviceConnectAndroidPluginを指定します。<br>
+
+```
+# プロファイル定義ファイルのディレクトリ
+SPEC_DIR="./sample-profile-specs"
+```
+デバイスプラグインがサポートするAPIの定義ファイルを配置するディレクトリを指定します。
+
+```
+# スケルトンコード出力先
+OUTPUT_DIR="./output/Android/MyPlugin"
+```
+スケルトンコードを出力する先のディレクトリを指定します。<br>
+指定されたディレクトリが存在しない場合には、作成します。<br>
+指定されたディレクトリが存在する場合には、上書きします。
+
+```
+# Androidプラグインのパッケージ名
+PACKAGE_NAME="com.mydomain.myplugin"
+```
+Androidデバイスプラグインのパッケージ名を指定します。<br>
+Androidアプリケーションのパッケージ名になりますので、特殊文字などのパッケージ名に使用できない文字は指定できません。
+
+```
+# Androidプラグインの表示名
+DISPLAY_NAME="MyPlugin"
+```
+Androidデバイスプラグインのアプリケーション名を指定します。<br>
+
+
+#### <a name="section2_2_3">2.2.3 DeviceConnect Codegenの実行</a>
+
+```
+$ ./android-plugin.sh
+```
+シェルを実行することで、OUTPUT_DIR で指定したディレクトリにスケルトンコードを出力します。
+
+出力されたスケルトンコードは以下のようになります。
+
+<div>
+    <a href="./DevicePluginManual200/DeviceConnectCodegen_output.png">
+        <img src="./DevicePluginManual200/DeviceConnectCodegen_output.png" border="0" width="180" alt="プロジェクト出力先" />
+    </a>
+</div>
+
+#### <a name="section2_2_4">2.2.4 スケルトーンコードの実行</a>
+出力されたスケルトンコードを Android Studio にインポートします。
+
+Android Studioを起動し、Open an existing Android Studio projectを選択します。
+<div>
+    <a href="./DevicePluginManual200/AndroidStudio_01.png">
+        <img src="./DevicePluginManual200/AndroidStudio_01.png" border="0" width="320" alt="Android Studio" />
+    </a>
+</div>
+
+Open File or Projectのダイアログ上で、DeviceConnect Codegenから出力したディレクトリを指定します。
+<div>
+    <a href="./DevicePluginManual200/AndroidStudio_02.png">
+        <img src="./DevicePluginManual200/AndroidStudio_02.png" border="0" width="240" alt="Android Studio" />
+    </a>
+</div>
+
+デバイスプラグインのプロジェクトをインポートするとプロジェクトにエラーが発生して、実行することができません。<br>
+Android Studioのメニューからpluginを選択してEdit Configurationを選択して、プロジェクトの設定ダイアログを表示します。
+
+<div>
+    <a href="./DevicePluginManual200/AndroidStudio_03.png">
+        <img src="./DevicePluginManual200/AndroidStudio_03.png" border="0" width="480" alt="Android Studio" />
+    </a>
+</div>
+
+Launch Optionsの設定をDefault ActivityからNothingに変更して、OKを押下します。
+
+<div>
+    <a href="./DevicePluginManual200/AndroidStudio_04.png">
+        <img src="./DevicePluginManual200/AndroidStudio_04.png" border="0" width="320" alt="Android Studio" />
+    </a>
+</div>
+
+pluginからバツのマークが消えますので、Android Studioから実行ボタンを押下します。
+
+<div>
+    <a href="./DevicePluginManual200/AndroidStudio_05.png">
+        <img src="./DevicePluginManual200/AndroidStudio_05.png" border="0" width="180" alt="Android Studio" />
+    </a>
+</div>
+
+これで、Android端末にデバイスプラグインがインストールされます。
+
+#### <a name="section2_2_5">2.2.5 スケルトーンコードの確認</a>
+Device Connect Managerを起動し、サービスの一覧にMyPlugin Serviceが表示されていれば、インストールに成功しています。
+
+MyPlugin Servcieを押下して、各サービスの確認画面へ遷移します。
+<div>
+    <a href="./DevicePluginManual200/DeviceConnectManager_01.png">
+        <img src="./DevicePluginManual200/DeviceConnectManager_01.png" border="0" width="180" alt="Android Studio" />
+    </a>
+</div>
+
+
+batteryをを押下して、各プロファイルの確認画面へ遷移します。
+<div>
+    <a href="./DevicePluginManual200/DeviceConnectManager_02.png">
+        <img src="./DevicePluginManual200/DeviceConnectManager_02.png" border="0" width="180" alt="Android Studio" />
+    </a>
+</div>
+
+
+GET /gotapi/batteryを押下して、APIの実行メニューを開きます。<br>
+Send Requestボタンを押下して、APIを実行します。
+
+<div>
+    <a href="./DevicePluginManual200/DeviceConnectManager_03.png">
+        <img src="./DevicePluginManual200/DeviceConnectManager_03.png" border="0" width="180" alt="Android Studio" />
+    </a>
+</div>
+
+レスポンスに値が返ってくることが確認できます。
+
+## <a name="section3">3. プロファイルの実装</a>
+### <a name="">3.1. 同期でレスポンスを返却</a>
+確認したバッテリーの情報を取得するAPIは、`MyBatteryProfile.java`で登録されている以下の関数で実装しています。
+
+```java
+    // GET /gotapi/battery/
+    addApi(new GetApi() {
+        @Override
+        public boolean onRequest(final Intent request, final Intent response) {
+            String serviceId = (String) request.getExtras().get("serviceId");
+
+            // TODO ここでAPIを実装してください. 以下はサンプルのレスポンス作成処理です.
+            setResult(response, DConnectMessage.RESULT_OK);
+            Bundle root = response.getExtras();
+            root.putBoolean("charging", false);
+            root.putLong("dischargingTime", 0L);
+            root.putFloat("level", 0.0f);
+            root.putLong("chargingTime", 0L);
+            response.putExtras(root);
+            return true;
+        }
+    });
+```
+
+responseに設定している値を変更することで、アプリケーションに返されるレスポンスの値が変更されます。<br>
+実際に値を変更してみて確認してください。<br>
+
+### <a name="section3_2">3.1. 非同期でレスポンスを返却</a>
+レスポンスは、非同期に返却することもできます。<br>
+関数の返り値を`false`にして、非同期に `DConnectMessageService#sendResponse(Intent)` を使用してレスポンスを返却します。<br>
+
+以下のサンプルでは、1秒後にレスポンスを返却します。
+
+```java
+    // GET /gotapi/battery/
+    addApi(new GetApi() {
+        @Override
+        public boolean onRequest(final Intent request, final Intent response) {
+            String serviceId = (String) request.getExtras().get("serviceId");
+
+            Executors.newSingleThreadExecutor().submit(new Runnable() {
+                @Override
+                public void run() {
+
+                    // 1秒待つ
+                    try {
+                        Thread.sleep(1000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+
+                    setResult(response, DConnectMessage.RESULT_OK);
+                    Bundle root = response.getExtras();
+                    root.putBoolean("charging", false);
+                    root.putLong("dischargingTime", 0L);
+                    root.putFloat("level", 0.0f);
+                    root.putLong("chargingTime", 0L);
+                    response.putExtras(root);
+                    
+                    // レスポンスを返却
+                    sendResponse(response);
+                }
+            });
+
+            // 非同期でレスポンスを返却する場合はfalseにする
+            return false;
+        }
+    });
+```
+
+処理に時間がかかり即座にレスポンスを返却できない場合には、上記のように非同期で処理を行い、最後にレスポンスを返却することができます。
+
+## <a name="section4">4. 独自プロファイルの実装</a>
+ここでは、送信したメッセージを返却するだけの簡単なプロファイルを作成します。
+
+### <a name="section4_1">4.1. 独自プロファイルを定義</a>
+以下のecho.jsonをsample-profile-specsに追加して、DeviceConnect Codegenを実行します。
+
+```javascript
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Echo Profile",
+        "version": "2.0.0",
+        "description": ""
+    },
+    "consumes": [
+        "application/x-www-form-urlencoded",
+        "multipart/form-data"
+    ],
+    "paths": {
+        "/": {
+            "get": {
+                "x-type": "one-shot",
+                "summary": "Echo",
+                "description": "送られてきたメッセージを、そのまま返却するAPI",
+                "parameters": [
+                    {
+                        "name": "serviceId",
+                        "in": "query",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "message",
+                        "in": "query",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Echo",
+                        "schema": {
+                            "$ref": "#/definitions/EchoResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "EchoResponse": {
+            "type": "object",
+            "allOf": [
+                {
+                    "$ref": "#/definitions/CommonResponse"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "message"
+                    ],
+                    "properties": {
+                        "message": {
+                            "type": "string",
+                            "description": "メッセージ"
+                        }
+                    }
+                }
+            ]
+        },
+        "CommonResponse": {
+            "type": "object",
+            "required": [
+                "result",
+                "product",
+                "version"
+            ],
+            "properties": {
+                "result": {
+                    "type": "integer",
+                    "description": "0:正常応答<br>0以外:異常応答"
+                },
+                "product": {
+                    "type": "string",
+                    "description": ""
+                },
+                "version": {
+                    "type": "string",
+                    "description": ""
+                },
+                "errorCode": {
+                    "type": "string",
+                    "description": ""
+                },
+                "errorMessage": {
+                    "type": "string",
+                    "description": ""
+                },
+                "hmac": {
+                    "type": "string",
+                    "description": ""
+                }
+            }
+        }
+    }
+}
+```
+
+DeviceConnect Codegenで生成されたプロジェクトに新たにMyEchoProfile.javaが追加されています。<br>
+
+echo.jsonは、swagger2.0の仕様に沿って作成しています。<br>
+詳しくは、<a href="http://swagger.io/specification/">こちら</a>をご確認ください。
+
+### <a name="section4_2">4.2. 独自プロファイルを実装</a>
+
+```java
+package com.mydomain.myplugin.profiles;
+
+import android.content.Intent;
+import android.os.Bundle;
+
+import org.deviceconnect.android.profile.DConnectProfile;
+import org.deviceconnect.android.profile.api.GetApi;
+import org.deviceconnect.message.DConnectMessage;
+
+public class MyEchoProfile extends DConnectProfile {
+
+    public MyEchoProfile() {
+
+        // GET /gotapi/echo/
+        addApi(new GetApi() {
+            @Override
+            public boolean onRequest(final Intent request, final Intent response) {
+                String serviceId = (String) request.getExtras().get("serviceId");
+                String message = (String) request.getExtras().get("message");
+
+                // TODO ここでAPIを実装してください. 以下はサンプルのレスポンス作成処理です.
+                setResult(response, DConnectMessage.RESULT_OK);
+                Bundle root = response.getExtras();
+                root.putString("message", "test");
+                response.putExtras(root);
+                return true;
+            }
+        });
+
+    }
+
+    @Override
+    public String getProfileName() {
+        return "echo";
+    }
+}
+```
+
+出力された MyEchoProfile.java を開き、以下の箇所を修正します。
+
+```java
+root.putString("message", "test");
+```
+
+を以下のように修正します。
+
+```java
+root.putString("message", message);
+```
+
+デバイスプラグインを実行し、インストールを行います。<br>
+
+### <a name="section4_3">4.3. 独自プロファイルの確認</a>
+Device Connect Managerを起動して、MyPlugin Serviceを開きます。<br>
+echoプロファイルが追加されていますので、押下して、プロファイル確認画面を開きます。<br>
+
+<div>
+    <a href="./DevicePluginManual200/DeviceConnectManager_04.png">
+        <img src="./DevicePluginManual200/DeviceConnectManager_04.png" border="0" width="180" alt="Android Studio" />
+    </a>    
+    <a href="./DevicePluginManual200/DeviceConnectManager_05.png">
+        <img src="./DevicePluginManual200/DeviceConnectManager_05.png" border="0" width="180" alt="Android Studio" />
+    </a>
+</div>
+
+messageに入れた文字列がレスポンスのJSONに返却されていることが確認できます。
+
+## <a name="section5">5. 設定画面の実装</a>
+`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
+スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。
+
+このActivity上で、周辺機器との接続や切断の管理を行います。
+
+設定画面が不要な場合には、`getSettingPageActivity()`で`null`を返却します。
+
+## <a name="section6">6. イベントの実装</a>
+
+### <a name="">6.1. イベントの登録</a>
+PUT命令でイベントの登録を行います。<br>
+
+イベントの管理を行う上で`EventManager`というユーティリティクラスを用意しています。<br>
+
+`EventManager#addEvent(Intent)`にリクエストを渡すことで、イベントを追加することができます。
+
+`EventManager#getEvent(Intent)`で登録されているイベントを取得することができます。
+
+```java
+    // PUT /gotapi/battery/onChargingChange
+    addApi(new PutApi() {
+        @Override
+        public String getAttribute() {
+            return "onChargingChange";
+        }
+
+        @Override
+        public boolean onRequest(final Intent request, final Intent response) {
+            String serviceId = (String) request.getExtras().get("serviceId");
+            Long interval = parseLong(request, "interval");
+
+            if (interval == null) {
+                interval = 1000L;
+            }
+            EventError error = EventManager.INSTANCE.addEvent(request);
+            switch (error) {
+                case NONE:
+                    setResult(response, DConnectMessage.RESULT_OK);
+
+                    // 以下、サンプルのイベントの定期的送信を開始.
+                    String taskId = serviceId;
+                    TimerTask task = new TimerTask() {
+                        @Override
+                        public void run() {
+                            Event event = EventManager.INSTANCE.getEvent(request);
+                            Intent message = EventManager.createEventMessage(event);
+                            Bundle root = message.getExtras();
+                            Bundle battery = new Bundle();
+                            battery.putBoolean("charging", false);
+                            root.putBundle("battery", battery);
+                            message.putExtras(root);
+                            sendEvent(message, event.getAccessToken());
+                        }
+                    };
+                    startTimer(taskId, task, interval);
+                    break;
+                case INVALID_PARAMETER:
+                    MessageUtils.setInvalidRequestParameterError(response);
+                    break;
+                default:
+                    MessageUtils.setUnknownError(response);
+                    break;
+            }
+            return true;
+        }
+    });
+```
+
+### 6.2. イベントの解除
+DELETE命令でイベントの解除を行います。<br>
+
+```
+    // DELETE /gotapi/battery/onChargingChange
+    addApi(new DeleteApi() {
+        @Override
+        public String getAttribute() {
+            return "onChargingChange";
+        }
+
+        @Override
+        public boolean onRequest(final Intent request, final Intent response) {
+            String serviceId = (String) request.getExtras().get("serviceId");
+
+            EventError error = EventManager.INSTANCE.removeEvent(request);
+            switch (error) {
+                case NONE:
+                    setResult(response, DConnectMessage.RESULT_OK);
+
+                    // 以下、サンプルのイベントの定期的送信を停止.
+                    String taskId = serviceId;
+                    stopTimer(taskId);
+                    break;
+                case INVALID_PARAMETER:
+                    MessageUtils.setInvalidRequestParameterError(response);
+                    break;
+                case NOT_FOUND:
+                    MessageUtils.setUnknownError(response, "Event is not registered.");
+                    break;
+                default:
+                    MessageUtils.setUnknownError(response);
+                    break;
+            }
+            return true;
+        }
+    });
+```
+
+### 6.3. イベントの送信
+
+送信するイベントを取得し、`EventManager#createEventMessage(Event)`でEventからIntentを作成します。<br>
+作成したIntentに情報を詰めて、送信します。<br>
+
+```java
+Event event = EventManager.INSTANCE.getEvent(request);
+Intent message = EventManager.createEventMessage(event);
+Bundle root = message.getExtras();
+Bundle battery = new Bundle();
+battery.putBoolean("charging", false);
+root.putBundle("battery", battery);
+message.putExtras(root);
+sendEvent(message, event.getAccessToken());
+```
+
+
+## <a name="section7">7. ストリーミングの実装</a>
+
+レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。
+
+<div>
+    <a href="./DevicePluginManual200/architecture_streaming.png">
+        <img src="./DevicePluginManual200/architecture_streaming.png" border="0" width="480" alt="Android Studio" />
+    </a>
+</div>
+
+

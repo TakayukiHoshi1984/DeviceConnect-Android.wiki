@@ -1,5 +1,3 @@
-
-
 ## 目次
 
 * [1. dConnectDevicePebbleのBuildに必要なパッケージ](#section1)
