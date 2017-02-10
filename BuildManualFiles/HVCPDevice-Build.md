@@ -6,8 +6,8 @@
      * [2.3. dConnectDeviceHVCのBuild](#section2.3)
 
 ####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
-<a href="utf-8.png" target="_blank">
-<img src="utf-8.png" border="0" width="352" alt="" />
+<a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
+<img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
 </a><br>
 ####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。

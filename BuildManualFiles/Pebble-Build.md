@@ -12,8 +12,8 @@
 #### ※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。
 
 <div>
-    <a href="utf-8.png" target="_blank">
-        <img src="utf-8.png" border="0" width="352" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
     </a>
 </div>
 
