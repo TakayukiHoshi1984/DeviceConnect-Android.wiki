@@ -24,10 +24,10 @@
 ### <a name="section1_1">1\.1\. サンプル</a>
 デバイスプラグインのサンプル実装を下記のリンクからダウンロードできます。
 
-<a href="DevicePluginManual110/MyDevicePlugin.zip">MyDevicePlugin.zip</a>
+<a href="DevicePluginManual/DevicePluginManual110/MyDevicePlugin.zip">MyDevicePlugin.zip</a>
 
 ### <a name="section1_2">1\.2\. デバイスプラグインの内部構成</a>
-<img src="DevicePluginManual110/plugin-internal-structure.png" border="0" width="175" alt="デバイスプラグインの内部構造" />
+<img src="DevicePluginManual/DevicePluginManual110/plugin-internal-structure.png" border="0" width="175" alt="デバイスプラグインの内部構造" />
 
 デバイスプラグインSDK v1.1.0によって実装するデバイスプラグインは、v1.0.0とは異なりAPIリクエスト受信部、サービス、プロファイル、APIの実装によって構成されます。
 
