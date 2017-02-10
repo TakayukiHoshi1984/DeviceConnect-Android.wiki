@@ -56,8 +56,8 @@ Device Connectで、使用出来るProfileを以下に示します。
 
 Android版Device Connectでは、端末内のローカルに起動しているHTTPサーバ(DeviceConnectManager)に問い合わせを行う事で、ハードウェアの操作や、情報取得を行う事が可能です。
 
-<a href="ApplicationManual/image1.png" target="_blank">
-    <img src="ApplicationManual/image1.png" border="0" width="600" alt="" />
+<a href="ApplicationManual/ApplicationManual/image1.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image1.png" border="0" width="600" alt="" />
 </a>
  
 図1. Device Connect Managerへの問い合わせ
@@ -68,8 +68,8 @@ Android版Device Connectでは、端末内のローカルに起動しているHT
 
 githubのDownload ZIPボタンを押下して、ダウンロードしてください。
 
-<a href="ApplicationManual/image51.png" target="_blank">
-    <img src="ApplicationManual/image51.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image51.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image51.png" border="0" width="160" alt="" />
 </a>
 
 もしくは、gitコマンドを用いてプロジェクトをチェックアウトしてください。
@@ -82,18 +82,18 @@ $ git clone https://github.com/DeviceConnect/DeviceConnect-Android.git
 
 Android Studioで/DeviceConnect-Android/dConnectManager/dConnectManagerを開きます。
 
-<a href="ApplicationManual/image44.png" target="_blank">
-    <img src="ApplicationManual/image44.png" border="0" width="400" alt="" />
+<a href="ApplicationManual/ApplicationManual/image44.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image44.png" border="0" width="400" alt="" />
 </a>
 
-<a href="ApplicationManual/image45.png" target="_blank">
-    <img src="ApplicationManual/image45.png" border="0" width="200" alt="" />
+<a href="ApplicationManual/ApplicationManual/image45.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image45.png" border="0" width="200" alt="" />
 </a>
 
 appを実行することで、Device Connect Managerがインストールされます。
 
-<a href="ApplicationManual/image46.png" target="_blank">
-    <img src="ApplicationManual/image46.png" border="0" width="400" alt="" />
+<a href="ApplicationManual/ApplicationManual/image46.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image46.png" border="0" width="400" alt="" />
 </a>
 
 #### <a name="section2_3_2">2.3.2 Device Connect Managerの起動</a>
@@ -101,53 +101,53 @@ appを実行することで、Device Connect Managerがインストールされ�
 Device Connect Managerのアイコンを押下して、アプリを起動します。<br>
 Device Connect Managerのスイッチを押下して、オンにします。<br>
 
-<a href="ApplicationManual/image47.png" target="_blank">
-    <img src="ApplicationManual/image47.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image47.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image47.png" border="0" width="160" alt="" />
 </a>
 
 #### <a name="section2_3_3">2.3.3 HOSTデバイスプラグインのインストール</a>
 
 Android Studioで、/DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHostを開き、ビルドを行うことでHOSTデバイスプラグインがインストールされます。
 
-<a href="ApplicationManual/image44.png" target="_blank">
-    <img src="ApplicationManual/image44.png" border="0" width="400" alt="" />
+<a href="ApplicationManual/ApplicationManual/image44.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image44.png" border="0" width="400" alt="" />
 </a>
 
-<a href="ApplicationManual/image48.png" target="_blank">
-    <img src="ApplicationManual/image48.png" border="0" width="200" alt="" />
+<a href="ApplicationManual/ApplicationManual/image48.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image48.png" border="0" width="200" alt="" />
 </a>
 
 HOSTデバイスプラグインのプロジェクトを開いてもappにxが付いていてが実行できない状態になっています。<br>
 appを押下し、[app>Edit Configurations]を押下すると実行設定ダイアログが表示されます。
 
-<a href="ApplicationManual/image52.png" target="_blank">
-    <img src="ApplicationManual/image52.png" border="0" width="200" alt="" />
+<a href="ApplicationManual/ApplicationManual/image52.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image52.png" border="0" width="200" alt="" />
 </a>
 
 実行設定ダイアログにある[Launch Options>Launch:]をNothingに設定して、applyを押下します。
 
-<a href="ApplicationManual/image53.png" target="_blank">
-    <img src="ApplicationManual/image53.png" border="0" width="200" alt="" />
+<a href="ApplicationManual/ApplicationManual/image53.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image53.png" border="0" width="200" alt="" />
 </a>
 
 これで、実行ボタンが押下できるようになりますので実行して、HOSTデバイスプラグインをインストールします。
 
-<a href="ApplicationManual/image46.png" target="_blank">
-    <img src="ApplicationManual/image46.png" border="0" width="400" alt="" />
+<a href="ApplicationManual/ApplicationManual/image46.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image46.png" border="0" width="400" alt="" />
 </a>
 
 #### <a name="section2_3_4">2.3.4 HOSTデバイスプラグインの確認</a>
 
 Device Connect Manager [デバイスプラグイン>デバイスプラグイン管理]を選択します。
 
-<a href="ApplicationManual/image49.png" target="_blank">
-    <img src="ApplicationManual/image49.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image49.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image49.png" border="0" width="160" alt="" />
 </a>
 
 リストに HOST (Device Connect Device Plug-in) が追加されていることを確認します。
 
-<a href="ApplicationManual/image50.png" target="_blank">
-    <img src="ApplicationManual/image50.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image50.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image50.png" border="0" width="160" alt="" />
 </a>
 
 以上で、Device Connectを使用するための準備が整いました。<br>
@@ -160,8 +160,8 @@ Device Connect Manager [デバイスプラグイン>デバイスプラグイン�
 
 AndroidStudioの[Start a new Android Studio project]を選択します。
 
-<a href="ApplicationManual/image28.png" target="_blank">
-    <img src="ApplicationManual/image28.png" border="0" width="400" alt="" />
+<a href="ApplicationManual/ApplicationManual/image28.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image28.png" border="0" width="400" alt="" />
 </a>
  
 Application Name, Project Name, Package Nameを入力します。
@@ -173,30 +173,30 @@ Application Name, Project Name, Package Nameを入力します。
 |Package Name|com.example.androidappsample|
 |Minimum Required SDK|Android 4.2|
 
-<a href="ApplicationManual/image29.png" target="_blank">
-    <img src="ApplicationManual/image29.png" border="0" width="541" alt="" />
+<a href="ApplicationManual/ApplicationManual/image29.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image29.png" border="0" width="541" alt="" />
 </a>
 
-<a href="ApplicationManual/image30.png" target="_blank">
-    <img src="ApplicationManual/image30.png" border="0" width="541" alt="" />
+<a href="ApplicationManual/ApplicationManual/image30.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image30.png" border="0" width="541" alt="" />
 </a>
  
 Activityを選択します。
 
-<a href="ApplicationManual/image31.png" target="_blank">
-    <img src="ApplicationManual/image31.png" border="0" width="541" alt="" />
+<a href="ApplicationManual/ApplicationManual/image31.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image31.png" border="0" width="541" alt="" />
 </a>
 
 Activity名を入力します。
 
-<a href="ApplicationManual/image32.png" target="_blank">
-    <img src="ApplicationManual/image32.png" border="0" width="541" alt="" />
+<a href="ApplicationManual/ApplicationManual/image32.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image32.png" border="0" width="541" alt="" />
 </a>
  
 ここまでCreate New Projectに従ってプロジェクトを作成すると、以下のようにプロジェクトが追加されます。
 
-<a href="ApplicationManual/image34.png" target="_blank">
-    <img src="ApplicationManual/image34.png" border="0" width="240" alt="" />
+<a href="ApplicationManual/ApplicationManual/image34.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image34.png" border="0" width="240" alt="" />
 </a>
 
 使用するAndroid StudioのバージョンやAndroid SDKのバージョンによっては、生成されるソースコードやxmlに違いがありますので、ご注意ください。
@@ -313,22 +313,22 @@ AndroidManifest.xml
 
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
-<a href="ApplicationManual/image10.png" target="_blank">
-    <img src="ApplicationManual/image10.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image10.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image10.png" border="0" width="160" alt="" />
 </a>
 
 Buttonを押す事で、端末にインストールされているDevice Connect 1.0 デバイスプラグインの情報を取得して、Toastで表示する事が出来ます。
 
-<a href="ApplicationManual/image11.png" target="_blank">
-    <img src="ApplicationManual/image11.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image11.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image11.png" border="0" width="160" alt="" />
 </a> 
 
 ## <a name="section4">4. SDKを用いたAndroidアプリケーションの開発</a>
 
 Device Connectとの通信には、いくつかの手順を行う必要があります。Androidでアプリケーションを開発する際に、最初にAccessTokenを取得します。また、接続したハードウェアのServiceIdをService Discovery Profileにアクセスして取得します。AccessTokenとServiceIdを用いて、操作したいハードウェアのプラグインに対して処理の送信が可能となります。
 
-<a href="ApplicationManual/image12.png" target="_blank">
-    <img src="ApplicationManual/image12.png" border="0" width="380" alt="" />
+<a href="ApplicationManual/ApplicationManual/image12.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image12.png" border="0" width="380" alt="" />
 </a>
  
 
@@ -565,20 +565,20 @@ public class MainActivity extends Activity implements OnClickListener {
 
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
-<a href="ApplicationManual/image18.png" target="_blank">
-    <img src="ApplicationManual/image18.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image18.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image18.png" border="0" width="160" alt="" />
 </a>
 
 「Get AccessToken」Buttonを押す事で、AccessToken取得処理が実行され、認証画面が表示されます。
 
-<a href="ApplicationManual/image19.png" target="_blank">
-    <img src="ApplicationManual/image19.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image19.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image19.png" border="0" width="160" alt="" />
 </a>
 
 認証を行うと、ToastでAccessTokenが表示されます。
 
-<a href="ApplicationManual/image20.png" target="_blank">
-    <img src="ApplicationManual/image20.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image20.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image20.png" border="0" width="160" alt="" />
 </a>
  
 
@@ -1040,14 +1040,14 @@ public class SmartService {
 
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
-<a href="ApplicationManual/image21.png" target="_blank">
-    <img src="ApplicationManual/image21.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image21.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image21.png" border="0" width="160" alt="" />
 </a>
 
 「Service Discovery」Buttonを押す事で、Service Discovery処理が実行され、デバイスの情報が表示されます。
 
-<a href="ApplicationManual/image22.png" target="_blank">
-    <img src="ApplicationManual/image22.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image22.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image22.png" border="0" width="160" alt="" />
 </a>
  
  
@@ -1378,34 +1378,34 @@ public class MainActivity extends Activity implements OnClickListener {
 
 ここまでの作成を終えた後、このサンプルをインストールして起動すると、以下のような画面が表示されます。
 
-<a href="ApplicationManual/image23.png" target="_blank">
-    <img src="ApplicationManual/image23.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image23.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image23.png" border="0" width="160" alt="" />
 </a>
 
 「Get AccessToken」Button を押下し、認証を行い、AccessTokenを取得する。
 
-<a href="ApplicationManual/image24.png" target="_blank">
-    <img src="ApplicationManual/image24.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image24.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image24.png" border="0" width="160" alt="" />
 </a>
 
-<a href="ApplicationManual/image25.png" target="_blank">
-    <img src="ApplicationManual/image25.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image25.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image25.png" border="0" width="160" alt="" />
 </a>
 
 「Network Service Discovery」Buttonを押下し、デバイス一覧を取得します。
 
-<a href="ApplicationManual/image26.png" target="_blank">
-    <img src="ApplicationManual/image26.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image26.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image26.png" border="0" width="160" alt="" />
 </a>
 
 「Device」Buttonを押下し、デバイスの情報を取得します。この例では、サンプルのデバイスプラグインのデバイス情報が表示されます。
 
-<a href="ApplicationManual/image27_1.png" target="_blank">
-    <img src="ApplicationManual/image27_1.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image27_1.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image27_1.png" border="0" width="160" alt="" />
 </a>
 
-<a href="ApplicationManual/image27_2.png" target="_blank">
-    <img src="ApplicationManual/image27_2.png" border="0" width="160" alt="" />
+<a href="ApplicationManual/ApplicationManual/image27_2.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image27_2.png" border="0" width="160" alt="" />
 </a>
 
 ## <a name="section5">5. Appendix</a>
@@ -1416,12 +1416,12 @@ Android Studioでは、必要なライブラリは、自動でインポートを
 
 まずは、AndroidStudioの[タイトル]>[Preferences]を選択します。
 
-<a href="ApplicationManual/image42.png" target="_blank">
-    <img src="ApplicationManual/image42.png" border="0" width="212" alt="" />
+<a href="ApplicationManual/ApplicationManual/image42.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image42.png" border="0" width="212" alt="" />
 </a>
  
 [Editor]>[Auto Import]の[Optimize imports on the fly]にチェックを入れることで、ソースコードで必要なインポート文を自動でインポートしてくれるようになります。
 
-<a href="ApplicationManual/image43.png" target="_blank">
-    <img src="ApplicationManual/image43.png" border="0" width="614" alt="" />
+<a href="ApplicationManual/ApplicationManual/image43.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManual/image43.png" border="0" width="614" alt="" />
 </a>
