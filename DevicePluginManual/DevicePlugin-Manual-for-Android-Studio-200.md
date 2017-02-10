@@ -11,7 +11,7 @@
 ### <a name="section1_1">1.1. Device Connectの構成</a>
 
 <center>
-    <img src="./DevicePluginManual200/architecture.png" border="0" width="400" alt="デバイスプラグインの内部構造" />
+    <img src="DevicePluginManual/DevicePluginManual200/architecture.png" border="0" width="400" alt="デバイスプラグインの内部構造" />
 </center>
 
 ## <a name="section2">2. 準備</a>
@@ -28,8 +28,8 @@ DeviceConnect Codegenは、<a href="https://github.com/TakayukiHoshi1984/DeviceC
 
 DeviceConnect Codegenをインストールする以下のようディレクトリが生成されます。
 <div>
-    <a href="./DevicePluginManual200/DeviceConnectCodegen_project.png">
-        <img src="./DevicePluginManual200/DeviceConnectCodegen_project.png" border="0" width="180" alt="DeviceConnect Codegen" />
+    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_project.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_project.png" border="0" width="180" alt="DeviceConnect Codegen" />
     </a>
 </div>
 
@@ -93,8 +93,8 @@ $ ./android-plugin.sh
 出力されたスケルトンコードは以下のようになります。
 
 <div>
-    <a href="./DevicePluginManual200/DeviceConnectCodegen_output.png">
-        <img src="./DevicePluginManual200/DeviceConnectCodegen_output.png" border="0" width="180" alt="プロジェクト出力先" />
+    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_output.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_output.png" border="0" width="180" alt="プロジェクト出力先" />
     </a>
 </div>
 
@@ -103,15 +103,15 @@ $ ./android-plugin.sh
 
 Android Studioを起動し、Open an existing Android Studio projectを選択します。
 <div>
-    <a href="./DevicePluginManual200/AndroidStudio_01.png">
-        <img src="./DevicePluginManual200/AndroidStudio_01.png" border="0" width="320" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_01.png">
+        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_01.png" border="0" width="320" alt="Android Studio" />
     </a>
 </div>
 
 Open File or Projectのダイアログ上で、DeviceConnect Codegenから出力したディレクトリを指定します。
 <div>
-    <a href="./DevicePluginManual200/AndroidStudio_02.png">
-        <img src="./DevicePluginManual200/AndroidStudio_02.png" border="0" width="240" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_02.png">
+        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_02.png" border="0" width="240" alt="Android Studio" />
     </a>
 </div>
 
@@ -119,24 +119,24 @@ Open File or Projectのダイアログ上で、DeviceConnect Codegenから出力
 Android Studioのメニューからpluginを選択してEdit Configurationを選択して、プロジェクトの設定ダイアログを表示します。
 
 <div>
-    <a href="./DevicePluginManual200/AndroidStudio_03.png">
-        <img src="./DevicePluginManual200/AndroidStudio_03.png" border="0" width="480" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_03.png">
+        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_03.png" border="0" width="480" alt="Android Studio" />
     </a>
 </div>
 
 Launch Optionsの設定をDefault ActivityからNothingに変更して、OKを押下します。
 
 <div>
-    <a href="./DevicePluginManual200/AndroidStudio_04.png">
-        <img src="./DevicePluginManual200/AndroidStudio_04.png" border="0" width="320" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_04.png">
+        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_04.png" border="0" width="320" alt="Android Studio" />
     </a>
 </div>
 
 pluginからバツのマークが消えますので、Android Studioから実行ボタンを押下します。
 
 <div>
-    <a href="./DevicePluginManual200/AndroidStudio_05.png">
-        <img src="./DevicePluginManual200/AndroidStudio_05.png" border="0" width="180" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_05.png">
+        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_05.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -147,16 +147,16 @@ Device Connect Managerを起動し、サービスの一覧にMyPlugin Serviceが
 
 MyPlugin Servcieを押下して、各サービスの確認画面へ遷移します。
 <div>
-    <a href="./DevicePluginManual200/DeviceConnectManager_01.png">
-        <img src="./DevicePluginManual200/DeviceConnectManager_01.png" border="0" width="180" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_01.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_01.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
 
 batteryをを押下して、各プロファイルの確認画面へ遷移します。
 <div>
-    <a href="./DevicePluginManual200/DeviceConnectManager_02.png">
-        <img src="./DevicePluginManual200/DeviceConnectManager_02.png" border="0" width="180" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -165,8 +165,8 @@ GET /gotapi/batteryを押下して、APIの実行メニューを開きます。<
 Send Requestボタンを押下して、APIを実行します。
 
 <div>
-    <a href="./DevicePluginManual200/DeviceConnectManager_03.png">
-        <img src="./DevicePluginManual200/DeviceConnectManager_03.png" border="0" width="180" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_03.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_03.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -417,11 +417,11 @@ Device Connect Managerを起動して、MyPlugin Serviceを開きます。<br>
 echoプロファイルが追加されていますので、押下して、プロファイル確認画面を開きます。<br>
 
 <div>
-    <a href="./DevicePluginManual200/DeviceConnectManager_04.png">
-        <img src="./DevicePluginManual200/DeviceConnectManager_04.png" border="0" width="180" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_04.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_04.png" border="0" width="180" alt="Android Studio" />
     </a>    
-    <a href="./DevicePluginManual200/DeviceConnectManager_05.png">
-        <img src="./DevicePluginManual200/DeviceConnectManager_05.png" border="0" width="180" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_05.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_05.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -439,8 +439,8 @@ messageに入れた文字列がレスポンスのJSONに返却されているこ
 非同期で通知を送信します。
 
 <div>
-    <a href="./DevicePluginManual200/sequence_event.png">
-        <img src="./DevicePluginManual200/sequence_event.png" border="0" width="320" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/sequence_event.png">
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_event.png" border="0" width="320" alt="Android Studio" />
     </a>    
 </div>
 
@@ -563,8 +563,8 @@ sendEvent(message, event.getAccessToken());
 レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。
 
 <div>
-    <a href="./DevicePluginManual200/architecture_streaming.png">
-        <img src="./DevicePluginManual200/architecture_streaming.png" border="0" width="480" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/architecture_streaming.png">
+        <img src="DevicePluginManual/DevicePluginManual200/architecture_streaming.png" border="0" width="480" alt="Android Studio" />
     </a>
 </div>
 
