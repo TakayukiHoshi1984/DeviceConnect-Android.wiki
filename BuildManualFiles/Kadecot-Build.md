@@ -34,23 +34,23 @@ Android KadecotプラグインのBuildに必要なパッケージは以下の通
 Android Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="KadecotAndroid/KadecotImage001.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage001.png" border="0" width="500" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage001.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage001.png" border="0" width="500" alt="" />
 </a>
 
 dConnectDeviceKadecotを選択してください。<br>
 dConnectDeviceKadecotは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceKadecotにあります。
 
-<a href="KadecotAndroid/KadecotImage002.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage002.png" border="0" width="500" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage002.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage002.png" border="0" width="500" alt="" />
 </a>
 
 dConnectDeviceKadecotを選択すると、以下のようなウィンドウが表示されます。<br>
 「OK」を押してください。<br>
 
-<a href="KadecotAndroid/KadecotImage003.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage003.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage003.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage003.png" border="0" width="304" alt="" />
 </a>
 
 #### <a name="section2.1.2">2.1.2. dConnectDeviceKadecotのBuild</a>
@@ -58,34 +58,34 @@ dConnectDeviceKadecotを選択すると、以下のようなウィンドウが�
 Importが終了すると、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してください。
 
-<a href="KadecotAndroid/KadecotImage004.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage004.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage004.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage004.png" border="0" width="400" alt="" />
 </a>
 
 [Edit Configurations...]を選択してください。
 
-<a href="KadecotAndroid/KadecotImage005.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage005.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage005.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage005.png" border="0" width="400" alt="" />
 </a>
 
 新しくウィンドウが表示されます。まず左側のAndroid Application内のappを選択すると右側のような画面が表示されます。<br>
 ここで、[Do not launch Activity]を選択して「OK」を押してください。
 
-<a href="KadecotAndroid/KadecotImage006.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage006.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage006.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage006.png" border="0" width="400" alt="" />
 </a>
 
 前の画面に表示が戻ります。<br>
 この状態になりましたら赤く囲まれているRunボタンを押してください。
 
-<a href="KadecotAndroid/KadecotImage007.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage007.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage007.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage007.png" border="0" width="400" alt="" />
 </a>
 
 その後、以下のような画面が表示されますので、[Choose a running device]を選択して、インストールしたい端末を選んで「OK」を押してください。
 
-<a href="KadecotAndroid/KadecotImage008.png" target="_blank">
-<img src="KadecotAndroid/KadecotImage008.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/KadecotAndroid/KadecotImage008.png" target="_blank">
+<img src="BuildManualFiles/KadecotAndroid/KadecotImage008.png" border="0" width="400" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

@@ -30,62 +30,62 @@ dConnectDeviceFaBoプラグインのBuildに必要なパッケージは以下の
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="FaBoAndroid/FaBoImage1.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage1.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage1.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceFaBoを選択してください。<br>
 dConnectDeviceFaBoは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceFaBoにあります。
 
-<a href="FaBoAndroid/FaBoImage2.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage2.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage2.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage2.png" border="0" width="443" alt="" />
 </a>
 
 ### <a name="section2.2">2.2 dConnectDeviceFaBo のBuild</a>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
 
-<a href="FaBoAndroid/FaBoImage3.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage3.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage3.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage3.png" border="0" width="304" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="FaBoAndroid/FaBoImage4.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage4.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage4.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage4.png" border="0" width="304" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="FaBoAndroid/FaBoImage5.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage5.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage5.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage5.png" border="0" width="380" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="FaBoAndroid/FaBoImage6.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage6.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage6.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage6.png" border="0" width="304" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceFaBoを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="FaBoAndroid/FaBoImage7.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage7.png" border="0" width="435"alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage7.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage7.png" border="0" width="435"alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="FaBoAndroid/FaBoImage8.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage8.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage8.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage8.png" border="0" width="304" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="FaBoAndroid/FaBoImage9.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage9.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage9.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage9.png" border="0" width="316" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
@@ -94,8 +94,8 @@ Importが終わったら、このようなウィンドウが表示されます�
 
 AndroidデバイスとArduino/GenuinoをUSBで接続します。
 
-<a href="FaBoAndroid/FaBoImage10.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage10.png" border="0" width="500" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage10.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage10.png" border="0" width="500" alt="" />
 </a>
 
 Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に内部分裂しています。本プラグインは、Arduino LLC(Ardiono.cc)のArduino/Geduinoに対応しています。Arduino LLC(Ardiono.cc)製のArduino/Geduinoは、米国では商標を保持しているためArduinoという製品名で売られ、米国以外ではGeduinoという製品名で売られています。本プラグインでは、国内で流通するGeduinoをサポートしています。Arduino.org製のArduinoは現時点ではサポートしていません。
@@ -115,7 +115,7 @@ Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に
 
 Arduino/Genuinoに<a href="http://www.fabo.io/501.html">FaBo Out/In Shield</a>を装着する事で、<a href="http://wwww.fabo.io">FaBo</a>のモジュール群にアクセスできるようになります。
 
-<a href="FaBoAndroid/FaBoImage11.png" target="_blank">
-<img src="FaBoAndroid/FaBoImage11.png" border="0" width="500" alt="" />
+<a href="BuildManualFiles/FaBoAndroid/FaBoImage11.png" target="_blank">
+<img src="BuildManualFiles/FaBoAndroid/FaBoImage11.png" border="0" width="500" alt="" />
 </a>
 

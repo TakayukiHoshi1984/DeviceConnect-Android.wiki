@@ -7,8 +7,8 @@
 ####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 
 <center>
-    <a href="img_DeviceConnectManager/utf-8.png" target="_blank">
-        <img src="img_DeviceConnectManager/utf-8.png" border="0" width="350" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="350" alt="" />
     </a>
 </center>
 
@@ -37,8 +37,8 @@ dConnectManagerのBuildに必要なパッケージは、以下の通りです。
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
 <center>
-    <a href="img_DeviceConnectManager/ManagerImage1.png" target="_blank">
-        <img src="img_DeviceConnectManager/ManagerImage1.png" border="0" width="364" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/ManagerImage1.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/ManagerImage1.png" border="0" width="364" alt="" />
     </a>
 </center>
 
@@ -47,8 +47,8 @@ dConnectManagerは<br>
 {レポジトリフォルダ}/dConnectManager/dConnectManagerにあります。<br>
 
 <center>
-    <a href="img_DeviceConnectManager/dConnectManager.png" target="_blank">
-        <img src="img_DeviceConnectManager/dConnectManager.png" border="0" width="443" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/dConnectManager.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/dConnectManager.png" border="0" width="443" alt="" />
     </a>
 </center>
 
@@ -57,24 +57,24 @@ Importが終わったら、このようなウィンドウが表示されます�
 赤く囲まれたところを押してProjectを選択してください。
 
 <center>
-    <a href="img_DeviceConnectManager/ManagerImage3.png" target="_blank">
-        <img src="img_DeviceConnectManager/ManagerImage3.png" border="0" width="304" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/ManagerImage3.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/ManagerImage3.png" border="0" width="304" alt="" />
     </a>
 </center>
 
 下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
 <center>
-    <a href="img_DeviceConnectManager/ManagerImage4.png" target="_blank">
-        <img src="img_DeviceConnectManager/ManagerImage4.png" border="0" width="304" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/ManagerImage4.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/ManagerImage4.png" border="0" width="304" alt="" />
     </a>
 </center>
 
 このような画面が出ますが、OKを押します。
 
 <center>
-    <a href="img_DeviceConnectManager/ManagerImage5.png" target="_blank">
-        <img src="img_DeviceConnectManager/ManagerImage5.png" border="0" width="380" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/ManagerImage5.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/ManagerImage5.png" border="0" width="380" alt="" />
     </a>
 </center>
 
@@ -82,16 +82,16 @@ Importが終わったら、このようなウィンドウが表示されます�
 この状態になったら赤く囲まれているRunボタンを押してください。
 
 <center>
-    <a href="img_DeviceConnectManager/ManagerImage8.png" target="_blank">
-        <img src="img_DeviceConnectManager/ManagerImage8.png" border="0" width="304" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/ManagerImage8.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/ManagerImage8.png" border="0" width="304" alt="" />
     </a>
 </center>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
 <center>
-    <a href="img_DeviceConnectManager/ManagerImage9.png" target="_blank">
-        <img src="img_DeviceConnectManager/ManagerImage9.png" border="0" width="316" alt="" />
+    <a href="BuildManualFiles/img_DeviceConnectManager/ManagerImage9.png" target="_blank">
+        <img src="BuildManualFiles/img_DeviceConnectManager/ManagerImage9.png" border="0" width="316" alt="" />
     </a>
 </center>
 

@@ -32,16 +32,16 @@ dConnectDeviceHostのBuildに必要なパッケージは以下の通りになり
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="HostAndroid/HostImage1.png" target="_blank">
-<img src="HostAndroid/HostImage1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage1.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage1.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceHostを選択してください。
 dConnectDeviceHostは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceHostにあります。<br>
 
-<a href="HostAndroid/HostImage2.png" target="_blank">
-<img src="HostAndroid/HostImage2.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage2.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage2.png" border="0" width="443" alt="" />
 </a>
 
 ### <a name="section2.2">2.2. dConnectDeviceHost のBuild</a>
@@ -49,46 +49,46 @@ dConnectDeviceHostは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。<br>
 
-<a href="HostAndroid/HostImage3.png" target="_blank">
-<img src="HostAndroid/HostImage3.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage3.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage3.png" border="0" width="304" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="HostAndroid/HostImage4.png" target="_blank">
-<img src="HostAndroid/HostImage4.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage4.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage4.png" border="0" width="304" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="HostAndroid/HostImage5.png" target="_blank">
-<img src="HostAndroid/HostImage5.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage5.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage5.png" border="0" width="380" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="HostAndroid/HostImage6.png" target="_blank">
-<img src="HostAndroid/HostImage6.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage6.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage6.png" border="0" width="304" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のappを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="HostAndroid/HostImage7.png" target="_blank">
-<img src="HostAndroid/HostImage7.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage7.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage7.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="HostAndroid/HostImage8.png" target="_blank">
-<img src="HostAndroid/HostImage8.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage8.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage8.png" border="0" width="304" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="HostAndroid/HostImage9.png" target="_blank">
-<img src="HostAndroid/HostImage9.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/HostAndroid/HostImage9.png" target="_blank">
+<img src="BuildManualFiles/HostAndroid/HostImage9.png" border="0" width="316" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

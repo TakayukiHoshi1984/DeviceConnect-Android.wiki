@@ -31,16 +31,16 @@ Android HVCプラグインのBuildに必要なパッケージは以下の通り�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="HVCAndroid/screenshot001.png" target="_blank">
-<img src="HVCAndroid/screenshot001.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot001.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot001.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceHVCを選択してください。<br>
 dConnectDeviceHVCは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceHVCにあります。
 
-<a href="HVCAndroid/screenshot002.png" target="_blank">
-<img src="HVCAndroid/screenshot002.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot002.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot002.png" border="0" width="443" alt="" />
 </a>
 
 ### <a name="section2.2">2.2 dConnectDeviceHVCのBuild</a>
@@ -48,46 +48,46 @@ dConnectDeviceHVCは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
 
-<a href="HVCAndroid/screenshot003.png" target="_blank">
-<img src="HVCAndroid/screenshot003.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot003.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot003.png" border="0" width="304" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="HVCAndroid/screenshot004a.png" target="_blank">
-<img src="HVCAndroid/screenshot004a.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot004a.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot004a.png" border="0" width="400" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="HVCAndroid/screenshot005.png" target="_blank">
-<img src="HVCAndroid/screenshot005.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot005.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot005.png" border="0" width="400" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="HVCAndroid/screenshot004b.png" target="_blank">
-<img src="HVCAndroid/screenshot004b.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot004b.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot004b.png" border="0" width="400" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceHVCを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。<br>
 
-<a href="HVCAndroid/screenshot006.png" target="_blank">
-<img src="HVCAndroid/screenshot006.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot006.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot006.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="HVCAndroid/screenshot004c.png" target="_blank">
-<img src="HVCAndroid/screenshot004c.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot004c.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot004c.png" border="0" width="400" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="HVCAndroid/screenshot007.png" target="_blank">
-<img src="HVCAndroid/screenshot007.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/HVCAndroid/screenshot007.png" target="_blank">
+<img src="BuildManualFiles/HVCAndroid/screenshot007.png" border="0" width="316" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

@@ -40,16 +40,16 @@ Android AllJoynプラグインのBuildに必要なパッケージは以下の通
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="AllJoynAndroid/screenshot001.png" target="_blank">
-<img src="AllJoynAndroid/screenshot001.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot001.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot001.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceAllJoynを選択してください。<br>
 dConnectDeviceAllJoynは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceAllJoynにあります。
 
-<a href="AllJoynAndroid/screenshot002.png" target="_blank">
-<img src="AllJoynAndroid/screenshot002.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot002.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot002.png" border="0" width="443" alt="" />
 </a>
 
 ### <a name="section2.2">2.2. dConnectDeviceAllJoynのBuild</a>
@@ -57,46 +57,46 @@ dConnectDeviceAllJoynは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。<br>
 
-<a href="AllJoynAndroid/screenshot003.png" target="_blank">
-<img src="AllJoynAndroid/screenshot003.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot003.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot003.png" border="0" width="304" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="AllJoynAndroid/screenshot004a.png" target="_blank">
-<img src="AllJoynAndroid/screenshot004a.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot004a.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot004a.png" border="0" width="400" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="AllJoynAndroid/screenshot005.png" target="_blank">
-<img src="AllJoynAndroid/screenshot005.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot005.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot005.png" border="0" width="400" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="AllJoynAndroid/screenshot004b.png" target="_blank">
-<img src="AllJoynAndroid/screenshot004b.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot004b.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot004b.png" border="0" width="400" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のappを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="AllJoynAndroid/screenshot006.png" target="_blank">
-<img src="AllJoynAndroid/screenshot006.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot006.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot006.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="AllJoynAndroid/screenshot004c.png" target="_blank">
-<img src="AllJoynAndroid/screenshot004c.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot004c.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot004c.png" border="0" width="400" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="AllJoynAndroid/screenshot007.png" target="_blank">
-<img src="AllJoynAndroid/screenshot007.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/AllJoynAndroid/screenshot007.png" target="_blank">
+<img src="BuildManualFiles/AllJoynAndroid/screenshot007.png" border="0" width="316" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

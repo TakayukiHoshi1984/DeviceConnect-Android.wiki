@@ -44,16 +44,16 @@ Android PebbleプラグインのBuildに必要なパッケージは以下の通�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="PebbleAndroid/PebbleImage1.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage1.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage1.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDevicePebbleを選択してください。<br>
 dConnectDevicePebbleは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDevicePebbleにあります。
 
-<a href="PebbleAndroid/PebbleImage2.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage2.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage2.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage2.png" border="0" width="443" alt="" />
 </a>
 
 ### <a name="section2.2">2.2 dConnectDevicePebble のBuild</a>
@@ -61,46 +61,46 @@ dConnectDevicePebbleは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。<
 
-<a href="PebbleAndroid/PebbleImage3.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage3.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage3.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage3.png" border="0" width="400" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="PebbleAndroid/PebbleImage4.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage4.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage4.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage4.png" border="0" width="400" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="PebbleAndroid/PebbleImage5.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage5.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage5.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage5.png" border="0" width="380" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="PebbleAndroid/PebbleImage6.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage6.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage6.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage6.png" border="0" width="400" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDevicePebbleを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="PebbleAndroid/PebbleImage7.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage7.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage7.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage7.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="PebbleAndroid/PebbleImage8.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage8.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage8.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage8.png" border="0" width="400" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="PebbleAndroid/PebbleImage9.png" target="_blank">
-<img src="PebbleAndroid/PebbleImage9.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/PebbleImage9.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/PebbleImage9.png" border="0" width="316" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
@@ -117,12 +117,12 @@ dConnectDevicePebble.pbw をコピーします。<br>
 [例] cp PebbleApp/build/dConnectDevicePebble.pbw dConnectDevicePlugin/dConnectDevicePebble/res/raw/dc_pebble.pbw
 ```
 
-<a href="PebbleAndroid/image38.png" target="_blank">
-<img src="PebbleAndroid/image38.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/image38.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/image38.png" border="0" width="364" alt="" />
 </a>
 
-<a href="PebbleAndroid/image39.png" target="_blank">
-<img src="PebbleAndroid/image39.png" border="0" width="182" alt="" />
+<a href="BuildManualFiles/PebbleAndroid/image39.png" target="_blank">
+<img src="BuildManualFiles/PebbleAndroid/image39.png" border="0" width="182" alt="" />
 </a>
 
 **pbwファイルは、デバイスプラグインをリリースビルドしないとインストールされませんので、ご注意ください。**

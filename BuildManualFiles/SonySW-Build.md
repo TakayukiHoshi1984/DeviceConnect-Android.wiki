@@ -34,16 +34,16 @@ dConnectDeviceSonySWプラグインのBuildに必要なパッケージは以下�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="SonySWAndroid/SWImage1.png" target="_blank">
-<img src="SonySWAndroid/SWImage1.png" border="0" width="360" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage1.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage1.png" border="0" width="360" alt="" />
 </a>
 
 dConnectDeviceSonySWを選択してください。
 dConnectDeviceSonySWは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSonySWにあります。
 
-<a href="SonySWAndroid/SWImage2.png" target="_blank">
-<img src="SonySWAndroid/SWImage2.png" border="0" width="300" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage2.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage2.png" border="0" width="300" alt="" />
 </a>
 
 ### <a name="section2.2"> 2.2 dConnectDeviceSonySWのBuild</a>
@@ -51,44 +51,44 @@ dConnectDeviceSonySWは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
 
-<a href="SonySWAndroid/SWImage3.png" target="_blank">
-<img src="SonySWAndroid/SWImage3.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage3.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage3.png" border="0" width="304" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="SonySWAndroid/SWImage4.png" target="_blank">
-<img src="SonySWAndroid/SWImage4.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage4.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage4.png" border="0" width="304" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="SonySWAndroid/SWImage5.png" target="_blank">
-<img src="SonySWAndroid/SWImage5.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage5.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage5.png" border="0" width="380" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="SonySWAndroid/SWImage6.png" target="_blank">
-<img src="SonySWAndroid/SWImage6.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage6.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage6.png" border="0" width="304" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のappを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="SonySWAndroid/SWImage7.png" target="_blank">
-<img src="SonySWAndroid/SWImage7.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage7.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage7.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="SonySWAndroid/SWImage8.png" target="_blank">
-<img src="SonySWAndroid/SWImage8.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage8.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage8.png" border="0" width="304" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="SonySWAndroid/SWImage9.png" target="_blank">
-<img src="SonySWAndroid/SWImage9.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/SonySWAndroid/SWImage9.png" target="_blank">
+<img src="BuildManualFiles/SonySWAndroid/SWImage9.png" border="0" width="316" alt="" />
 </a>

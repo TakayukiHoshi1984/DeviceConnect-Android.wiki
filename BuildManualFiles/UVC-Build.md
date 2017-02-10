@@ -49,8 +49,8 @@ Preferences... > Appearance & Befavor > System Settings > Android SDK
 
 Android SDK Locationが未設定の場合は、「Edit」をクリックしてください。以降、Android Studio上の案内に従って、Android SDK Locationを設定してください。
 
-<a href="UVCAndroid/UVCImage_AndroidSDKLocation.png" target="_blank">
-<img src="UVCAndroid/UVCImage_AndroidSDKLocation.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage_AndroidSDKLocation.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage_AndroidSDKLocation.png" border="0" width="364" alt="" />
 </a>
 
 設定済みの場合は、次節の手順へスキップしてください。
@@ -66,16 +66,16 @@ Preferences... > Appearance & Befavor > System Settings > Android SDK
 
 次に、SDK Toolsタブを開いてください。下記の画像のように、Android NDKのステータスが「Not Installed」の場合は、インストールする必要があります。Android NDKのチェックボックスをクリックし、OKを押してインストールを開始してください。
 
-<a href="UVCAndroid/UVCImage_AndroidNDKStatus.png" target="_blank">
-<img src="UVCAndroid/UVCImage_AndroidNDKStatus.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage_AndroidNDKStatus.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage_AndroidNDKStatus.png" border="0" width="364" alt="" />
 </a>
 
 OKを押すと、インストールして良いかどうかの確認ダイアログが表示されますので、OKを押してください。
 
 インストールが正常に終了した場合、下記の画像のように表示されます。Finishを押してください。
 
-<a href="UVCAndroid/UVCImage_AndroidNDKInstalled.png" target="_blank">
-<img src="UVCAndroid/UVCImage_AndroidNDKInstalled.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage_AndroidNDKInstalled.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage_AndroidNDKInstalled.png" border="0" width="364" alt="" />
 </a>
 
 ### <a name="section2.3">2.3. dConnectDeviceUVC のImport</a>
@@ -83,23 +83,23 @@ OKを押すと、インストールして良いかどうかの確認ダイアロ
 まずAndroid Studioを一度終了し、再起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="UVCAndroid/UVCImage1.png" target="_blank">
-<img src="UVCAndroid/UVCImage1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage1.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage1.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceUVCを選択してください。
 dConnectDeviceUVCは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceUVCにあります。<br>
 
-<a href="UVCAndroid/UVCImage2.png" target="_blank">
-<img src="UVCAndroid/UVCImage2.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage2.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage2.png" border="0" width="443" alt="" />
 </a>
 
 dConnectDeviceUVCを選択すると、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してください。
 
-<a href="UVCAndroid/UVCImage3.png" target="_blank">
-<img src="UVCAndroid/UVCImage3.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage3.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage3.png" border="0" width="304" alt="" />
 </a>
 
 ### <a name="section2.4">2.4. dConnectDeviceUVC のBuild</a>
@@ -107,33 +107,33 @@ dConnectDeviceUVCを選択すると、このようなウィンドウが表示さ
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してください。<br>
 
-<a href="UVCAndroid/UVCImage4.png" target="_blank">
-<img src="UVCAndroid/UVCImage4.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage4.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage4.png" border="0" width="304" alt="" />
 </a>
 
 [Edit Configurations...]を選択してください。
 
-<a href="UVCAndroid/UVCImage5.png" target="_blank">
-<img src="UVCAndroid/UVCImage5.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage5.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage5.png" border="0" width="304" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のappを選択すると右側のような画面が出てきます。Launchオプションとして[Nothing]を選択してOKを押してください。
 
-<a href="UVCAndroid/UVCImage6.png" target="_blank">
-<img src="UVCAndroid/UVCImage6.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage6.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage6.png" border="0" width="380" alt="" />
 </a>
 
 そうするとこの画面に戻ります。
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="UVCAndroid/UVCImage7.png" target="_blank">
-<img src="UVCAndroid/UVCImage7.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage7.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage7.png" border="0" width="304" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="UVCAndroid/UVCImage8.png" target="_blank">
-<img src="UVCAndroid/UVCImage8.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/UVCAndroid/UVCImage8.png" target="_blank">
+<img src="BuildManualFiles/UVCAndroid/UVCImage8.png" border="0" width="435" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

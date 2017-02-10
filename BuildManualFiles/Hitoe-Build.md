@@ -39,7 +39,7 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHitoe/app/libs
 ```
 
-<img src="HitoeAndroid/HitoeImage10.png" border="0" width="699" alt="" />
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage10.png" border="0" width="699" alt="" />
 
 
 * SOファイル
@@ -54,69 +54,69 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 /DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHitoe/app/src/main/jniLibs
 ```
 
-<img src="HitoeAndroid/HitoeImage11.png" border="0" width="699" alt="" />
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage11.png" border="0" width="699" alt="" />
 
 ### <a name="section2.2">2.2 dConnectDeviceHitoe のImport</a>
 
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="HitoeAndroid/HitoeImage1.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage1.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage1.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceHitoeを選択してください。<br>
 dConnectDeviceHitoeは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceHitoeにあります。
 
-<a href="HitoeAndroid/HitoeImage2.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage2.png" border="0" width="480" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage2.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage2.png" border="0" width="480" alt="" />
 </a>
 
 ### <a name="section2.3">2.3 dConnectDeviceHitoe のBuild</a>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
 
-<a href="HitoeAndroid/HitoeImage3.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage3.png" border="0" width="699" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage3.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage3.png" border="0" width="699" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="HitoeAndroid/HitoeImage4.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage4.png" border="0" width="699" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage4.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage4.png" border="0" width="699" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="HitoeAndroid/HitoeImage5.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage5.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage5.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage5.png" border="0" width="380" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="HitoeAndroid/HitoeImage6.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage6.png" border="0" width="699" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage6.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage6.png" border="0" width="699" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceHitoeを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="HitoeAndroid/HitoeImage7.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage7.png" border="0" width="435"alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage7.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage7.png" border="0" width="435"alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="HitoeAndroid/HitoeImage8.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage8.png" border="0" width="699" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage8.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage8.png" border="0" width="699" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="HitoeAndroid/HitoeImage9.png" target="_blank">
-<img src="HitoeAndroid/HitoeImage9.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage9.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage9.png" border="0" width="316" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

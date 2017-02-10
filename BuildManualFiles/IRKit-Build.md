@@ -46,16 +46,16 @@ IRKitでは、API Keyを取得しなければなりません。<br>
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="IRKItAndroid/IrkitImage1.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage1.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage1.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceIrKitを選択してください。<br>
 dConnectDeviceIrKitは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceIrKitにあります。
 
-<a href="IRKItAndroid/IrkitImage2.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage2.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage2.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage2.png" border="0" width="443" alt="" />
 </a>
 
 
@@ -64,47 +64,47 @@ dConnectDeviceIrKitは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
 
-<a href="IRKItAndroid/IrkitImage3.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage3.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage3.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage3.png" border="0" width="304" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="IRKItAndroid/IrkitImage4.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage4.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage4.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage4.png" border="0" width="304" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="IRKItAndroid/IrkitImage5.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage5.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage5.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage5.png" border="0" width="380" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="IRKItAndroid/IrkitImage6.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage6.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage6.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage6.png" border="0" width="304" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectManagerを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="IRKItAndroid/IrkitImage7.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage7.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage7.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage7.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 app/res/values/strings.xmlの[YOUR API KEY]を[2.1. ](#section2.1)で取得したApplication Idに書き換えてください。<br>
 書き換えができたら、赤く囲まれているRunボタンを押してください。<br>
 
-<a href="IRKItAndroid/IrkitImage8.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage8.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage8.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage8.png" border="0" width="304" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="IRKItAndroid/IrkitImage9.png" target="_blank">
-<img src="IRKItAndroid/IrkitImage9.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/IRKItAndroid/IrkitImage9.png" target="_blank">
+<img src="BuildManualFiles/IRKItAndroid/IrkitImage9.png" border="0" width="316" alt="" />
 </a>
 
 #### ※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

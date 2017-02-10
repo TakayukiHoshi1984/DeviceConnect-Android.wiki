@@ -68,16 +68,16 @@ Android ThetaプラグインのBuildに必要なパッケージは以下の通�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。<br>
 
-<a href="ThetaAndroid/screenshot001.png" target="_blank">
-<img src="ThetaAndroid/screenshot001.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot001.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot001.png" border="0"
  width="364" height="274" alt="" /></a>
 
 dConnectDeviceThetaを選択してください。<br>
 dConnectDeviceThetaは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceThetaにあります。<br>
 <br>
-<a href="ThetaAndroid/screenshot002.png" target="_blank">
-<img src="ThetaAndroid/screenshot002.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot002.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot002.png" border="0"
  width="443" alt="" /></a>
 
 #### <a name="section2.2.2">2.2.2. dConnectDeviceThetaのBuild</a>
@@ -85,46 +85,46 @@ dConnectDeviceThetaは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。<br>
 
-<a href="ThetaAndroid/screenshot003.png" target="_blank">
-<img src="ThetaAndroid/screenshot003.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot003.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot003.png" border="0"
  width="304" alt="" /></a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。<br>
 
-<a href="ThetaAndroid/screenshot004a.png" target="_blank">
-<img src="ThetaAndroid/screenshot004a.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot004a.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot004a.png" border="0"
  width="400" alt="" /></a>
 
 このような画面が出ますが、OKを押します。<br>
 
-<a href="ThetaAndroid/screenshot005.png" target="_blank">
-<img src="ThetaAndroid/screenshot005.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot005.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot005.png" border="0"
  width="400" alt="" /></a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。<br>
 
-<a href="ThetaAndroid/screenshot004b.png" target="_blank">
-<img src="ThetaAndroid/screenshot004b.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot004b.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot004b.png" border="0"
  width="400" alt="" /></a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceThetaを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。<br>
 
-<a href="ThetaAndroid/screenshot006.png" target="_blank">
-<img src="ThetaAndroid/screenshot006.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot006.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot006.png" border="0"
  width="435" alt="" /></a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。<br>
 
-<a href="ThetaAndroid/screenshot004c.png" target="_blank">
-<img src="ThetaAndroid/screenshot004c.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot004c.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot004c.png" border="0"
  width="400" alt="" /></a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。<br>
 
-<a href="ThetaAndroid/screenshot007.png" target="_blank">
-<img src="ThetaAndroid/screenshot007.png" border="0"
+<a href="BuildManualFiles/ThetaAndroid/screenshot007.png" target="_blank">
+<img src="BuildManualFiles/ThetaAndroid/screenshot007.png" border="0"
  width="316" alt="" /></a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

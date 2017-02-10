@@ -36,23 +36,23 @@ Android AWS IoT デバイスプラグインのBuildに必要なパッケージ�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。<br>
 
-<a href="AWSIoTAndroid/AWSIoTImage001.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage001.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage001.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage001.png" border="0"
  width="364" height="274" alt="" /></a>
 
 dConnectDeviceAWSIotを選択してください。<br>
 dConnectDeviceAWSIotは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceAWSIotにあります。<br>
 <br>
-<a href="AWSIoTAndroid/AWSIoTImage002.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage002.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage002.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage002.png" border="0"
  width="443" alt="" /></a>
 
  dConnectDeviceAWSIotを選択すると、このようなウィンドウが表示されます。<br>
  赤く囲まれたところを押してください。<br>
 
- <a href="AWSIoTAndroid/AWSIoTImage003.png" target="_blank">
- <img src="AWSIoTAndroid/AWSIoTImage003.png" border="0"
+ <a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage003.png" target="_blank">
+ <img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage003.png" border="0"
   width="304" alt="" /></a>
 
 #### <a name="section2.1.2">2.1.2. libbarchart-udt-core-android.so, libstlport_shared.soのBuild</a>
@@ -63,15 +63,15 @@ dConnectDeviceAWSIotをビルドするためには、libbarchart-udt-core-androi
 libbarchart-udt-core-android.so, libstlport_shared.soをビルドするためには、Android NDKが必要になりますので、Android StudioのSDK ManagerでAndroid NDKのインストールを行ってください。<br>
 既にインストールされている場合には、スキップしてください。
 
-<a href="AWSIoTAndroid/AWSIoTImage004.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage004.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage004.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage004.png" border="0"
  width="316" alt="" /></a>
  
 ビルドするには、Android Studioの下方にあるTerminalをクリックします。
 これで、Terminalが開きます。
 
-<a href="AWSIoTAndroid/AWSIoTImage005.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage005.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage005.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage005.png" border="0"
  width="316" alt="" /></a>
 
 開いたTerminal上で、以下のコマンドを実行することでlibbarchart-udt-core-android.so, libstlport_shared.soをビルドすることができます。
@@ -81,8 +81,8 @@ $ cd udt-core/src/main
 $ ndk-build
 ```
 
-<a href="AWSIoTAndroid/AWSIoTImage006.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage006.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage006.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage006.png" border="0"
  width="316" alt="" /></a>
 
 ビルドに成功するとudt-core/src/main/libsにsoファイルが生成されます。
@@ -93,21 +93,21 @@ $ ndk-build
 
 libbarchart-udt-core-android.so, libstlport_shared.soのビルドが終わりましたら、Android Studioの画面にて、以下の画像にあるように赤く囲まれたところを押してください。<br>
 
-<a href="AWSIoTAndroid/AWSIoTImage007.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage007.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage007.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage007.png" border="0"
  width="400" alt="" /></a>
 
  [Edit Configurations...]を選択してください。<br>
 
- <a href="AWSIoTAndroid/AWSIoTImage008.png" target="_blank">
- <img src="AWSIoTAndroid/AWSIoTImage008.png" border="0"
+ <a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage008.png" target="_blank">
+ <img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage008.png" border="0"
   width="400" alt="" /></a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のappを選択すると右側のような画面が出てきます。
 そこで、[Nothing]を選択してOKを押してください。<br>
 
-<a href="AWSIoTAndroid/AWSIoTImage009.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage009.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage009.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage009.png" border="0"
  width="435" alt="" /></a>
 
 そうするとこの画面に戻ります。<br>
@@ -119,8 +119,8 @@ libbarchart-udt-core-android.so, libstlport_shared.soのビルドが終わりま
 
 その後、このような画面が出てくるので、インストールしたい端末を選んでOKをクリックしてください。<br>
 
-<a href="AWSIoTAndroid/AWSIoTImage011.png" target="_blank">
-<img src="AWSIoTAndroid/AWSIoTImage011.png" border="0"
+<a href="BuildManualFiles/AWSIoTAndroid/AWSIoTImage011.png" target="_blank">
+<img src="BuildManualFiles/AWSIoTAndroid/AWSIoTImage011.png" border="0"
  width="316" alt="" /></a>
 
 

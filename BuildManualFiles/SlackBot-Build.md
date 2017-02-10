@@ -44,8 +44,8 @@ dConnectDeviceSlackMessageHookを選択してください。<br>
 dConnectDeviceSlackMessageHookは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSlackMessageHookにあります。<br>
 <br>
-<a href="SlackBotAndroid/SlackBot001.png" target="_blank">
-<img src="SlackBotAndroid/SlackBot001.png" border="0"
+<a href="BuildManualFiles/SlackBotAndroid/SlackBot001.png" target="_blank">
+<img src="BuildManualFiles/SlackBotAndroid/SlackBot001.png" border="0"
  width="443" alt="" /></a>
 
  dConnectDeviceSlackMessageHookを選択すると、このようなウィンドウが表示されます。<br>
@@ -59,8 +59,8 @@ dConnectDeviceSlackMessageHookは<br>
 
 slack-pluginを選択します。
 
-<a href="SlackBotAndroid/SlackBot002.png" target="_blank">
-<img src="SlackBotAndroid/SlackBot002.png" border="0"
+<a href="BuildManualFiles/SlackBotAndroid/SlackBot002.png" target="_blank">
+<img src="BuildManualFiles/SlackBotAndroid/SlackBot002.png" border="0"
  width="400" alt="" /></a>
 
 赤く囲まれているRunボタンを押してください。<br>

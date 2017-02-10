@@ -49,14 +49,14 @@ Application IDが開発者用の場合は、ChromeCastに刻印されたIDをCon
 
 Android SDK ManagerからExtrasのAndroid Support Libraryをインストールしてください。
 
-<a href="ChromeCastAndroid/image1.png" target="_blank">
-<img src="ChromeCastAndroid/image1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/image1.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/image1.png" border="0" width="364" alt="" />
 </a>
 
 Android SDK ManagerからExtrasのAGoogle Play servicesをインストールしてください。
 
-<a href="ChromeCastAndroid/image11.png" target="_blank">
-<img src="ChromeCastAndroid/image11.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/image11.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/image11.png" border="0" width="364" alt="" />
 </a>
 
 ### <a name="section2.3">2.3 dConnectDeviceChromeCastのImport</a>
@@ -65,16 +65,16 @@ Android SDK ManagerからExtrasのAGoogle Play servicesをインストールし�
 
 Quick Startの[Open an existing Android Studio project]を選択してください。<br>
 
-<a href="ChromeCastAndroid/ChromeCastImage1.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage1.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage1.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage1.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceChromeCastを選択してください。<br>
 dConnectDeviceChromeCastは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceChromeCastにあります。<br>
 
-<a href="ChromeCastAndroid/ChromeCastImage2.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage2.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage2.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage2.png" border="0" width="443" alt="" />
 </a>
 
 
@@ -84,47 +84,47 @@ dConnectDeviceChromeCastは<br>
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してProjectを選択してください。
 
-<a href="ChromeCastAndroid/ChromeCastImage3.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage3.png" border="0" width="608" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage3.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage3.png" border="0" width="608" alt="" />
 </a>
 
 ※下の画像の赤く囲まれたところを押してください。ビルドが始まります。
 
-<a href="ChromeCastAndroid/ChromeCastImage4.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage4.png" border="0" width="608" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage4.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage4.png" border="0" width="608" alt="" />
 </a>
 
 このような画面が出ますが、OKを押します。
 
-<a href="ChromeCastAndroid/ChromeCastImage5.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage5.png" border="0" width="380" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage5.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage5.png" border="0" width="380" alt="" />
 </a>
 
 赤く囲まれたところを押して[Edit Configurations...]を選択してください。
 
-<a href="ChromeCastAndroid/ChromeCastImage6.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage6.png" border="0" width="608" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage6.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage6.png" border="0" width="608" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のdConnectDeviceChromeCastを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="ChromeCastAndroid/ChromeCastImage7.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage7.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage7.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage7.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 app/res/values/strings.xmlの[YOUR APPLICATION ID]を[2.1.](#section2.1)で取得したApplication Idに書き換えてください。<br>
 書き換えができたら、赤く囲まれているRunボタンを押してください。<br>
 
-<a href="ChromeCastAndroid/ChromeCastImage8.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage8.png" border="0" width="608" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage8.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage8.png" border="0" width="608" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="ChromeCastAndroid/ChromeCastImage9.png" target="_blank">
-<img src="ChromeCastAndroid/ChromeCastImage9.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage9.png" target="_blank">
+<img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage9.png" border="0" width="316" alt="" />
 </a>
 
 #### ※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>

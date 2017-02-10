@@ -33,23 +33,23 @@ Android F-PLUGプラグインのBuildに必要なパッケージは以下の通�
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="FPLUGAndroid/F-PLUGImage001.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage001.png" border="0" width="364" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage001.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage001.png" border="0" width="364" alt="" />
 </a>
 
 dConnectDeviceFPLUGを選択してください。<br>
 dConnectDeviceFPLUGは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceFPLUGにあります。
 
-<a href="FPLUGAndroid/F-PLUGImage002.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage002.png" border="0" width="443" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage002.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage002.png" border="0" width="443" alt="" />
 </a>
 
 dConnectDeviceFPLUGを選択すると、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してください。
 
-<a href="FPLUGAndroid/F-PLUGImage003.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage003.png" border="0" width="304" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage003.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage003.png" border="0" width="304" alt="" />
 </a>
 
 ### <a name="section2.2">2.2. dConnectDeviceFPLUGのBuild</a>
@@ -57,34 +57,34 @@ dConnectDeviceFPLUGを選択すると、このようなウィンドウが表示�
 Importが終わったら、このようなウィンドウが表示されます。<br>
 赤く囲まれたところを押してください。
 
-<a href="FPLUGAndroid/F-PLUGImage004.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage004.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage004.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage004.png" border="0" width="400" alt="" />
 </a>
 
 [Edit Configurations...]を選択してください。
 
-<a href="FPLUGAndroid/F-PLUGImage005.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage005.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage005.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage005.png" border="0" width="400" alt="" />
 </a>
 
 新しくウィンドウが出てきます。まず左側のAndroid Application内のappを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。<br>
 
-<a href="FPLUGAndroid/F-PLUGImage006.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage006.png" border="0" width="435" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage006.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage006.png" border="0" width="435" alt="" />
 </a>
 
 そうするとこの画面に戻ります。<br>
 この状態になったら赤く囲まれているRunボタンを押してください。
 
-<a href="FPLUGAndroid/F-PLUGImage007.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage007.png" border="0" width="400" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage007.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage007.png" border="0" width="400" alt="" />
 </a>
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="FPLUGAndroid/F-PLUGImage008.png" target="_blank">
-<img src="FPLUGAndroid/F-PLUGImage008.png" border="0" width="316" alt="" />
+<a href="BuildManualFiles/FPLUGAndroid/F-PLUGImage008.png" target="_blank">
+<img src="BuildManualFiles/FPLUGAndroid/F-PLUGImage008.png" border="0" width="316" alt="" />
 </a>
 
 ####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
