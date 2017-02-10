@@ -22,7 +22,7 @@ DeviceConnect Codegenは、swaggerの定義ファイルを元にデバイスプ�
 
 ### <a name="section2_1">2.1. 開発環境</a>
 
-* Android Studio 2.2.1
+* Android Studio 2.2.1以降
 * DeviceConnect Codegen
 
 Android Studioは、<a href="https://developer.android.com/studio/index.html?hl=ja">ここ</a>からインストールをしてください。<br>
@@ -37,7 +37,8 @@ DeviceConnect Codegenをインストールする以下のようディレクト�
 </div>
 
 ## <a name="section3">3. スケルトーンコードの出力</a>
-DeviceConnect Codegenを使用して、デバイスプラグインのスケルトンコードを出力します。
+DeviceConnect Codegenを使用して、デバイスプラグインのスケルトンコードを出力します。<br>
+ここでは、DeviceConnect Codegenの簡単な使い方を説明します。
 
 ### <a name="section3_1">3.1. サポートするAPIの決定</a>
 sample-profile-specsに使用したいAPIを定義したJSONファイルを配置します。<br>
@@ -49,7 +50,7 @@ JSONファイルを配置するディレクトリはsample-profile-specsから�
 この後にDeviceConnect Codegenで詳しく説明します。
 
 #### <a name="section3_2">3.2. DeviceConnect Codegenの設定</a>
-android-plugin.sh に DeviceConnect Codegen の設定を行います。
+android-plugin.sh に DeviceConnect Codegen の設定を行います。<br>
 
 ```
 # スケルトンコード種別: Androidプラグイン
@@ -60,13 +61,13 @@ LANG="deviceConnectAndroidPlugin"
 
 ```
 # プロファイル定義ファイルのディレクトリ
-SPEC_DIR="./sample-profile-specs"
+SPEC_DIR="DevicePluginManual/sample-profile-specs"
 ```
 デバイスプラグインがサポートするAPIの定義ファイルを配置するディレクトリを指定します。
 
 ```
 # スケルトンコード出力先
-OUTPUT_DIR="./output/Android/MyPlugin"
+OUTPUT_DIR="DevicePluginManual/output/Android/MyPlugin"
 ```
 スケルトンコードを出力する先のディレクトリを指定します。<br>
 指定されたディレクトリが存在しない場合には、作成します。<br>
@@ -89,7 +90,7 @@ Androidデバイスプラグインのアプリケーション名を指定しま�
 #### <a name="section3_3">3.3. DeviceConnect Codegenの実行</a>
 
 ```
-$ ./android-plugin.sh
+$ DevicePluginManual/android-plugin.sh
 ```
 シェルを実行することで、OUTPUT_DIR で指定したディレクトリにスケルトンコードを出力します。
 
@@ -175,8 +176,28 @@ Send Requestボタンを押下して、APIを実行します。
 
 レスポンスに値が返ってくることが確認できます。
 
-## <a name="section4">4. プロファイルの実装</a>
-### <a name="">4.1. 同期でレスポンスを返却</a>
+## <a name="section4">4. DConnectServiceの実装</a>
+デバイスプラグインが管理するサービスは、DConnectServiceを実装します。<br>
+Service Discoveryでサービスが検索された時に、登録したDConnectServiceを返却します。
+
+```java
+DConnectService service = new DConnectService("my_service_id");
+service.setName("My Service");
+service.setOnline(true);
+service.setNetworkType(NetworkType.UNKNOWN);
+service.addProfile(new MyBatteryProfile());
+service.addProfile(new MyCanvasProfile());
+service.addProfile(new MyDeviceOrientationProfile());
+getServiceProvider().addService(service);
+```
+
+複数のサービスを管理する場合には、追加してください。<br>
+DConnectServiceは、コンストラクタに渡すサービスIDで管理していますので、サービスIDが重複した場合には上書きします。
+
+## <a name="section5">5. プロファイルの実装</a>
+DeviceConnect Codegenで出力したプロファイルを修正方法を説明します。
+
+### <a name="">5.1. 同期でレスポンスを返却</a>
 確認したバッテリーの情報を取得するAPIは、`MyBatteryProfile.java`で登録されている以下の関数で実装しています。
 
 ```java
@@ -200,10 +221,17 @@ Send Requestボタンを押下して、APIを実行します。
 ```
 
 responseに設定している値を変更することで、アプリケーションに返されるレスポンスの値が変更されます。<br>
-実際に値を変更してみて確認してください。<br>
+実際にlevelの値を以下のように変更してみて確認してください。<br>
 
-### <a name="section4_2">4.1. 非同期でレスポンスを返却</a>
+```
+            root.putFloat("level", 0.5f);
+```
+
+3.4. スケルトーンコードの実行で、行った手順を再度を行いバッテリーの値が変更されていれば、修正成功です。
+
+### <a name="section5_2">5.2. 非同期でレスポンスを返却</a>
 レスポンスは、非同期に返却することもできます。<br>
+
 関数の返り値を`false`にして、非同期に `DConnectMessageService#sendResponse(Intent)` を使用してレスポンスを返却します。<br>
 
 以下のサンプルでは、1秒後にレスポンスを返却します。
@@ -247,10 +275,37 @@ responseに設定している値を変更することで、アプリケーショ
 
 処理に時間がかかり即座にレスポンスを返却できない場合には、上記のように非同期で処理を行い、最後にレスポンスを返却することができます。
 
-## <a name="section5">5. 独自プロファイルの実装</a>
+ただし、Device Connect Managerは、デバイスプラグインから30秒以内返答がない場合に、アプリケーションにタイムアウトエラーを返却します。<br>
+
+デバイスプラグインは、出来るだけ速くレスポンスを返却するようにしてください。
+
+### <a name="section5_3">5.3. エラーレスポンスを返却</a>
+エラーレスポンスを返却したい場合には、`MessageUtils`を使用します。<br>
+MessageUtilsには、Device Connect で定義されているエラーを簡単に設定できるメソッドが用意されています。
+
+以下のサンプルではパラメータ異常の場合のエラーを設定します。
+
+```java
+    // GET /gotapi/battery/
+    addApi(new GetApi() {
+        @Override
+        public boolean onRequest(final Intent request, final Intent response) {
+            String serviceId = (String) request.getExtras().get("serviceId");
+
+            // パラメータ異常エラーを設定
+            MessageUtils.setInvalidRequestParameterError(response, "Invalid a parameter.");
+            
+            return true;
+        }
+    });
+```
+
+デバイスプラグインは、エラーに合わせてエラーコードとエラーメッセージを指定して返却するようにしてください。
+
+## <a name="section6">6. 独自プロファイルの実装</a>
 ここでは、送信したメッセージを返却するだけの簡単なプロファイルを作成します。
 
-### <a name="section5_1">5.1. 独自プロファイルを定義</a>
+### <a name="section6_1">6.1. 独自プロファイルを定義</a>
 以下のecho.jsonをsample-profile-specsに追加して、DeviceConnect Codegenを実行します。
 
 ```javascript
@@ -360,7 +415,9 @@ DeviceConnect Codegenで生成されたプロジェクトに新たにMyEchoProfi
 echo.jsonは、swagger2.0の仕様に沿って作成しています。<br>
 独自にAPIを定義したい場合には、[こちら](http://swagger.io/specification/)をご参照してください。
 
-### <a name="section5_2">5.2. 独自プロファイルを実装</a>
+### <a name="section6_2">6.2. 独自プロファイルを実装</a>
+
+##### サンプル
 
 ```java
 package com.mydomain.myplugin.profiles;
@@ -415,7 +472,7 @@ root.putString("message", message);
 
 デバイスプラグインを実行し、インストールを行います。<br>
 
-### <a name="section5_3">5.3. 独自プロファイルの確認</a>
+### <a name="section6_3">6.3. 独自プロファイルの確認</a>
 Device Connect Managerを起動して、MyPlugin Serviceを開きます。<br>
 echoプロファイルが追加されていますので、echoのアイコンを押下して、プロファイル確認画面を開きます。<br>
 
@@ -430,7 +487,7 @@ echoプロファイルが追加されていますので、echoのアイコンを
 
 messageに入力した文字列がレスポンスのJSONに返却されていることが確認できます。
 
-## <a name="section6">6. 設定画面の実装</a>
+## <a name="section7">7. 設定画面の実装</a>
 デバイスプラグインの設定画面は、`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
 
 スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。
@@ -438,7 +495,7 @@ messageに入力した文字列がレスポンスのJSONに返却されている
 
 設定画面が不要な場合には、`getSettingPageActivity()`で`null`を返却します。
 
-## <a name="section7">7. イベントの実装</a>
+## <a name="section8">8. イベントの実装</a>
 イベントの管理を行う上で`EventManager`というユーティリティクラスを用意していますので、ここでは、`EventManager`の使用方法を説明します。<br>
 
 <div>
@@ -580,7 +637,9 @@ for (Event event : events) {
 }
 ```
 
-## <a name="section8">8. ストリーミングの実装</a>
+## <a name="section8">8. リソース</a>
+
+## <a name="section9">9. ストリーミングの実装</a>
 
 レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。
 
