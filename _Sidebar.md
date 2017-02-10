@@ -1,9 +1,10 @@
-1. [[Development Manual]]
-  * 1 [[Application Manual|Application-Manual-for-Android-Studio]]
-  * 2 DevicePlugin Manual
+1. [[開発マニュアル|Development Manual]]
+  * 1 [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio]]
+  * 2 デバイスプラグイン開発マニュアル
     * 1 [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
     * 2 [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
-1. [[Build Manuals]]
+    * 2 [[v2.0.0|DevicePlugin-Manual-for-Android-Studio-200]]
+1. [[ビルドマニュアル|Build Manuals]]
  * 1 [[DeviceConnectManager|DeviceConnectManager-Build]]
  * 2 [[ChromeCast|ChromeCast-Build]]
  * 3 [[Host|Host-Build]]
@@ -29,6 +30,7 @@
  * 23 [[Hitoe|Hitoe-Build]]
  * 24 [[AWSIoT|AWSIoT-Build]]
  * 25 [[SlackBot|SlackBot-Build]]
+<<<<<<< HEAD
 1. [[Device Connect Android Intent API Specification]]
   * 1 [[Term Definition]]
   * 2 [[Specification]]
@@ -77,4 +79,6 @@
     * 42 [[StressEstimation|StressEstimation-Profile]]
     * 43 [[PoseEstimation|PoseEstimation-Profile]]
     * 44 [[WalkState|WalkState-Profile]]
+=======
+>>>>>>> feature_plugin_sdk_2_0
 *  [[Reserved Word]]
