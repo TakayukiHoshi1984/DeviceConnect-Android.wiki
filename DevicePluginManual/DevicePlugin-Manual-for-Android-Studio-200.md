@@ -1,5 +1,8 @@
 ## <a name="section1">1. はじめに</a>
-本ドキュメントでは、Device Connect デバイスプラグインSDK v2.0.0を使用したDevice Connectデバイスプラグインの開発方法について説明します。
+本ドキュメントでは、DeviceConnect Codegenを使用したDevice Connectデバイスプラグインの開発方法について説明します。
+
+DeviceConnect Codegenは、swaggerの定義ファイルを元にデバイスプラグインのスケルトンコードなどを出力するツールになります。<br>
+詳しくは、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Experiments/DeviceConnectCodegen)をご確認ください。
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
 
@@ -10,9 +13,9 @@
 
 ### <a name="section1_1">1.1. Device Connectの構成</a>
 
-<center>
+<div>
     <img src="DevicePluginManual/DevicePluginManual200/architecture.png" border="0" width="400" alt="デバイスプラグインの内部構造" />
-</center>
+</div>
 
 ## <a name="section2">2. 準備</a>
 ここでは、デバイスプラグインを開発するために必要な準備を説明します。
@@ -33,10 +36,10 @@ DeviceConnect Codegenをインストールする以下のようディレクト�
     </a>
 </div>
 
-### <a name="section2_2">2.2. スケルトーンコードの出力</a>
+## <a name="section3">3. スケルトーンコードの出力</a>
 DeviceConnect Codegenを使用して、デバイスプラグインのスケルトンコードを出力します。
 
-#### <a name="section2_2_1">2.2.1 サポートするAPIの決定</a>
+### <a name="section3_1">3.1. サポートするAPIの決定</a>
 sample-profile-specsに使用したいAPIを定義したJSONファイルを配置します。<br>
 配置するJSONファイルは、<a href="http://swagger.io/specification/">swagger2.0</a>でAPIを定義したファイルになります。<br>
 
@@ -45,7 +48,7 @@ sample-profile-specsに使用したいAPIを定義したJSONファイルを配�
 JSONファイルを配置するディレクトリはsample-profile-specsから変更することもできます。<br>
 この後にDeviceConnect Codegenで詳しく説明します。
 
-#### <a name="section2_2_2">2.2.2 DeviceConnect Codegenの設定</a>
+#### <a name="section3_2">3.2. DeviceConnect Codegenの設定</a>
 android-plugin.sh に DeviceConnect Codegen の設定を行います。
 
 ```
@@ -83,7 +86,7 @@ DISPLAY_NAME="MyPlugin"
 Androidデバイスプラグインのアプリケーション名を指定します。<br>
 
 
-#### <a name="section2_2_3">2.2.3 DeviceConnect Codegenの実行</a>
+#### <a name="section3_3">3.3. DeviceConnect Codegenの実行</a>
 
 ```
 $ ./android-plugin.sh
@@ -98,7 +101,7 @@ $ ./android-plugin.sh
     </a>
 </div>
 
-#### <a name="section2_2_4">2.2.4 スケルトーンコードの実行</a>
+#### <a name="section3_4">3.4. スケルトーンコードの実行</a>
 出力されたスケルトンコードを Android Studio にインポートします。
 
 Android Studioを起動し、Open an existing Android Studio projectを選択します。
@@ -142,7 +145,7 @@ pluginからバツのマークが消えますので、Android Studioから実行
 
 これで、Android端末にデバイスプラグインがインストールされます。
 
-#### <a name="section2_2_5">2.2.5 スケルトーンコードの確認</a>
+#### <a name="section3_5">3.5. スケルトーンコードの確認</a>
 Device Connect Managerを起動し、サービスの一覧にMyPlugin Serviceが表示されていれば、インストールに成功しています。
 
 MyPlugin Servcieを押下して、各サービスの確認画面へ遷移します。
@@ -153,7 +156,7 @@ MyPlugin Servcieを押下して、各サービスの確認画面へ遷移しま�
 </div>
 
 
-batteryをを押下して、各プロファイルの確認画面へ遷移します。
+batteryを押下して、各プロファイルの確認画面へ遷移します。
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png">
         <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png" border="0" width="180" alt="Android Studio" />
@@ -172,8 +175,8 @@ Send Requestボタンを押下して、APIを実行します。
 
 レスポンスに値が返ってくることが確認できます。
 
-## <a name="section3">3. プロファイルの実装</a>
-### <a name="">3.1. 同期でレスポンスを返却</a>
+## <a name="section4">4. プロファイルの実装</a>
+### <a name="">4.1. 同期でレスポンスを返却</a>
 確認したバッテリーの情報を取得するAPIは、`MyBatteryProfile.java`で登録されている以下の関数で実装しています。
 
 ```java
@@ -199,7 +202,7 @@ Send Requestボタンを押下して、APIを実行します。
 responseに設定している値を変更することで、アプリケーションに返されるレスポンスの値が変更されます。<br>
 実際に値を変更してみて確認してください。<br>
 
-### <a name="section3_2">3.1. 非同期でレスポンスを返却</a>
+### <a name="section4_2">4.1. 非同期でレスポンスを返却</a>
 レスポンスは、非同期に返却することもできます。<br>
 関数の返り値を`false`にして、非同期に `DConnectMessageService#sendResponse(Intent)` を使用してレスポンスを返却します。<br>
 
@@ -244,10 +247,10 @@ responseに設定している値を変更することで、アプリケーショ
 
 処理に時間がかかり即座にレスポンスを返却できない場合には、上記のように非同期で処理を行い、最後にレスポンスを返却することができます。
 
-## <a name="section4">4. 独自プロファイルの実装</a>
+## <a name="section5">5. 独自プロファイルの実装</a>
 ここでは、送信したメッセージを返却するだけの簡単なプロファイルを作成します。
 
-### <a name="section4_1">4.1. 独自プロファイルを定義</a>
+### <a name="section5_1">5.1. 独自プロファイルを定義</a>
 以下のecho.jsonをsample-profile-specsに追加して、DeviceConnect Codegenを実行します。
 
 ```javascript
@@ -355,9 +358,9 @@ responseに設定している値を変更することで、アプリケーショ
 DeviceConnect Codegenで生成されたプロジェクトに新たにMyEchoProfile.javaが追加されています。<br>
 
 echo.jsonは、swagger2.0の仕様に沿って作成しています。<br>
-詳しくは、<a href="http://swagger.io/specification/">こちら</a>をご確認ください。
+独自にAPIを定義したい場合には、[こちら](http://swagger.io/specification/)をご参照してください。
 
-### <a name="section4_2">4.2. 独自プロファイルを実装</a>
+### <a name="section5_2">5.2. 独自プロファイルを実装</a>
 
 ```java
 package com.mydomain.myplugin.profiles;
@@ -412,9 +415,9 @@ root.putString("message", message);
 
 デバイスプラグインを実行し、インストールを行います。<br>
 
-### <a name="section4_3">4.3. 独自プロファイルの確認</a>
+### <a name="section5_3">5.3. 独自プロファイルの確認</a>
 Device Connect Managerを起動して、MyPlugin Serviceを開きます。<br>
-echoプロファイルが追加されていますので、押下して、プロファイル確認画面を開きます。<br>
+echoプロファイルが追加されていますので、echoのアイコンを押下して、プロファイル確認画面を開きます。<br>
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_04.png">
@@ -425,9 +428,9 @@ echoプロファイルが追加されていますので、押下して、プロ�
     </a>
 </div>
 
-messageに入れた文字列がレスポンスのJSONに返却されていることが確認できます。
+messageに入力した文字列がレスポンスのJSONに返却されていることが確認できます。
 
-## <a name="section5">5. 設定画面の実装</a>
+## <a name="section6">6. 設定画面の実装</a>
 デバイスプラグインの設定画面は、`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
 
 スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。
@@ -435,8 +438,8 @@ messageに入れた文字列がレスポンスのJSONに返却されているこ
 
 設定画面が不要な場合には、`getSettingPageActivity()`で`null`を返却します。
 
-## <a name="section6">6. イベントの実装</a>
-非同期で通知を送信します。
+## <a name="section7">7. イベントの実装</a>
+イベントの管理を行う上で`EventManager`というユーティリティクラスを用意していますので、ここでは、`EventManager`の使用方法を説明します。<br>
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/sequence_event.png">
@@ -444,14 +447,14 @@ messageに入れた文字列がレスポンスのJSONに返却されているこ
     </a>    
 </div>
 
-### <a name="">6.1. イベントの登録</a>
-PUT命令でイベントの登録を行います。<br>
+### <a name="">7.1. イベントの登録</a>
+イベントを登録する場合には、以下の関数を使用します。
 
-イベントの管理を行う上で`EventManager`というユーティリティクラスを用意しています。<br>
+> EventManager#addEvent(request)
+>
+* 'request' : PutApi#onRequest()の引数に渡されてくるリクエストを渡します。
 
-`EventManager#addEvent(Intent)`にリクエストを渡すことで、イベントを追加することができます。
-
-`EventManager#getEvent(Intent)`で登録されているイベントを取得することができます。
+##### サンプル
 
 ```java
     // PUT /gotapi/battery/onChargingChange
@@ -503,8 +506,14 @@ PUT命令でイベントの登録を行います。<br>
     });
 ```
 
-### 6.2. イベントの解除
-DELETE命令でイベントの解除を行います。<br>
+### 7.2. イベントの解除
+イベントを解除する場合には、以下の関数を使用します。
+
+> EventManager#removeEvent(request)
+>
+* 'request' : PutApi#onRequest()の引数に渡されてくるリクエストを渡します。
+
+##### サンプル
 
 ```
     // DELETE /gotapi/battery/onChargingChange
@@ -542,23 +551,36 @@ DELETE命令でイベントの解除を行います。<br>
     });
 ```
 
-### 6.3. イベントの送信
+### 7.3. イベントの送信
+登録されているイベントは、以下の関数で取得することができます。
 
-送信するイベントを取得し、`EventManager#createEventMessage(Event)`でEventからIntentを作成し、情報を詰めて送信します。<br>
+> EventManager#getEventList(serviceId, profile, inter, attribute)
+> 
+* 'serviceId' : イベントを発生させるサービスのID。
+* 'profile' : 発生させるイベントのプロファイル名。
+* 'inter' : 発生させるイベントのインターフェース。(省略する場合にはnull)
+* 'attribute' : 発生させるイベントのあトリビュート。(省略する場合にはnull)
+
+送信するイベントを取得し、`EventManager#createEventMessage(Event)`でEventからIntentを作成します。<br>
+
+作成したイベント用Intentは、`DConnectProfile#sendEvent(Intent, String)`を使用して、送信します。<br>
+
+##### サンプル
 
 ```java
-Event event = EventManager.INSTANCE.getEvent(request);
-Intent message = EventManager.createEventMessage(event);
-Bundle root = message.getExtras();
-Bundle battery = new Bundle();
-battery.putBoolean("charging", false);
-root.putBundle("battery", battery);
-message.putExtras(root);
-sendEvent(message, event.getAccessToken());
+List<Event> events = EventManager.INSTANCE.getEvent(serviceId, "battery", null, "onChargingChange");
+for (Event event : events) {
+    Intent message = EventManager.createEventMessage(event);
+    Bundle root = message.getExtras();
+    Bundle battery = new Bundle();
+    battery.putBoolean("charging", false);
+    root.putBundle("battery", battery);
+    message.putExtras(root);
+    sendEvent(message, event.getAccessToken());
+}
 ```
 
-
-## <a name="section7">7. ストリーミングの実装</a>
+## <a name="section8">8. ストリーミングの実装</a>
 
 レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。
 
