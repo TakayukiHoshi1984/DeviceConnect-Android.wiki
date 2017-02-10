@@ -1,5 +1,5 @@
 ## <a name="section1">1. はじめに</a>
-ここでは、Device Connect デバイスプラグインSDK v2.0.0を使用したDevice Connectデバイスプラグインの開発方法について説明します。
+本ドキュメントでは、Device Connect デバイスプラグインSDK v2.0.0を使用したDevice Connectデバイスプラグインの開発方法について説明します。
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
 
@@ -15,7 +15,7 @@
 </center>
 
 ## <a name="section2">2. 準備</a>
-ここでは、デバイスプラグインを作成するために必要な準備を説明します。
+ここでは、デバイスプラグインを開発するために必要な準備を説明します。
 
 ### <a name="section2_1">2.1. 開発環境</a>
 
@@ -428,14 +428,21 @@ echoプロファイルが追加されていますので、押下して、プロ�
 messageに入れた文字列がレスポンスのJSONに返却されていることが確認できます。
 
 ## <a name="section5">5. 設定画面の実装</a>
-`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
-スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。
+デバイスプラグインの設定画面は、`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
 
-このActivity上で、周辺機器との接続や切断の管理を行います。
+スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。
+このActivity上で、周辺機器との接続や切断の管理を実装します。
 
 設定画面が不要な場合には、`getSettingPageActivity()`で`null`を返却します。
 
 ## <a name="section6">6. イベントの実装</a>
+非同期で通知を送信します。
+
+<div>
+    <a href="./DevicePluginManual200/sequence_event.png">
+        <img src="./DevicePluginManual200/sequence_event.png" border="0" width="320" alt="Android Studio" />
+    </a>    
+</div>
 
 ### <a name="">6.1. イベントの登録</a>
 PUT命令でイベントの登録を行います。<br>
@@ -537,8 +544,7 @@ DELETE命令でイベントの解除を行います。<br>
 
 ### 6.3. イベントの送信
 
-送信するイベントを取得し、`EventManager#createEventMessage(Event)`でEventからIntentを作成します。<br>
-作成したIntentに情報を詰めて、送信します。<br>
+送信するイベントを取得し、`EventManager#createEventMessage(Event)`でEventからIntentを作成し、情報を詰めて送信します。<br>
 
 ```java
 Event event = EventManager.INSTANCE.getEvent(request);
