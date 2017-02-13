@@ -1,8 +1,8 @@
 ## <a name="section1">1. はじめに</a>
-本ドキュメントでは、DeviceConnect Codegenを使用したDevice Connectデバイスプラグインの開発方法について説明します。
+本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>Device Connectデバイスプラグイン</b></font>の開発方法について説明します。
 
 DeviceConnect Codegenは、swaggerの定義ファイルを元にデバイスプラグインのスケルトンコードなどを出力するツールになります。<br>
-詳しくは、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Experiments/DeviceConnectCodegen)をご確認ください。
+詳しくは、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Experiments/DeviceConnectCodegen)をご参照ください。
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
 
@@ -495,12 +495,85 @@ messageに入力した文字列がレスポンスのJSONに返却されている
 
 設定画面が不要な場合には、`getSettingPageActivity()`で`null`を返却します。
 
+### 設定画面からMyMessageServiceを呼び出す
+設定画面から`MyMessageService`を呼び出して、情報を共有する場合には、以下のようにして`MyMessageService`をバインドします。
+
+```java
+package com.mydomain.myplugin;
+
+import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+
+import org.deviceconnect.android.message.DConnectMessageService;
+
+public class MySettingActivity extends Activity {
+
+    private MyMessageService mMyMessageService;
+    private boolean mBound;
+
+    @Override
+    protected void onCreate(final Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_setting);
+
+        // TODO デバイスとの接続等で手動操作が必要な場合は、設定画面を実装してください.
+        // TODO 不要な場合は削除してください.
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        bindMessageService();
+    }
+
+    @Override
+    protected void onPause() {
+        unbindMessageService();
+        super.onPause();
+    }
+
+    private void bindMessageService() {
+        if (!mBound) {
+            Intent intent = new Intent(getApplicationContext(), MyMessageService.class);
+            bindService(intent, mConnection, Context.BIND_AUTO_CREATE);
+        }
+    }
+
+    private void unbindMessageService() {
+        if (mBound) {
+            unbindService(mConnection);
+            mBound = false;
+        }
+    }
+
+    private ServiceConnection mConnection = new ServiceConnection() {
+        @Override
+        public void onServiceConnected(final ComponentName name, final IBinder service) {
+            mMyMessageService = (MyMessageService) ((DConnectMessageService.LocalBinder) service).getMessageService();
+            mBound = true;
+        }
+
+        @Override
+        public void onServiceDisconnected(final ComponentName name) {
+            mBound = false;
+        }
+    };
+}
+```
+
+
 ## <a name="section8">8. イベントの実装</a>
 イベントの管理を行う上で`EventManager`というユーティリティクラスを用意していますので、ここでは、`EventManager`の使用方法を説明します。<br>
 
+イベントを発生させるためには、以下のようなシーケスになるように実装する必要があります。
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/sequence_event.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_event.png" border="0" width="320" alt="Android Studio" />
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_event.png" border="0" width="480" alt="Android Studio" />
     </a>    
 </div>
 
@@ -572,7 +645,7 @@ messageに入力した文字列がレスポンスのJSONに返却されている
 
 ##### サンプル
 
-```
+```java
     // DELETE /gotapi/battery/onChargingChange
     addApi(new DeleteApi() {
         @Override
@@ -608,6 +681,16 @@ messageに入力した文字列がレスポンスのJSONに返却されている
     });
 ```
 
+イベントの解除については、アプリケーション開発者が停止要求を行うのを忘れたり、アプリケーションが強制終了するなどされて停止要求が来ない可能性があります。
+
+その為に、アプリケーションからの停止要求以外にもイベントを解除するタイミングを用意しています。
+
+* MyMessageService#onManagerTerminated : Device Connect Managerがアンインストールされたことを通知します。
+* MyMessageService#onManagerEventTransmitDisconnected : WebSocketの接続が切断されたことを通知します。
+* MyMessageService#onDevicePluginReset : デバイスプラグインのリセット要求を通知します。
+
+これらのタイミングにおいて、イベントの解除を行うことで不要になったセンサーを停止します。
+
 ### 7.3. イベントの送信
 登録されているイベントは、以下の関数で取得することができます。
 
@@ -638,10 +721,171 @@ for (Event event : events) {
 ```
 
 ## <a name="section8">8. リソース</a>
+ここでは、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。
 
-## <a name="section9">9. ストリーミングの実装</a>
+### 準備
+リソースをアプリケーションに返却する為に、MediaStreamRecordingを実装します。<br>
+standard-profile-specs/deviceOrientation.jsonをsample-profile-specsにコピーして、DeviceConnect Codegenでプロジェクトを出力します。
 
-レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。
+### ContentProviderを利用
+ContentProviderを利用して、リソースをデバイスプラグインからアプリケーションに返却します。
+
+ContentProviderを利用するにあたり、Device Connect SDKでは、`FileManager`というユーティリティクラスを用意しています。
+
+##### AndroidManifest.xmlの修正
+ContentProviderを利用しますので、以下のようにAndroidManifext.xmlに`provider`タグを追記します。<br>
+`android:authorities`は、ユニークになるようにパッケージ名などを利用します。
+また、ファイル保存先のフォルダ指定を行うfilelocation.xmlを`meta-data`タグで指定します。
+
+```xml
+<!-- ContentProvider設定 -->
+<provider
+    android:name="org.deviceconnect.android.provider.FileProvider"
+    android:authorities="org.deviceconnect.android.deviceplugin.myservice.provider"
+    android:exported="true" >
+    <meta-data
+        android:name="filelocation"
+        android:resource="@xml/filelocation" />
+</provider>
+```
+
+保存先のフォルダ設定するファイルは、res/xml/filelocation.xmlに以下の設定を保存します。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<file-locations xmlns:android="http://schemas.android.com/apk/res/android" >
+    <internal-location path="myservice" />
+</file-locations>
+```
+
+`internal-location`タグでは、アプリケーションフォルダ内にmyserviceというフォルダを作成して、ファイルを保存します。<br>
+SDカードなどの外部フォルダに保存したい場合には、`external-location`を指定します。<br>
+SDカードに保存する場合には、パーミッションが追加で必要になります。
+
+```
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+```
+
+ただし、SDカードにデータを保存する場合には、他のアプリからも参照されますので注意が必要になります。
+
+##### MyMediaStreamRecordingProfile.javaの実装 
+`MyMediaStreamRecordingProfile`に以下のように実装を追加します。<br>
+ここでは、わかりやすく写真撮影APIのみを実装し、他のAPIは削除します。
+
+```java
+package com.mydomain.myplugin.profiles;
+
+import android.content.Intent;
+import android.content.res.AssetManager;
+import android.os.Bundle;
+import android.support.annotation.NonNull;
+
+import org.deviceconnect.android.message.MessageUtils;
+import org.deviceconnect.android.profile.DConnectProfile;
+import org.deviceconnect.android.profile.api.PostApi;
+import org.deviceconnect.android.provider.FileManager;
+import org.deviceconnect.message.DConnectMessage;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+public class MyMediaStreamRecordingProfile extends DConnectProfile {
+
+    private FileManager mFileMgr;
+    private String mUri;
+
+    public MyMediaStreamRecordingProfile() {
+
+        // POST /gotapi/mediaStreamRecording/takePhoto
+        addApi(new PostApi() {
+            @Override
+            public String getAttribute() {
+                return "takePhoto";
+            }
+
+            @Override
+            public boolean onRequest(final Intent request, final Intent response) {
+                String serviceId = (String) request.getExtras().get("serviceId");
+                String target = (String) request.getExtras().get("target");
+
+                if (mFileMgr == null) {
+                    mFileMgr = new FileManager(getContext());
+                    mFileMgr.saveFile("icon.png", getResourceData(), new FileManager.SaveFileCallback() {
+                        @Override
+                        public void onSuccess(@NonNull String s) {
+                            mUri = s;
+                            setResult(response, DConnectMessage.RESULT_OK);
+                            Bundle root = response.getExtras();
+                            root.putString("uri", mUri);
+                            root.putString("path", "test");
+                            response.putExtras(root);
+                            sendResponse(response);
+                        }
+
+                        @Override
+                        public void onFail(@NonNull Throwable throwable) {
+                            MessageUtils.setUnknownError(response, "Cannot save a file.");
+                            sendResponse(response);
+                        }
+                    });
+
+                    // 非同期でレスポンスを返却するのでfalse
+                    return false;
+                } else {
+                    setResult(response, DConnectMessage.RESULT_OK);
+                    Bundle root = response.getExtras();
+                    root.putString("uri", mUri);
+                    root.putString("path", "test");
+                    response.putExtras(root);
+                    return true;
+                }
+            }
+        });
+    }
+
+    @Override
+    public String getProfileName() {
+        return "mediaStreamRecording";
+    }
+
+    public byte[] getResourceData() {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try {
+            AssetManager mgr = getContext().getAssets();
+            InputStream in = mgr.open("ic_launcher.png");
+            int len;
+            byte[] buf= new byte[4096];
+
+            while ((len = in.read(buf)) > 0) {
+                out.write(buf, 0, len);
+            }
+            in.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return out.toByteArray();
+    }
+}
+```
+
+##### MediaStreamRecordingの実行
+
+MyServiceからMediaStreamRecordingを選択し、takePhotoを実行します。
+
+<div>
+    <a href="DevicePluginManual/DevicePluginManual200/architecture_streaming.png">
+        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_06.png" border="0" width="240" alt="Android Studio" />
+    </a>
+</div>
+
+レスポンスに、URIが返ってきますので、クリックすることで、保存した画像を表示することができます。
+
+### Webサーバを利用
+Webサーバを利用して、リソースをデバイスプラグインからアプリケーションに返却します。<br>
+
+レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。<br>
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/architecture_streaming.png">
@@ -649,4 +893,207 @@ for (Event event : events) {
     </a>
 </div>
 
+##### AndroidManifest.xmlの修正
+プラグインでWebサーバを立ち上げる為には、AndroidManifest.xmlに以下のパーミッションを追加します。<br>
+このパーミッションがないとHTTP通信が行えません。
+
+```xml
+<uses-permission android:name="android.permission.INTERNET"/>
+```
+
+##### MyMediaStreamRecordingProfile.javaの実装 
+以下のようにWebサーバを用意します。<br>
+このWebサーバは、assetsの中にある画像データを返却するだけの簡単な作りになっています。
+
+```java
+package com.mydomain.myplugin;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.concurrent.Executors;
+
+public class MyServer {
+    private static final String CRLF = "\r\n";
+
+    private ServerSocket mServerSocket;
+    private boolean mStopFlag;
+
+    private byte[] mImageData;
+
+    public void setImageData(byte[] imageData) {
+        mImageData = imageData;
+    }
+
+    public synchronized void start() throws IOException {
+        if (mServerSocket != null) {
+            throw new IllegalStateException("MyServer is already running.");
+        }
+
+        mServerSocket = new ServerSocket(9000);
+        mStopFlag = false;
+
+        Executors.newSingleThreadExecutor().submit(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    startServerSocket();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+    }
+
+    public synchronized void stop() throws IOException {
+        if (mServerSocket == null) {
+            throw new IllegalStateException("MyServer is not running.");
+        }
+        mStopFlag = true;
+        mServerSocket.close();
+        mServerSocket = null;
+    }
+
+    public synchronized boolean isRunning() {
+        return !mStopFlag && mServerSocket != null;
+    }
+
+    private void startServerSocket() throws IOException {
+        while (!mStopFlag) {
+            startSocket(mServerSocket.accept());
+        }
+    }
+
+    private void startSocket(final Socket socket) {
+        Executors.newSingleThreadExecutor().submit(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream(), "UTF-8"));
+                    String line = in.readLine();
+                    while (line != null && !line.isEmpty()) {
+                        line = in.readLine();
+                    }
+
+                    OutputStream out = socket.getOutputStream();
+                    BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(out));
+                    bw.write("HTTP/1.1 200 OK" + CRLF);
+                    bw.write("Server: MyServer" + CRLF);
+                    bw.write("Connection: close" + CRLF);
+                    bw.write("Content-Type: image/png" + CRLF);
+                    bw.write(CRLF);
+                    bw.flush();
+                    out.write(mImageData);
+                    out.flush();
+                } catch (IOException e) {
+                } finally {
+                    try {
+                        socket.close();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
+    }
+}
+```
+
+`MyMediaStreamRecordingProfile`の写真撮影APIにおいて、Webサーバを起動して、そのURIを返却するようにします。<br>
+
+```java
+package com.mydomain.myplugin.profiles;
+
+import android.content.Intent;
+import android.content.res.AssetManager;
+import android.os.Bundle;
+
+import com.mydomain.myplugin.MyServer;
+
+import org.deviceconnect.android.message.MessageUtils;
+import org.deviceconnect.android.profile.DConnectProfile;
+import org.deviceconnect.android.profile.api.PostApi;
+import org.deviceconnect.message.DConnectMessage;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+public class MyMediaStreamRecordingProfile extends DConnectProfile {
+
+    private MyServer mMyServer;
+
+    public MyMediaStreamRecordingProfile() {
+
+        // POST /gotapi/mediaStreamRecording/takePhoto
+        addApi(new PostApi() {
+            @Override
+            public String getAttribute() {
+                return "takePhoto";
+            }
+
+            @Override
+            public boolean onRequest(final Intent request, final Intent response) {
+                String serviceId = (String) request.getExtras().get("serviceId");
+                String target = (String) request.getExtras().get("target");
+
+                if (mMyServer != null && mMyServer.isRunning()) {
+                    try {
+                        mMyServer.stop();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                mMyServer = new MyServer();
+                mMyServer.setImageData(getResourceData());
+                try {
+                    mMyServer.start();
+                    setResult(response, DConnectMessage.RESULT_OK);
+                    Bundle root = response.getExtras();
+                    root.putString("uri", "http://localhost:9000/");
+                    root.putString("path", "test");
+                    response.putExtras(root);
+                } catch (IOException e) {
+                    MessageUtils.setIllegalDeviceStateError(response, "Cannot start a server.");
+                }
+
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public String getProfileName() {
+        return "mediaStreamRecording";
+    }
+
+    public byte[] getResourceData() {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try {
+            AssetManager mgr = getContext().getAssets();
+            InputStream in = mgr.open("ic_launcher.png");
+            int len;
+            byte[] buf= new byte[4096];
+
+            while ((len = in.read(buf)) > 0) {
+                out.write(buf, 0, len);
+            }
+            in.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return out.toByteArray();
+    }
+}
+```
+
+サンプルなので、MyServerの停止は、行っていません。<br>
+一度のアクセスが完了した時点で終了にするなどの処理が必要になります。
+また、Webサーバへのアクセスに制限をかけていませんので、指定されたURIにアクセスされた場合にデータを取得されてしまいます。<br>
 
