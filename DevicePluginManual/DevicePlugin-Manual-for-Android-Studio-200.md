@@ -1113,8 +1113,8 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
 デバイスプラグインはContentProvider経由でリソースを取得します。
 
 <div>
-    <a href="DevicePluginManual200/sequence_resource_multipart.png">
-        <img src="DevicePluginManual200/sequence_resource_multipart.png" border="0" width="480" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_multipart.png">
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_multipart.png" border="0" width="480" alt="Android Studio" />
     </a>
 </div>
 
@@ -1127,8 +1127,8 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
 アプリケーションからURIが送信されたきた場合には、デバイスプラグインはWebサーバ経由でリソースを取得します。
 
 <div>
-    <a href="DevicePluginManual200/sequence_resource_web_server.png">
-        <img src="DevicePluginManual200/sequence_resource_web_server.png" border="0" width="480" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_web_server.png">
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_web_server.png" border="0" width="480" alt="Android Studio" />
     </a>
 </div>
 
@@ -1382,4 +1382,5 @@ public class MyCanvasActivity extends Activity {
 ```
 
 ##### Canvasの実行
-MyServiceからCanvasを選択し、drawImageを実行します。
+MyServiceからCanvasを選択し、drawImageを実行します。<br>
+dataに選択されたリソースが画面に表示されれば成功になります。
