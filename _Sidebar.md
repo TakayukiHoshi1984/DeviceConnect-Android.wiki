@@ -1,6 +1,6 @@
 1. [[開発マニュアル|Development Manual]]
   * 1 [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio]]
-  * 2 [[デバイスプラグイン開発マニュアル|Development-Manual]]
+  * 2 [[デバイスプラグイン開発マニュアル|DevicePlugin-Manual]]
     * 1 [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
     * 2 [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
     * 3 [[v2.0.0|DevicePlugin-Manual-for-Android-Studio-200]]
