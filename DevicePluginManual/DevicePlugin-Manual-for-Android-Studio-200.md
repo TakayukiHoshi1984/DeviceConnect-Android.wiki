@@ -224,7 +224,7 @@ responseに設定している値を変更することで、アプリケーショ
 実際にlevelの値を以下のように変更してみて確認してください。<br>
 
 ```
-            root.putFloat("level", 0.5f);
+root.putFloat("level", 0.5f);
 ```
 
 3.4. スケルトーンコードの実行で、行った手順を再度を行いバッテリーの値が変更されていれば、修正成功です。
@@ -413,7 +413,7 @@ MessageUtilsには、Device Connect で定義されているエラーを簡単�
 DeviceConnect Codegenで生成されたプロジェクトに新たにMyEchoProfile.javaが追加されています。<br>
 
 echo.jsonは、swagger2.0の仕様に沿って作成しています。<br>
-独自にAPIを定義したい場合には、[こちら](http://swagger.io/specification/)をご参照してください。
+swagger2.0の仕様を確認したい場合は、[こちら](http://swagger.io/specification/)をご参照してください。
 
 ### <a name="section6_2">6.2. 独自プロファイルを実装</a>
 
@@ -720,14 +720,18 @@ for (Event event : events) {
 }
 ```
 
-## <a name="section8">8. リソース</a>
-ここでは、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。
+## <a name="section8">8. リソースの提供</a>
+ここでは、リソースをデバイスプラグインからアプリケーションに提供する方法を説明します。
 
-### 準備
+### 8.1. 準備
 リソースをアプリケーションに返却する為に、MediaStreamRecordingを実装します。<br>
+
 standard-profile-specs/deviceOrientation.jsonをsample-profile-specsにコピーして、DeviceConnect Codegenでプロジェクトを出力します。
 
-### ContentProviderを利用
+出力されたプロジェクトのplugin/src/main/res/drawable-xxhdpi/ic_launcher.pngをplugin/src/main/assetsにコピーします。<br>
+この画像をアプリケーションに渡すサンプルを作成します。
+
+### 8.2. ContentProviderを利用
 ContentProviderを利用して、リソースをデバイスプラグインからアプリケーションに返却します。
 
 ContentProviderを利用するにあたり、Device Connect SDKでは、`FileManager`というユーティリティクラスを用意しています。
@@ -857,7 +861,6 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
             InputStream in = mgr.open("ic_launcher.png");
             int len;
             byte[] buf= new byte[4096];
-
             while ((len = in.read(buf)) > 0) {
                 out.write(buf, 0, len);
             }
@@ -870,8 +873,9 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 }
 ```
 
-##### MediaStreamRecordingの実行
+FileManager#saveFile()が非同期になっていますが、これは、Android OS 6.0以降では、SDカードへのファイルアクセスにユーザ許可が必要になった為です。<br>
 
+##### MediaStreamRecordingの実行
 MyServiceからMediaStreamRecordingを選択し、takePhotoを実行します。
 
 <div>
@@ -882,7 +886,7 @@ MyServiceからMediaStreamRecordingを選択し、takePhotoを実行します。
 
 レスポンスに、URIが返ってきますので、クリックすることで、保存した画像を表示することができます。
 
-### Webサーバを利用
+### 8.3. Webサーバを利用
 Webサーバを利用して、リソースをデバイスプラグインからアプリケーションに返却します。<br>
 
 レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。<br>
@@ -901,7 +905,7 @@ Webサーバを利用して、リソースをデバイスプラグインから�
 <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
-##### MyMediaStreamRecordingProfile.javaの実装 
+##### MyServer.javaの実装 
 以下のようにWebサーバを用意します。<br>
 このWebサーバは、assetsの中にある画像データを返却するだけの簡単な作りになっています。
 
@@ -1004,6 +1008,8 @@ public class MyServer {
 }
 ```
 
+##### MyMediaStreamRecordingProfile.javaの実装
+
 `MyMediaStreamRecordingProfile`の写真撮影APIにおいて、Webサーバを起動して、そのURIを返却するようにします。<br>
 
 ```java
@@ -1080,7 +1086,6 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
             InputStream in = mgr.open("ic_launcher.png");
             int len;
             byte[] buf= new byte[4096];
-
             while ((len = in.read(buf)) > 0) {
                 out.write(buf, 0, len);
             }
@@ -1097,3 +1102,284 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 一度のアクセスが完了した時点で終了にするなどの処理が必要になります。
 また、Webサーバへのアクセスに制限をかけていませんので、指定されたURIにアクセスされた場合にデータを取得されてしまいます。<br>
 
+##### MediaStreamRecordingの実行
+ContentProviderを利用する場合と同じ操作を行うことで、リソースを取得することが確認できます。
+
+## <a name="section9">9. リソースの取得</a>
+リソースを取得する場合に、いくつかの手段があります。
+
+### 9.1. ContentProvider経由でリソースを取得
+アプリケーションからマルチパートでデータが送信されてきた場合には、Device Connect Managerがファイルに保存して、デバイスプラグインにURIを送信します。<br>
+デバイスプラグインはContentProvider経由でリソースを取得します。
+
+<div>
+    <a href="DevicePluginManual200/sequence_resource_multipart.png">
+        <img src="DevicePluginManual200/sequence_resource_multipart.png" border="0" width="480" alt="Android Studio" />
+    </a>
+</div>
+
+ただし、Device Connect Managerは、送られてきたリソースをいつまでも保存してはいません。<br>
+アクセスが完了してから一定時間経過して時点でリソースを削除します。<br>
+
+後でリソースを使用する場合には、一度デバイスプラグイン内にリソースを保存するなどして対応する必要があります。
+
+### 9.2. Webサーバ経由でリソースを取得
+アプリケーションからURIが送信されたきた場合には、デバイスプラグインはWebサーバ経由でリソースを取得します。
+
+<div>
+    <a href="DevicePluginManual200/sequence_resource_web_server.png">
+        <img src="DevicePluginManual200/sequence_resource_web_server.png" border="0" width="480" alt="Android Studio" />
+    </a>
+</div>
+
+### 9.3. サンプル
+ここでは、Canvasプロファイルを実装します。<br>
+
+Canvasプロファイルは、ContentProvider経由もしくはWebサーバ経由で送られてくるリソースへのURIを取得します。<br>
+取得したURIを引数にして、MyCanvasActivityを起動します。<br>
+MyCanvasActivityは、URIからリソースを取得して、画面に表示します。
+
+リソースには、ContentProvider経由、Webサーバ経由のどちらで送られてくるかは、アプリケーション次第なので、ここでは両方に対応します。
+
+##### AndroidManifest.xmlの修正
+Webサーバ経由の場合には、通信が発生しますので、パーミッションに`android.permission.INTERNET`を追加します。<br>
+また、取得したリソースを画面に表示するためのActivityも追加します。
+
+```xml
+<uses-permission android:name="android.permission.INTERNET"/>
+
+...省略...
+
+<!-- Canvas画面 -->
+<activity android:name=".MyCanvasActivity"/>
+```
+
+##### MyCanvasProfile.javaの実装
+Canvasプロファイルを実装します。<br>
+送られてきたURIなどの情報をIntentに格納し、MyCanvasActivityを起動します。<br>
+
+```java
+package com.mydomain.myplugin.profiles;
+
+import android.content.Intent;
+
+import com.mydomain.myplugin.MyCanvasActivity;
+
+import org.deviceconnect.android.message.MessageUtils;
+import org.deviceconnect.android.profile.DConnectProfile;
+import org.deviceconnect.android.profile.api.DeleteApi;
+import org.deviceconnect.android.profile.api.PostApi;
+import org.deviceconnect.message.DConnectMessage;
+
+public class MyCanvasProfile extends DConnectProfile {
+
+    public MyCanvasProfile() {
+
+        // POST /gotapi/canvas/drawImage
+        addApi(new PostApi() {
+            @Override
+            public String getAttribute() {
+                return "drawImage";
+            }
+
+            @Override
+            public boolean onRequest(final Intent request, final Intent response) {
+                String serviceId = (String) request.getExtras().get("serviceId");
+                String mimeType = (String) request.getExtras().get("mimeType");
+                String uri = (String) request.getExtras().get("uri");
+                Object data = request.getExtras().get("data");
+                Integer x = parseInteger(request, "x");
+                Integer y = parseInteger(request, "y");
+                String mode = (String) request.getExtras().get("mode");
+
+                if (data == null && uri == null) {
+                    MessageUtils.setInvalidRequestParameterError(response, "data is not set.");
+                    return true;
+                }
+
+                // 画像のデータをActivityに送信
+                Intent intent = new Intent();
+                intent.setClass(getContext(), MyCanvasActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (uri != null) {
+                    intent.putExtra("uri", uri);
+                }
+                if (data != null) {
+                    intent.putExtra("data", uri);
+                }
+                getContext().startActivity(intent);
+
+                // TODO ここでAPIを実装してください. 以下はサンプルのレスポンス作成処理です.
+                setResult(response, DConnectMessage.RESULT_OK);
+                return true;
+            }
+        });
+
+        // DELETE /gotapi/canvas/drawImage
+        addApi(new DeleteApi() {
+            @Override
+            public String getAttribute() {
+                return "drawImage";
+            }
+
+            @Override
+            public boolean onRequest(final Intent request, final Intent response) {
+                String serviceId = (String) request.getExtras().get("serviceId");
+
+                // TODO ここでAPIを実装してください. 以下はサンプルのレスポンス作成処理です.
+                setResult(response, DConnectMessage.RESULT_OK);
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public String getProfileName() {
+        return "canvas";
+    }
+}
+```
+
+##### MyCanvasActivity.javaの実装
+送られてきたIntentからURIを取得して、リソースを表示します。<br>
+
+```java
+package com.mydomain.myplugin;
+
+import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.widget.ImageView;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+public class MyCanvasActivity extends Activity {
+
+    @Override
+    protected void onCreate(final Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_canvas);
+        setImage(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(final Intent intent) {
+        super.onNewIntent(intent);
+        setImage(intent);
+    }
+
+    private void setImage(final Intent intent) {
+        if (intent == null) {
+            finish();
+        } else {
+            AsyncTask<Void, Void, byte[]> task = new AsyncTask<Void, Void, byte[]>() {
+                @Override
+                protected byte[] doInBackground(final Void... params) {
+                    String uri = intent.getStringExtra("uri");
+                    if (uri != null) {
+                        if (uri.startsWith("content://")) {
+                            return getImageFromContentProvider(uri);
+                        } else {
+                            return getImageFromHttp(uri);
+                        }
+                    } else {
+                        return intent.getByteArrayExtra("data");
+                    }
+                }
+
+                @Override
+                protected void onPostExecute(final byte[] bytes) {
+                    if (bytes != null) {
+                        setImage(bytes);
+                    } else {
+                        finish();
+                    }
+                }
+            };
+            task.execute();
+        }
+    }
+
+    private void setImage(final byte[] data) {
+        if (data == null) {
+            finish();
+        } else {
+            Bitmap bitmap = BitmapFactory.decodeByteArray(data, 0, data.length);
+            if (bitmap != null) {
+                ImageView view = (ImageView) findViewById(R.id.image_view);
+                view.setImageBitmap(bitmap);
+            }
+        }
+    }
+
+    private byte[] getImageFromContentProvider(final String uri) {
+        InputStream in = null;
+        try {
+            ContentResolver resolver = getContentResolver();
+            in = resolver.openInputStream(Uri.parse(uri));
+            return readBuffer(in);
+        } catch (IOException e) {
+            return null;
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    private byte[] getImageFromHttp(final String uri) {
+        InputStream in = null;
+        try {
+            URL url = new URL(uri);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setReadTimeout(10000);
+            conn.setConnectTimeout(20000);
+            conn.setRequestMethod("GET");
+            conn.connect();
+            int resp = conn.getResponseCode();
+            if (resp == HttpURLConnection.HTTP_OK) {
+                in = conn.getInputStream();
+                return readBuffer(in);
+            } else {
+                return null;
+            }
+        } catch (IOException e) {
+            return null;
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    private byte[] readBuffer(final InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[4096];
+        int len;
+        while ((len = in.read(buf)) > 0) {
+            out.write(buf, 0, len);
+        }
+        return out.toByteArray();
+    }
+}
+```
+
+##### Canvasの実行
+MyServiceからCanvasを選択し、drawImageを実行します。
