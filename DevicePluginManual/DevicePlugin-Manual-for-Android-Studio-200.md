@@ -177,10 +177,16 @@ Send Requestボタンを押下して、APIを実行します。
 レスポンスに値が返ってくることが確認できます。
 
 ## <a name="section4">4. DConnectServiceの実装</a>
-デバイスプラグインが管理するサービスは、DConnectServiceを実装します。<br>
-Service Discoveryでサービスが検索された時に、Device Connect SDKは登録されているDConnectServiceの一覧を返却します。<br>
+ここでは、デバイスプラグインが管理するサービスの実装方法を説明します。
 
-以下のようにしてサービスを追加します。
+### 4.1. DConnectServiceの登録
+まず、デバイスプラグインが管理するサービスは、DConnectServiceを作成します。<br>
+
+次に、実装したDConnectServiceをDConnectMessageService#getServiceProvider()で取得できるDConnectServiceProviderに追加することで管理します。
+
+Service Discoveryでサービスが検索された時に、Device Connect Plugin SDKはDConnectServiceProviderに登録されているDConnectServiceの一覧を返却します。<br>
+
+MyMessageService.javaで以下のようにしてサービスを追加しています。
 
 ```java
 DConnectService service = new DConnectService("my_service_id");
@@ -198,14 +204,19 @@ getServiceProvider().addService(service);
 DConnectServiceは、コンストラクタに渡すサービスIDで管理していますので、ユニークな値を指定します。<br>
 また、サービスIDが重複した場合には上書きします。<br>
 
+### 4.2. DConnectProfileの追加
 DConnectService#addProfile()で追加したプロファイルが、そのサービスで使用できるプロファイル一覧になります。<br>
 サービスで必要なプロファイルを実装して、追加します。
 
-DConnectService#setOnline()は、サービスの接続状態を表します。<br>
+### 4.3. DConnectServiceの接続状態
+周辺機器は常に接続されている訳ではなく、接続が切れている場合があります。<br>
+それらを識別するためにDConnectService#setOnline()で接続状態を管理します。<br>
 `true`の場合には接続中、`false`の場合には切断中になります。
 
+サービスの接続状態に合わせて、DConnectService#setOnline()の値を設定します。
+
 ## <a name="section5">5. プロファイルの実装</a>
-DeviceConnect Codegenで出力したプロファイルを修正方法を説明します。
+ここでは、DeviceConnect Codegenで出力したプロファイルの実装方法を説明します。
 
 ### <a name="">5.1. 同期でレスポンスを返却</a>
 確認したバッテリーの情報を取得するAPIは、`MyBatteryProfile.java`で登録されている以下の関数で実装しています。
@@ -242,7 +253,7 @@ root.putFloat("level", 0.5f);
 ### <a name="section5_2">5.2. 非同期でレスポンスを返却</a>
 レスポンスは、非同期に返却することもできます。<br>
 
-関数の返り値を`false`にして、非同期に `DConnectMessageService#sendResponse(Intent)` を使用してレスポンスを返却します。<br>
+関数の返り値を`false`にして、非同期に `DConnectMessageService#sendResponse(Intent)` もしくは`DConnectProfile#sendResponse(Intent)`を使用してレスポンスを返却します。<br>
 
 以下のサンプルでは、1秒後にレスポンスを返却します。
 
@@ -589,7 +600,7 @@ public class MySettingActivity extends Activity {
     </a>    
 </div>
 
-### <a name="">7.1. イベントの登録</a>
+### <a name="">8.1. イベントの登録</a>
 イベントを登録する場合には、以下の関数を使用します。
 
 > EventManager#addEvent(request)
@@ -650,7 +661,7 @@ public class MySettingActivity extends Activity {
 
 このサンプルでは、1秒ごとにバッテリーのchargingイベントを送信します。<br>
 
-### 7.2. イベントの解除
+### 8.2. イベントの解除
 イベントを解除する場合には、以下の関数を使用します。
 
 > EventManager#removeEvent(request)
@@ -705,7 +716,7 @@ public class MySettingActivity extends Activity {
 
 これらのタイミングにおいて、イベントの解除を行うことで不要になったセンサーを停止します。
 
-### 7.3. イベントの送信
+### 8.3. イベントの送信
 登録されているイベントは、以下の関数で取得することができます。
 
 > EventManager#getEventList(serviceId, profile, inter, attribute)
@@ -734,10 +745,10 @@ for (Event event : events) {
 }
 ```
 
-## <a name="section8">8. リソースの提供</a>
+## <a name="section9">9. リソースの提供</a>
 ここでは、リソースをデバイスプラグインからアプリケーションに提供する方法を説明します。
 
-### 8.1. 準備
+### 9.1. 準備
 リソースをアプリケーションに返却する為に、MediaStreamRecordingを実装します。<br>
 
 standard-profile-specs/deviceOrientation.jsonをsample-profile-specsにコピーして、DeviceConnect Codegenでプロジェクトを出力します。
@@ -745,7 +756,7 @@ standard-profile-specs/deviceOrientation.jsonをsample-profile-specsにコピー
 出力されたプロジェクトのplugin/src/main/res/drawable-xxhdpi/ic_launcher.pngをplugin/src/main/assetsにコピーします。<br>
 この画像をアプリケーションに渡すサンプルを作成します。
 
-### 8.2. ContentProviderを利用
+### 9.2. ContentProviderを利用
 ContentProviderを利用して、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。
 
 ContentProviderを利用するにあたり、Device Connect SDKでは、`FileManager`というユーティリティクラスを用意しています。<br>
@@ -753,7 +764,7 @@ ContentProviderを利用するにあたり、Device Connect SDKでは、`FileMan
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png" border="0" width="320" alt="Android Studio" />
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png" border="0" width="460" alt="Android Studio" />
     </a>
 </div>
 
@@ -907,14 +918,14 @@ MyServiceからMediaStreamRecordingを選択し、takePhotoを実行します。
 
 レスポンスに、URIが返ってきますので、クリックすることで、保存した画像を表示することができます。
 
-### 8.3. Webサーバを利用
+### 9.3. Webサーバを利用
 Webサーバを利用して、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。<br>
 
 レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。<br>
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png" border="0" width="320" alt="Android Studio" />
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png" border="0" width="460" alt="Android Studio" />
     </a>
 </div>
 
@@ -1126,10 +1137,10 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 ##### MediaStreamRecordingの実行
 ContentProviderを利用する場合と同じ操作を行うことで、リソースを取得することが確認できます。
 
-## <a name="section9">9. リソースの取得</a>
+## <a name="section10">10. リソースの取得</a>
 デバイスプラグインがアプリケーションからリソースを取得する場合に、いくつかの手段があります。
 
-### 9.1. ContentProvider経由でリソースを取得
+### 10.1. ContentProvider経由でリソースを取得
 アプリケーションからマルチパートでデータが送信されてきた場合には、Device Connect Managerがファイルに保存して、デバイスプラグインにURIを送信します。<br>
 デバイスプラグインはContentProvider経由でリソースを取得します。
 
@@ -1144,7 +1155,7 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
 
 後でリソースを使用する場合には、一度デバイスプラグイン内にリソースを保存するなどして対応する必要があります。
 
-### 9.2. Webサーバ経由でリソースを取得
+### 10.2. Webサーバ経由でリソースを取得
 アプリケーションからURIが送信されたきた場合には、デバイスプラグインはWebサーバ経由でリソースを取得します。
 
 <div>
@@ -1153,18 +1164,18 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
     </a>
 </div>
 
-### 9.3. サンプル
-ここでは、Canvasプロファイルを実装します。<br>
+### 10.3. MyCanvasProfileの実装
+ここでは、Canvasプロファイルを実装しリソースの取得方法について説明します。
 
-Canvasプロファイルは、ContentProvider経由もしくはWebサーバ経由で送られてくるリソースへのURIを取得します。<br>
-取得したURIを引数にして、MyCanvasActivityを起動します。<br>
-MyCanvasActivityは、URIからリソースを取得して、画面に表示します。
+1. Canvasプロファイルは、ContentProvider経由もしくはWebサーバ経由で送られてくるリソースへのURIを取得します。<br>
+2. 取得したURIを引数にして、MyCanvasActivityを起動します。<br>
+3. MyCanvasActivityは、URIからリソースを取得して、画面に表示します。
 
 リソースには、ContentProvider経由、Webサーバ経由のどちらで送られてくるかは、アプリケーション次第なので、ここでは両方に対応します。
 
 ##### AndroidManifest.xmlの修正
 Webサーバ経由の場合には、通信が発生しますので、パーミッションに`android.permission.INTERNET`を追加します。<br>
-また、取得したリソースを画面に表示するためのActivityも追加します。
+また、取得したリソースを画面に表示するためのMyCanvasActivityも追加します。
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/>
@@ -1176,7 +1187,7 @@ Webサーバ経由の場合には、通信が発生しますので、パーミ�
 ```
 
 ##### MyCanvasProfile.javaの実装
-Canvasプロファイルを実装します。<br>
+MyCanvasProfileを実装します。<br>
 送られてきたURIなどの情報をIntentに格納し、MyCanvasActivityを起動します。<br>
 
 ```java
