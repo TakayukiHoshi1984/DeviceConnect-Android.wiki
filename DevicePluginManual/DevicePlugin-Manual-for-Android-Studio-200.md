@@ -566,6 +566,8 @@ public class MySettingActivity extends Activity {
 }
 ```
 
+設定画面において、接続しているサービスの管理を行う場合には、MyMessageServiceにバインドします。<br>
+あとは、管理に必要なメソッドをMyMessageServiceに実装してMySettingActivityから呼び出して使用します。
 
 ## <a name="section8">8. イベントの実装</a>
 イベントの管理を行う上で`EventManager`というユーティリティクラスを用意していますので、ここでは、`EventManager`の使用方法を説明します。<br>
@@ -685,9 +687,9 @@ public class MySettingActivity extends Activity {
 
 その為に、アプリケーションからの停止要求以外にもイベントを解除するタイミングを用意しています。
 
-* MyMessageService#onManagerTerminated : Device Connect Managerがアンインストールされたことを通知します。
-* MyMessageService#onManagerEventTransmitDisconnected : WebSocketの接続が切断されたことを通知します。
-* MyMessageService#onDevicePluginReset : デバイスプラグインのリセット要求を通知します。
+* `MyMessageService#onManagerTerminated` : Device Connect Managerがアンインストールされたことを通知します。
+* `MyMessageService#onManagerEventTransmitDisconnected` : WebSocketの接続が切断されたことを通知します。
+* `MyMessageService#onDevicePluginReset` : デバイスプラグインのリセット要求を通知します。
 
 これらのタイミングにおいて、イベントの解除を行うことで不要になったセンサーを停止します。
 
@@ -1099,14 +1101,14 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 ```
 
 サンプルなので、MyServerの停止は、行っていません。<br>
-一度のアクセスが完了した時点で終了にするなどの処理が必要になります。
+一度のアクセスが完了した時点で終了にするなどの処理が必要になります。<br>
 また、Webサーバへのアクセスに制限をかけていませんので、指定されたURIにアクセスされた場合にデータを取得されてしまいます。<br>
 
 ##### MediaStreamRecordingの実行
 ContentProviderを利用する場合と同じ操作を行うことで、リソースを取得することが確認できます。
 
 ## <a name="section9">9. リソースの取得</a>
-リソースを取得する場合に、いくつかの手段があります。
+デバイスプラグインがアプリケーションからリソースを取得する場合に、いくつかの手段があります。
 
 ### 9.1. ContentProvider経由でリソースを取得
 アプリケーションからマルチパートでデータが送信されてきた場合には、Device Connect Managerがファイルに保存して、デバイスプラグインにURIを送信します。<br>
