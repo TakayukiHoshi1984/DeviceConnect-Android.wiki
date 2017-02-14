@@ -648,6 +648,8 @@ public class MySettingActivity extends Activity {
     });
 ```
 
+このサンプルでは、1秒ごとにバッテリーのchargingイベントを送信します。<br>
+
 ### 7.2. イベントの解除
 イベントを解除する場合には、以下の関数を使用します。
 
@@ -744,9 +746,16 @@ standard-profile-specs/deviceOrientation.jsonをsample-profile-specsにコピー
 この画像をアプリケーションに渡すサンプルを作成します。
 
 ### 8.2. ContentProviderを利用
-ContentProviderを利用して、リソースをデバイスプラグインからアプリケーションに返却します。
+ContentProviderを利用して、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。
 
-ContentProviderを利用するにあたり、Device Connect SDKでは、`FileManager`というユーティリティクラスを用意しています。
+ContentProviderを利用するにあたり、Device Connect SDKでは、`FileManager`というユーティリティクラスを用意しています。<br>
+この以下のサンプルでは、このFileManagerを使用してアプリケーションにリソースを渡します。
+
+<div>
+    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png">
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png" border="0" width="320" alt="Android Studio" />
+    </a>
+</div>
 
 ##### AndroidManifest.xmlの修正
 ContentProviderを利用しますので、以下のようにAndroidManifext.xmlに`provider`タグを追記します。<br>
@@ -899,13 +908,13 @@ MyServiceからMediaStreamRecordingを選択し、takePhotoを実行します。
 レスポンスに、URIが返ってきますので、クリックすることで、保存した画像を表示することができます。
 
 ### 8.3. Webサーバを利用
-Webサーバを利用して、リソースをデバイスプラグインからアプリケーションに返却します。<br>
+Webサーバを利用して、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。<br>
 
 レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。<br>
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/architecture_streaming.png">
-        <img src="DevicePluginManual/DevicePluginManual200/architecture_streaming.png" border="0" width="480" alt="Android Studio" />
+    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png">
+        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png" border="0" width="320" alt="Android Studio" />
     </a>
 </div>
 
