@@ -61,13 +61,13 @@ LANG="deviceConnectAndroidPlugin"
 
 ```
 # プロファイル定義ファイルのディレクトリ
-SPEC_DIR="DevicePluginManual/sample-profile-specs"
+SPEC_DIR="./sample-profile-specs"
 ```
 デバイスプラグインがサポートするAPIの定義ファイルを配置するディレクトリを指定します。
 
 ```
 # スケルトンコード出力先
-OUTPUT_DIR="DevicePluginManual/output/Android/MyPlugin"
+OUTPUT_DIR="./output/Android/MyPlugin"
 ```
 スケルトンコードを出力する先のディレクトリを指定します。<br>
 指定されたディレクトリが存在しない場合には、作成します。<br>
