@@ -7,7 +7,7 @@ Device Connect システムについては、[こちら](https://github.com/Devi
 # 目次
 1. [[開発マニュアル|Development Manual]]
   * [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio]]
-  * デバイスプラグイン開発マニュアル
+  * [[デバイスプラグイン開発マニュアル|Development-Manual]]
     * [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
     * [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
     * [[v2.0.0|DevicePlugin-Manual-for-Android-Studio-200]]

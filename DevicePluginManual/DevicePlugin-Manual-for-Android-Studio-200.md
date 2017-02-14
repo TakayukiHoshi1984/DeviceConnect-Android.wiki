@@ -178,7 +178,9 @@ Send Requestボタンを押下して、APIを実行します。
 
 ## <a name="section4">4. DConnectServiceの実装</a>
 デバイスプラグインが管理するサービスは、DConnectServiceを実装します。<br>
-Service Discoveryでサービスが検索された時に、登録したDConnectServiceを返却します。
+Service Discoveryでサービスが検索された時に、Device Connect SDKは登録されているDConnectServiceの一覧を返却します。<br>
+
+以下のようにしてサービスを追加します。
 
 ```java
 DConnectService service = new DConnectService("my_service_id");
@@ -191,8 +193,16 @@ service.addProfile(new MyDeviceOrientationProfile());
 getServiceProvider().addService(service);
 ```
 
-複数のサービスを管理する場合には、追加してください。<br>
-DConnectServiceは、コンストラクタに渡すサービスIDで管理していますので、サービスIDが重複した場合には上書きします。
+複数のサービスを管理する場合には、必要なサービス分だけ追加します。<br>
+
+DConnectServiceは、コンストラクタに渡すサービスIDで管理していますので、ユニークな値を指定します。<br>
+また、サービスIDが重複した場合には上書きします。<br>
+
+DConnectService#addProfile()で追加したプロファイルが、そのサービスで使用できるプロファイル一覧になります。<br>
+サービスで必要なプロファイルを実装して、追加します。
+
+DConnectService#setOnline()は、サービスの接続状態を表します。<br>
+`true`の場合には接続中、`false`の場合には切断中になります。
 
 ## <a name="section5">5. プロファイルの実装</a>
 DeviceConnect Codegenで出力したプロファイルを修正方法を説明します。
