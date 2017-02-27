@@ -7,7 +7,7 @@ Device Connect Managerは、HTTPリクエストで受信した命令を、Intent
 そして、処理の結果をレスポンスをIntentに格納して、Device Connect Managerに返却します。
 
 <div>
-    <img src="img_Specification/architecture_manager_plugin.png" border="0" width="480" alt="デバイスプラグインの内部構造" />
+    <img src="img_Specification/architecture_manager_plugin.png" border="0" width="480" alt="" />
 </div>
 
 ## HTTPリクエストからIntentへ変換
@@ -61,16 +61,12 @@ HTTPリクエストがマルチパートで画像などのデータが送られ�
 プラグインは、送られてきたuriにアクセスして、画像データを取得します。
 
 <div>
-    <img src="img_Specification/sequence_resource_send.png" border="0" width="480" alt="デバイスプラグインの内部構造" />
+    <img src="img_Specification/sequence_resource_send.png" border="0" width="480" alt="" />
 </div>
 
 |Extraのキー|Extraのバリュー|
 |---|---|
 |uri| マルチパートで送られてきたデータへのURL |
-
-##### 注意事項
-プラグインに渡される時には、dataではなくuriというキーになっていますので、注意が必要になります。
-
 
 ### 変換例1
 例) アクセストークンを要求するHTTPリクエストをIntentに変換します。
@@ -97,6 +93,12 @@ GET http://lcoalhost:4035/gotapi/authorization/accessToken?clientId=xxxxx&scope=
 |applicationName|アプリ名|
 
 URLパスは、`/gotapi/authorization/accessToken`と定義されており、interfaceが省略されています。
+
+##### 注意事項
+HTTPリクエストから送られてくるデータには、型データがありません。<br>
+その為に、型のチェックは、各プラグインがプロファイルに配送する時に、Swaggerの定義ファイルを用いて確認を行っています。<br>
+
+
 
 
 ### 変換例2
@@ -153,10 +155,8 @@ Content-Type: image/png<br>
 | path | /test/test.png |
 | uri | {dataを保存したファイルへのURL} |
 
-
 ##### 注意事項
-HTTPリクエストから送られてくるデータには、型データがありません。<br>
-その為に、型のチェックは、各プラグインがプロファイルに配送する時に、Swaggerの定義ファイルを用いて確認を行っています。<br>
+プラグインに渡される時には、dataではなくuriというキーになっていますので、注意が必要になります。
 
 
 
@@ -279,7 +279,29 @@ intent.putExtra("bundle", b);
 }
 ```
 
-### 変換例
+##### ContentProviderのURL
+ContentProviderへのURL(content://)が含まれている場合には、FilesプロファイルへのURLに変換して格納します。
+
+HTTPリクエスト先がブラウザや外部IPからの場合には、ContentProvider経由ではアクセスすることができません。
+
+その問題を回避するためにDevice Connect Managerでは、ContentProviderへのURLをDevice Connect Managerのサーバ経由でアクセスできるように変換して返却します。
+
+```
+intent.putExtra("uri", "content://api.example.com/abcdef012344567");
+```
+
+```
+{
+    "uri": "http://localhost:4035/files?uri=content://api.example.com/abcdef012344567"
+}
+```
+
+<div>
+    <img src="img_Specification/sequence_resource_receive.png" border="0" width="480" alt="" />
+</div>
+
+
+### 変換例1
 
 例) Bundleを配列に持つレスポンス
 
@@ -327,5 +349,25 @@ intent.putExtra("result", 0);
             "updateDate": 1234567890
         }
     ]
+}
+```
+### 変換例2
+
+例) ContentProviderへのURLを持つレスポンス
+
+##### 変換前のIntentデータ
+
+```
+intent.putExtra("result", 0);
+intent.putExtra("uri", "");
+
+```
+
+##### 変換後のJSON
+
+```
+{
+    "result": 0,
+    "uri": "http://localhost:4035/files?uri=content://org.deviceconnect.android.plugin.xxxx/test.png"
 }
 ```
