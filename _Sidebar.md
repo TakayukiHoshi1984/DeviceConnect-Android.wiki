@@ -1,3 +1,4 @@
+1. [[Manager-プラグイン間通信フォーマット]|Manager-Plugin-Communication-Format.md]
 1. [[開発マニュアル|Development Manual]]
   * 1 [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio]]
   * 2 [[デバイスプラグイン開発マニュアル|DevicePlugin-Manual]]

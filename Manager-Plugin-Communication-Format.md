@@ -1,0 +1,254 @@
+# Managerとプラグイン間の通信について
+ここでは、Device Connect Managerとプラグインの間で行われるIntentの形式について説明を行います。
+
+Device Connect Managerは、HTTPリクエストで受信した命令を、Intentに変換して、各プラグインに配送します。
+
+各プラグインは、受け取ったIntentからリクエスト情報を取得して、処理を行います。
+
+処理の結果をレスポンスをIntentに格納して、Device Connect Managerに返却します。
+
+Managerでは、リクエストに対して、requestCodeを発行して、同じrequestCodeのIntentをリクエストに対応するレスポンスとしてHTTPを返却します。
+
+<div>
+    <img src="img_Specification/architecture_manager_plugin.png" border="0" width="480" alt="デバイスプラグインの内部構造" />
+</div>
+
+## HTTPリクエストからIntentへ変換方法
+Device Connect システムのAPIでは、以下のようにHTTPリクエストが定義してあります。
+
+```
+{METHOD} http://localhost:4035/{api}/{profile}/{interface}/{attribute}?{key1}={value1}&{key2}={value2}
+```
+
+Device Connect Managerでは、これらの値を解析して、Intentに変換して、各デバイスプラグインに配送します。
+
+### 変換方法
+
+1. HTTPメソッドをIntentのActionパラメータに格納します。
+2. URLパスは、api, profile, interface, attributeから成り立ち、それぞれIntentのExtraのパラメータに格納します。
+3. URLのクエリパラメータは、そのままIntentのExtraのパラメータとしてします。
+
+##### HTTPメソッド
+HTTPメソッドは、以下のように変換して、IntentのActionに格納します。
+
+|HTTPメソッド|Action|
+|---|---|
+|GET|org.deviceconnect.action.GET|
+|PUT|org.deviceconnect.action.PUT|
+|POST|org.deviceconnect.action.POST|
+|DELETE|org.deviceconnect.action.DELETE|
+
+##### URLパス
+HTTPリクエストのパスは、各セグメントを以下のようにapi、profile、interfce、attributeのパラメータ名に変換して、IntentのExtraに格納します。
+
+|Intentのパラメータ名|HTTPパスのセグメント|
+|---|---|
+|api|{api}|
+|profile|{profile}|
+|interface|{interface}|
+|attribute|{attribute}|
+
+##### URLクエリパラメータ
+HTTPリクエストのクエリパラメータは、そのままIntentのExtraに格納します。
+
+|HTTPクエリパラメータ|Intentのパラメータ名|
+|---|---|
+|{key1}|{key1}|
+|{key2}|{key2}|
+
+### 変換例
+例) アクセストークンを要求するHTTPリクエストをIntentに変換します。
+
+<b>HTTPリクエスト</b>
+
+```
+GET http://lcoalhost:4035/gotapi/authorization/accessToken?clientId=xxxxx&scope=battery,serviceDiscovery,serviceInformation&applicationName=アプリ名
+```
+
+<b>Intentリクエスト</b>
+
+|Action|
+|:---|
+|org.deviceconnect.action.GET|
+
+|Extraキー|Extraバリュー|
+|:---|:---|
+|api|gotapi|
+|profile|authorization|
+|attribute|accessToken|
+|clientId|xxxxx|
+|scope|battery,serviceDiscovery,serviceInformation|
+|applicationName|アプリ名|
+
+URLパスは、`/gotapi/authorization/accessToken`と定義されており、interfaceが省略されています。
+
+##### 注意事項
+HTTPリクエストから送られてくるデータには、型データがありません。<br>
+その為に、型のチェックは、各プラグインがプロファイルに配送する時に、Swaggerの定義ファイルを用いて確認を行っています。<br>
+
+
+
+## IntentからHTTPレスポンスへの変換
+Device Connect Managerでは、デバイスプラグインからのIntentのレスポンスを受け取るとIntent#getExtra()の値をJSONに変換して、レスポンスボディとして返却します。
+
+ここでは、IntentからJSONに変換する方法を説明します。
+
+##### Intent型
+IntentのExtraは、JSONObjectのルートオブジェクトになります。<br>
+何も追加しない場合には、JSONObjectのみになります。
+
+```
+{
+}
+```
+
+##### プリミティブ型
+プリミティブは、そのままJSONObjectに格納します。
+
+```
+intent.putExtra("result", 0);
+intent.putExtra("level", 0.5f);
+intent.putExtra("name", "name");
+```
+
+```
+{
+    "result": 0,
+    "level": 0.5,
+    "name": "name"
+}
+```
+
+##### Bundle型
+Bundle型がExtraに格納されていた場合には、JSONObjectに変換します。<br>
+Bundleの中身は、Intentと同じように変換され格納します。
+
+```
+Bundle b = new Bundle();
+b.putInt("result", 0);
+
+intent.putExtra("bundle", b);
+```
+
+```
+{
+    "bundle": {
+        "result": 0
+    }
+}
+```
+
+Bundleの中にBundleが格納された場合には、JSONObjectが階層になります。
+
+```
+Bundle innerBundle = new Bundle();
+innerBundle("result", 0);
+
+Bundle b = new Bundle();
+b.putInt("bundle", innerBundle);
+
+intent.putExtra("bundle", b);
+```
+
+```
+{
+    "bundle": {
+        "bundle": {
+            "result": 0
+        }
+    }
+}
+```
+
+##### 配列、もしくはList型
+配列もしくはList型がExtraに格納されていた場合には、JSONArrayに変換します。<br>
+
+```
+String[] list = { "AA", "BB", "CC" };
+intent.putExtra("name", b);
+```
+
+```
+{
+    "name": [
+        "AA", "BB", "CC"
+    ]
+}
+```
+
+配列の中に、Bundle型が格納されいた場合には、JSONObjectの配列にして格納します。
+
+```
+Bundle[] b = new Bundle[2];
+b[0] = new Bundle();
+b[0].putInt("result", 0);
+
+b[1] = new Bundle();
+b[1].putInt("result", 1);
+
+intent.putExtra("bundle", b);
+```
+
+```
+{
+    "bundle": [
+        {
+            "result": 0
+        },
+        {
+            "result": 1
+        }
+    ]
+}
+```
+
+### 変換例
+
+例) Bundleを配列に持つレスポンス
+
+##### 変換前のIntentデータ
+
+```
+Bundle[] b = new Bundle[2];
+b[0] = new Bundle();
+b[0].putString("path", "xxxx/xxxx.png");
+b[0].putString("mimeType", "image/png");
+b[0].putInt("fileType", 0);
+b[0].putString("fileName", "xxxx.png");
+b[0].putLong("updateDate", 1234567890);
+
+b[1] = new Bundle();
+b[1].putString("path", "xxxx/oooo.png");
+b[1].putString("mimeType", "image/png");
+b[1].putInt("fileType", 0);
+b[1].putString("fileName", "oooo.png");
+b[1].putLong("updateDate", 1234567890);
+
+intent.putExtra("bundle", b);
+intent.putExtra("result", 0);
+
+```
+
+##### 変換後のJSON
+
+```
+{
+    "result": 0,
+    "file": [
+        {
+            "path": "xxxx/xxxx.png",
+            "mimeType": "image/png",
+            "fileType": 0,
+            "fileName": "xxxx.png",
+            "updateDate": 1234567890
+        },
+        {
+            "path": "xxxx/oooo.png",
+            "mimeType": "image/png",
+            "fileType": 0,
+            "fileName": "oooo.png",
+            "updateDate": 1234567890
+        }
+    ]
+}
+```

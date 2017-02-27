@@ -205,13 +205,13 @@ DConnectServiceは、コンストラクタに渡すサービスIDで管理して
 また、サービスIDが重複した場合には上書きします。<br>
 
 ### 4.2. DConnectProfileの追加
-DConnectService#addProfile()で追加したプロファイルが、そのサービスで使用できるプロファイル一覧になります。<br>
+DConnectService#addProfile()で追加したプロファイルが、そのサービスで使用できるプロファイルになります。<br>
 サービスで必要なプロファイルを実装して、追加します。
 
 ### 4.3. DConnectServiceの接続状態
 周辺機器は常に接続されている訳ではなく、接続が切れている場合があります。<br>
 それらを識別するためにDConnectService#setOnline()で接続状態を管理します。<br>
-`true`の場合には接続中、`false`の場合には切断中になります。
+`true`の場合には接続状態、`false`の場合には切断状態を表します。
 
 サービスの接続状態に合わせて、DConnectService#setOnline()の値を設定します。
 
