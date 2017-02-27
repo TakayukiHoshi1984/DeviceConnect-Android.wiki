@@ -5,7 +5,7 @@ DeviceConnect-Android は Android 上に Device Connect システムを実装し
 Device Connect システムについては、[こちら](https://github.com/DeviceConnect/DeviceConnect-Docs/wiki)を参照してください。
 
 # 目次
-1. [[Manager・プラグイン間通信フォーマット|Manager-Plugin-Communication-Format.md]]
+1. [[Manager・プラグイン間通信フォーマット|Manager-Plugin-Communication-Format]]
 1. [[開発マニュアル|Development Manual]]
   * [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio]]
   * [[デバイスプラグイン開発マニュアル|DevicePlugin-Manual]]
