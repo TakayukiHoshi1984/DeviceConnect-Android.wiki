@@ -242,7 +242,7 @@ intent.putExtra("bundle", b);
 
 ```
 String[] list = { "AA", "BB", "CC" };
-intent.putExtra("name", b);
+intent.putExtra("name", list);
 ```
 
 ```
@@ -359,7 +359,7 @@ intent.putExtra("result", 0);
 
 ```
 intent.putExtra("result", 0);
-intent.putExtra("uri", "");
+intent.putExtra("uri", "content://org.deviceconnect.android.plugin.xxxx/test.png");
 
 ```
 
