@@ -3,17 +3,14 @@
 
 Device Connect Managerは、HTTPリクエストで受信した命令を、Intentに変換して、各プラグインに配送します。
 
-各プラグインは、受け取ったIntentからリクエスト情報を取得して、処理を行います。
-
-処理の結果をレスポンスをIntentに格納して、Device Connect Managerに返却します。
-
-Managerでは、リクエストに対して、requestCodeを発行して、同じrequestCodeのIntentをリクエストに対応するレスポンスとしてHTTPを返却します。
+各プラグインは、受け取ったIntentからリクエスト情報を取得して、処理を行います。<br>
+そして、処理の結果をレスポンスをIntentに格納して、Device Connect Managerに返却します。
 
 <div>
     <img src="img_Specification/architecture_manager_plugin.png" border="0" width="480" alt="デバイスプラグインの内部構造" />
 </div>
 
-## HTTPリクエストからIntentへ変換方法
+## HTTPリクエストからIntentへ変換
 Device Connect システムのAPIでは、以下のようにHTTPリクエストが定義してあります。
 
 ```
@@ -31,7 +28,7 @@ Device Connect Managerでは、これらの値を解析して、Intentに変換�
 ##### HTTPメソッド
 HTTPメソッドは、以下のように変換して、IntentのActionに格納します。
 
-|HTTPメソッド|Action|
+|HTTPメソッド|IntentのAction|
 |---|---|
 |GET|org.deviceconnect.action.GET|
 |PUT|org.deviceconnect.action.PUT|
@@ -41,7 +38,7 @@ HTTPメソッドは、以下のように変換して、IntentのActionに格納�
 ##### URLパス
 HTTPリクエストのパスは、各セグメントを以下のようにapi、profile、interfce、attributeのパラメータ名に変換して、IntentのExtraに格納します。
 
-|Intentのパラメータ名|HTTPパスのセグメント|
+|Extraのキー|Extraのバリュー|
 |---|---|
 |api|{api}|
 |profile|{profile}|
@@ -51,12 +48,31 @@ HTTPリクエストのパスは、各セグメントを以下のようにapi、p
 ##### URLクエリパラメータ
 HTTPリクエストのクエリパラメータは、そのままIntentのExtraに格納します。
 
-|HTTPクエリパラメータ|Intentのパラメータ名|
+|Extraのキー|Extraのバリュー|
 |---|---|
 |{key1}|{key1}|
 |{key2}|{key2}|
 
-### 変換例
+##### マルチパート
+HTTPリクエストがマルチパートで画像などのデータが送られてきた場合には、大容量になるのでIntentのBroadcastで送ることができません。<br>
+
+その問題を回避するために、Device Connect Managerが一時的にファイルを保存して、キーをuriとしたExtraに、保存したファイルへのURLを格納してプラグインに送信します。
+
+プラグインは、送られてきたuriにアクセスして、画像データを取得します。
+
+<div>
+    <img src="img_Specification/sequence_resource_send.png" border="0" width="480" alt="デバイスプラグインの内部構造" />
+</div>
+
+|Extraのキー|Extraのバリュー|
+|---|---|
+|uri| マルチパートで送られてきたデータへのURL |
+
+##### 注意事項
+プラグインに渡される時には、dataではなくuriというキーになっていますので、注意が必要になります。
+
+
+### 変換例1
 例) アクセストークンを要求するHTTPリクエストをIntentに変換します。
 
 <b>HTTPリクエスト</b>
@@ -82,16 +98,77 @@ GET http://lcoalhost:4035/gotapi/authorization/accessToken?clientId=xxxxx&scope=
 
 URLパスは、`/gotapi/authorization/accessToken`と定義されており、interfaceが省略されています。
 
+
+### 変換例2
+例) 画面描画を要求するHTTPリクエストをIntentに変換します。
+
+<b>HTTPリクエスト</b>
+<table>
+    <tr>
+        <td>マルチパートサンプル</td>
+    </td>
+    <tr>
+        <td>
+POST /canvas/drawImage HTTP/1.1<br>
+Host: localhost:4035<br>
+Content-Type: multipart/form-data;boundary=WebKitFormBoundaryp7MA4YWxkTrZu0gW<br>
+--WebKitFormBoundaryE19zNvXGzXaLvS5C<br>
+Content-Disposition: form-data; name="accessToken"<br>
+<br>
+xxxxx<br>
+--WebKitFormBoundaryE19zNvXGzXaLvS5C<br>
+Content-Disposition: form-data;name="serviceId"<br>
+<br>
+xxxxx.localhost.deviceconnect.org<br>
+--WebKitFormBoundaryE19zNvXGzXaLvS5C<br>
+Content-Disposition: form-data; name="path"<br>
+<br>
+/test/test.png<br>
+--WebKitFormBoundaryE19zNvXGzXaLvS5C<br>
+Content-Disposition: form-data; name="mimeType"<br>
+<br>
+image/png<br>
+--WebKitFormBoundaryE19zNvXGzXaLvS5C<br>
+Content-Disposition: form-data; name="data"; filename="ic_launcher.png"<br>
+Content-Type: image/png<br>
+<br>
+＜binary省略＞<br>
+--WebKitFormBoundaryE19zNvXGzXaLvS5C--
+        </td>
+    </tr>
+</table>
+
+<b>Intentリクエスト</b>
+
+|Action|
+|:---|
+|org.deviceconnect.action.POST|
+
+|Extraキー|Extraバリュー|
+|:---|:---|
+| api | gotapi |
+| profile | canvas |
+| attribute | drawImage |
+| serviceId | xxxxx |
+| path | /test/test.png |
+| uri | {dataを保存したファイルへのURL} |
+
+
 ##### 注意事項
 HTTPリクエストから送られてくるデータには、型データがありません。<br>
 その為に、型のチェックは、各プラグインがプロファイルに配送する時に、Swaggerの定義ファイルを用いて確認を行っています。<br>
 
 
 
-## IntentからHTTPレスポンスへの変換
+## IntentからHTTPレスポンス(JSON)への変換
 Device Connect Managerでは、デバイスプラグインからのIntentのレスポンスを受け取るとIntent#getExtra()の値をJSONに変換して、レスポンスボディとして返却します。
 
 ここでは、IntentからJSONに変換する方法を説明します。
+
+### 変換方法
+
+1. Extraは、JSONのオブジェクト(JSONObject)として格納します。
+1. Extraに格納されたkey-valueをJSONのkey-valueに格納します。1. BundleをJSONのオブジェクト(JSONObject)として格納します。1. 配列は、JSONの配列(JSONArray)として変換する。
 
 ##### Intent型
 IntentのExtraは、JSONObjectのルートオブジェクトになります。<br>
