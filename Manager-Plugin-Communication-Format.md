@@ -17,7 +17,7 @@ Device Connect システムのAPIでは、以下のようにHTTPリクエスト�
 {METHOD} http://localhost:4035/{api}/{profile}/{interface}/{attribute}?{key1}={value1}&{key2}={value2}
 ```
 
-Device Connect Managerでは、これらの値を解析して、Intentに変換して、各デバイスプラグインに配送します。
+Device Connect Managerでは、これらの値を解析して、Intentに変換して、各プラグインに配送します。
 
 ### 変換方法
 
@@ -161,7 +161,7 @@ Content-Type: image/png<br>
 
 
 ## IntentからHTTPレスポンス(JSON)への変換
-Device Connect Managerでは、デバイスプラグインからのIntentのレスポンスを受け取るとIntent#getExtra()の値をJSONに変換して、レスポンスボディとして返却します。
+Device Connect Managerでは、プラグインからのIntentのレスポンスを受け取るとIntent#getExtra()の値をJSONに変換して、レスポンスボディとして返却します。
 
 ここでは、IntentからJSONに変換する方法を説明します。
 
