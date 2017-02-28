@@ -218,7 +218,10 @@ DConnectService#addProfile()で追加したプロファイルが、そのサー�
 ## <a name="section5">5. プロファイルの実装</a>
 ここでは、DeviceConnect Codegenで出力したプロファイルの実装方法を説明します。
 
-また、標準化を行なっている各プロファイルの定義は、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Spec)で行なっています。<br>
+標準化を行なっている各プロファイルの定義は、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Spec)で行なっています。<br>
+
+また、各プロファイルの定義は、HTTPリクエストの形式で行われています。<br>
+プラグインにリクエストが配送されてくる時には、Intentになっていますので、その変換方法については、[こちらのManagerとプラグインの通信について](Manager-Plugin-Communication-Format)を参照してください。
 
 ### <a name="">5.1. 同期でレスポンスを返却</a>
 確認したバッテリーの情報を取得するAPIは、`MyBatteryProfile.java`で登録されている以下の関数で実装しています。
