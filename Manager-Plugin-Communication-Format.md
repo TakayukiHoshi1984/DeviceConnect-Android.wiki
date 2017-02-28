@@ -1,17 +1,19 @@
 # Managerとプラグイン間の通信について
-ここでは、Device Connect Managerとプラグインの間で行われるIntentの形式について説明を行います。
+ここでは、Device Connect Managerとプラグインの間で行われる通信の形式について説明を行います。
 
 Device Connect Managerは、HTTPリクエストで受信した命令を、Intentに変換して、各プラグインに配送します。
 
 各プラグインは、受け取ったIntentからリクエスト情報を取得して、処理を行います。<br>
 そして、処理の結果をレスポンスをIntentに格納して、Device Connect Managerに返却します。
 
+Device Connect Managerは、受け取ったレスポンスをJSONに変換して、HTTPレスポンスのボディに格納してアプリに返却します。
+
 <div>
     <img src="img_Specification/architecture_manager_plugin.png" border="0" width="480" alt="" />
 </div>
 
 ## HTTPリクエストからIntentへ変換
-Device Connect システムのAPIでは、以下のようにHTTPリクエストが定義してあります。
+Device Connect システムのWebAPIでは、以下のようにHTTPリクエストが定義してあります。
 
 ```
 {METHOD} http://localhost:4035/{api}/{profile}/{interface}/{attribute}?{key1}={value1}&{key2}={value2}
@@ -25,7 +27,7 @@ Device Connect Managerでは、これらの値を解析して、Intentに変換�
 2. URLパスは、api, profile, interface, attributeから成り立ち、それぞれIntentのExtraのパラメータに格納します。
 3. URLのクエリパラメータは、そのままIntentのExtraのパラメータとしてします。
 
-##### HTTPメソッド
+#### 1. HTTPメソッド
 HTTPメソッドは、以下のように変換して、IntentのActionに格納します。
 
 |HTTPメソッド|IntentのAction|
@@ -35,7 +37,7 @@ HTTPメソッドは、以下のように変換して、IntentのActionに格納�
 |POST|org.deviceconnect.action.POST|
 |DELETE|org.deviceconnect.action.DELETE|
 
-##### URLパス
+#### 2. URLパス
 HTTPリクエストのパスは、各セグメントを以下のようにapi、profile、interfce、attributeのパラメータ名に変換して、IntentのExtraに格納します。
 
 |Extraのキー|Extraのバリュー|
@@ -45,7 +47,10 @@ HTTPリクエストのパスは、各セグメントを以下のようにapi、p
 |interface|{interface}|
 |attribute|{attribute}|
 
-##### URLクエリパラメータ
+interface、attributeについては、省略されることがあります。<br>
+省略された時には、これらの要素はIntentには含まれません。
+
+#### 3. URLクエリパラメータ
 HTTPリクエストのクエリパラメータは、そのままIntentのExtraに格納します。
 
 |Extraのキー|Extraのバリュー|
@@ -53,10 +58,10 @@ HTTPリクエストのクエリパラメータは、そのままIntentのExtra�
 |{key1}|{key1}|
 |{key2}|{key2}|
 
-##### マルチパート
-HTTPリクエストがマルチパートで画像などのデータが送られてきた場合には、大容量になるのでIntentのBroadcastで送ることができません。<br>
+#### 4. マルチパート
+HTTPリクエストがマルチパートで画像などのデータが送られてきた場合には、大容量となるために、Broadcastで送ることができません。<br>
 
-その問題を回避するために、Device Connect Managerが一時的にファイルを保存して、キーをuriとしたExtraに、保存したファイルへのURLを格納してプラグインに送信します。
+その問題を回避するために、Device Connect Managerが一時的にファイルを保存して、Extraにキーをuriとした保存したファイルへのURLを格納してプラグインに送信します。
 
 プラグインは、送られてきたuriにアクセスして、画像データを取得します。
 
@@ -66,7 +71,8 @@ HTTPリクエストがマルチパートで画像などのデータが送られ�
 
 |Extraのキー|Extraのバリュー|
 |---|---|
-|uri| マルチパートで送られてきたデータへのURL |
+|uri|マルチパートで送られてきたデータへのURL|
+
 
 ### 変換例1
 例) アクセストークンを要求するHTTPリクエストをIntentに変換します。
@@ -97,8 +103,6 @@ URLパスは、`/gotapi/authorization/accessToken`と定義されており、int
 ##### 注意事項
 HTTPリクエストから送られてくるデータには、型データがありません。<br>
 その為に、型のチェックは、各プラグインがプロファイルに配送する時に、Swaggerの定義ファイルを用いて確認を行っています。<br>
-
-
 
 
 ### 変換例2
@@ -158,8 +162,6 @@ Content-Type: image/png<br>
 ##### 注意事項
 プラグインに渡される時には、dataではなくuriというキーになっていますので、注意が必要になります。
 
-
-
 ## IntentからHTTPレスポンス(JSON)への変換
 Device Connect Managerでは、プラグインからのIntentのレスポンスを受け取るとIntent#getExtra()の値をJSONに変換して、レスポンスボディとして返却します。
 
@@ -167,10 +169,10 @@ Device Connect Managerでは、プラグインからのIntentのレスポンス�
 
 ### 変換方法
 
-1. Extraは、JSONのオブジェクト(JSONObject)として格納します。
-1. Extraに格納されたkey-valueをJSONのkey-valueに格納します。1. BundleをJSONのオブジェクト(JSONObject)として格納します。1. 配列は、JSONの配列(JSONArray)として変換する。
+1. Extraは、JSONのルートオブジェクト(JSONObject)として格納します。
+1. Extraに格納されたkey-valueは、JSONのルートオブジェクトにkey-valuとして格納します。1. Bundleは、JSONのオブジェクト(JSONObject)として格納します。1. 配列は、JSONの配列(JSONArray)として格納します。
 
-##### Intent型
+#### 1. Extra型
 IntentのExtraは、JSONObjectのルートオブジェクトになります。<br>
 何も追加しない場合には、JSONObjectのみになります。
 
@@ -179,7 +181,7 @@ IntentのExtraは、JSONObjectのルートオブジェクトになります。<b
 }
 ```
 
-##### プリミティブ型
+#### 2. プリミティブ型
 プリミティブは、そのままJSONObjectに格納します。
 
 ```
@@ -196,7 +198,7 @@ intent.putExtra("name", "name");
 }
 ```
 
-##### Bundle型
+#### 3. Bundle型
 Bundle型がExtraに格納されていた場合には、JSONObjectに変換します。<br>
 Bundleの中身は、Intentと同じように変換され格納します。
 
@@ -237,7 +239,7 @@ intent.putExtra("bundle", b);
 }
 ```
 
-##### 配列、もしくはList型
+#### 4. 配列、もしくはList型
 配列もしくはList型がExtraに格納されていた場合には、JSONArrayに変換します。<br>
 
 ```
@@ -279,7 +281,7 @@ intent.putExtra("bundle", b);
 }
 ```
 
-##### ContentProviderのURL
+#### 5. ContentProviderのURL
 ContentProviderへのURL(content://)が含まれている場合には、FilesプロファイルへのURLに変換して格納します。
 
 HTTPリクエスト先がブラウザや外部IPからの場合には、ContentProvider経由ではアクセスすることができません。
@@ -303,7 +305,7 @@ intent.putExtra("uri", "content://api.example.com/abcdef012344567");
 
 ### 変換例1
 
-例) Bundleを配列に持つレスポンス
+例) Bundleを配列に持つレスポンスをJSONオブジェクトに変換します。
 
 ##### 変換前のIntentデータ
 
@@ -353,7 +355,7 @@ intent.putExtra("result", 0);
 ```
 ### 変換例2
 
-例) ContentProviderへのURLを持つレスポンス
+例) ContentProviderへのURLを持つレスポンスをJSONオブジェクトに変換します。
 
 ##### 変換前のIntentデータ
 

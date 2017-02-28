@@ -1,7 +1,7 @@
 ## <a name="section1">1. はじめに</a>
-本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>Device Connectデバイスプラグイン</b></font>の開発方法について説明します。
+本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>Device Connectプラグイン</b></font>の開発方法について説明します。
 
-DeviceConnect Codegenは、swaggerの定義ファイルを元にデバイスプラグインのスケルトンコードなどを出力するツールになります。<br>
+DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグインのスケルトンコードなどを出力するツールになります。<br>
 詳しくは、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Experiments/DeviceConnectCodegen)をご参照ください。
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
@@ -14,11 +14,11 @@ DeviceConnect Codegenは、swaggerの定義ファイルを元にデバイスプ�
 ### <a name="section1_1">1.1. Device Connectの構成</a>
 
 <div>
-    <img src="DevicePluginManual/DevicePluginManual200/architecture.png" border="0" width="400" alt="デバイスプラグインの内部構造" />
+    <img src="DevicePluginManual/DevicePluginManual200/architecture.png" border="0" width="400" alt="プラグインの内部構造" />
 </div>
 
 ## <a name="section2">2. 準備</a>
-ここでは、デバイスプラグインを開発するために必要な準備を説明します。
+ここでは、プラグインを開発するために必要な準備を説明します。
 
 ### <a name="section2_1">2.1. 開発環境</a>
 
@@ -37,12 +37,12 @@ DeviceConnect Codegenをインストールする以下のようディレクト�
 </div>
 
 ## <a name="section3">3. スケルトーンコードの出力</a>
-DeviceConnect Codegenを使用して、デバイスプラグインのスケルトンコードを出力します。<br>
+DeviceConnect Codegenを使用して、プラグインのスケルトンコードを出力します。<br>
 ここでは、DeviceConnect Codegenの簡単な使い方を説明します。
 
 ### <a name="section3_1">3.1. サポートするAPIの決定</a>
 sample-profile-specsに使用したいAPIを定義したJSONファイルを配置します。<br>
-配置するJSONファイルは、<a href="http://swagger.io/specification/">swagger2.0</a>でAPIを定義したファイルになります。<br>
+配置するJSONファイルは、<a href="http://swagger.io/specification/">Swagger2.0</a>でAPIを定義したファイルになります。<br>
 
 標準で仕様を策定しているJSONファイルは、standard-profile-specsに格納してありますので、こちらからコピーして使用してください。
 
@@ -57,13 +57,13 @@ android-plugin.sh に DeviceConnect Codegen の設定を行います。<br>
 LANG="deviceConnectAndroidPlugin"
 ```
 出力するスケルトンコードの種類を設定します。<br>
-ここでは、Androidデバイスプラグインを出力しますので、deviceConnectAndroidPluginを指定します。<br>
+ここでは、Androidプラグインを出力しますので、deviceConnectAndroidPluginを指定します。<br>
 
 ```
 # プロファイル定義ファイルのディレクトリ
 SPEC_DIR="./sample-profile-specs"
 ```
-デバイスプラグインがサポートするAPIの定義ファイルを配置するディレクトリを指定します。
+プラグインがサポートするAPIの定義ファイルを配置するディレクトリを指定します。
 
 ```
 # スケルトンコード出力先
@@ -77,14 +77,14 @@ OUTPUT_DIR="./output/Android/MyPlugin"
 # Androidプラグインのパッケージ名
 PACKAGE_NAME="com.mydomain.myplugin"
 ```
-Androidデバイスプラグインのパッケージ名を指定します。<br>
+Androidプラグインのパッケージ名を指定します。<br>
 Androidアプリケーションのパッケージ名になりますので、特殊文字などのパッケージ名に使用できない文字は指定できません。
 
 ```
 # Androidプラグインの表示名
 DISPLAY_NAME="MyPlugin"
 ```
-Androidデバイスプラグインのアプリケーション名を指定します。<br>
+Androidプラグインのアプリケーション名を指定します。<br>
 
 
 #### <a name="section3_3">3.3. DeviceConnect Codegenの実行</a>
@@ -119,7 +119,7 @@ Open File or Projectのダイアログ上で、DeviceConnect Codegenから出力
     </a>
 </div>
 
-デバイスプラグインのプロジェクトをインポートするとプロジェクトにエラーが発生して、実行することができません。<br>
+プラグインのプロジェクトをインポートするとプロジェクトにエラーが発生して、実行することができません。<br>
 Android Studioのメニューからpluginを選択してEdit Configurationを選択して、プロジェクトの設定ダイアログを表示します。
 
 <div>
@@ -144,7 +144,7 @@ pluginからバツのマークが消えますので、Android Studioから実行
     </a>
 </div>
 
-これで、Android端末にデバイスプラグインがインストールされます。
+これで、Android端末にプラグインがインストールされます。
 
 #### <a name="section3_5">3.5. スケルトーンコードの確認</a>
 Device Connect Managerを起動し、サービスの一覧にMyPlugin Serviceが表示されていれば、インストールに成功しています。
@@ -177,10 +177,10 @@ Send Requestボタンを押下して、APIを実行します。
 レスポンスに値が返ってくることが確認できます。
 
 ## <a name="section4">4. DConnectServiceの実装</a>
-ここでは、デバイスプラグインが管理するサービスの実装方法を説明します。
+ここでは、プラグインが管理するサービスの実装方法を説明します。
 
 ### 4.1. DConnectServiceの登録
-まず、デバイスプラグインが管理するサービスは、DConnectServiceを作成します。<br>
+まず、プラグインが管理するサービスは、DConnectServiceを作成します。<br>
 
 次に、実装したDConnectServiceをDConnectMessageService#getServiceProvider()で取得できるDConnectServiceProviderに追加することで管理します。
 
@@ -217,6 +217,8 @@ DConnectService#addProfile()で追加したプロファイルが、そのサー�
 
 ## <a name="section5">5. プロファイルの実装</a>
 ここでは、DeviceConnect Codegenで出力したプロファイルの実装方法を説明します。
+
+また、標準化を行なっている各プロファイルの定義は、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Spec)で行なっています。<br>
 
 ### <a name="">5.1. 同期でレスポンスを返却</a>
 確認したバッテリーの情報を取得するAPIは、`MyBatteryProfile.java`で登録されている以下の関数で実装しています。
@@ -296,9 +298,9 @@ root.putFloat("level", 0.5f);
 
 処理に時間がかかり即座にレスポンスを返却できない場合には、上記のように非同期で処理を行い、最後にレスポンスを返却することができます。
 
-ただし、Device Connect Managerは、デバイスプラグインから30秒以内返答がない場合に、アプリケーションにタイムアウトエラーを返却します。<br>
+ただし、Device Connect Managerは、プラグインから30秒以内返答がない場合に、アプリケーションにタイムアウトエラーを返却します。<br>
 
-デバイスプラグインは、出来るだけ速くレスポンスを返却するようにしてください。
+プラグインは、出来るだけ速くレスポンスを返却するようにしてください。
 
 ### <a name="section5_3">5.3. エラーレスポンスを返却</a>
 エラーレスポンスを返却したい場合には、`MessageUtils`を使用します。<br>
@@ -321,7 +323,7 @@ MessageUtilsには、Device Connect で定義されているエラーを簡単�
     });
 ```
 
-デバイスプラグインは、エラーに合わせてエラーコードとエラーメッセージを指定して返却するようにしてください。
+プラグインは、エラーに合わせてエラーコードとエラーメッセージを指定して返却するようにしてください。
 
 ## <a name="section6">6. 独自プロファイルの実装</a>
 ここでは、送信したメッセージを返却するだけの簡単なプロファイルを作成します。
@@ -433,8 +435,8 @@ MessageUtilsには、Device Connect で定義されているエラーを簡単�
 
 DeviceConnect Codegenで生成されたプロジェクトに新たにMyEchoProfile.javaが追加されています。<br>
 
-echo.jsonは、swagger2.0の仕様に沿って作成しています。<br>
-swagger2.0の仕様を確認したい場合は、[こちら](http://swagger.io/specification/)をご参照してください。
+echo.jsonは、Swagger2.0の仕様に沿って作成しています。<br>
+Swagger2.0の仕様を確認したい場合は、[こちら](http://swagger.io/specification/)をご参照してください。
 
 ### <a name="section6_2">6.2. 独自プロファイルを実装</a>
 
@@ -491,7 +493,7 @@ root.putString("message", "test");
 root.putString("message", message);
 ```
 
-デバイスプラグインを実行し、インストールを行います。<br>
+プラグインを実行し、インストールを行います。<br>
 
 ### <a name="section6_3">6.3. 独自プロファイルの確認</a>
 Device Connect Managerを起動して、MyPlugin Serviceを開きます。<br>
@@ -509,7 +511,7 @@ echoプロファイルが追加されていますので、echoのアイコンを
 messageに入力した文字列がレスポンスのJSONに返却されていることが確認できます。
 
 ## <a name="section7">7. 設定画面の実装</a>
-デバイスプラグインの設定画面は、`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
+プラグインの設定画面は、`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
 
 スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。
 このActivity上で、周辺機器との接続や切断の管理を実装します。
@@ -712,7 +714,7 @@ public class MySettingActivity extends Activity {
 
 * `MyMessageService#onManagerTerminated` : Device Connect Managerがアンインストールされたことを通知します。
 * `MyMessageService#onManagerEventTransmitDisconnected` : WebSocketの接続が切断されたことを通知します。
-* `MyMessageService#onDevicePluginReset` : デバイスプラグインのリセット要求を通知します。
+* `MyMessageService#onDevicePluginReset` : プラグインのリセット要求を通知します。
 
 これらのタイミングにおいて、イベントの解除を行うことで不要になったセンサーを停止します。
 
@@ -746,7 +748,7 @@ for (Event event : events) {
 ```
 
 ## <a name="section9">9. リソースの提供</a>
-ここでは、リソースをデバイスプラグインからアプリケーションに提供する方法を説明します。
+ここでは、リソースをプラグインからアプリケーションに提供する方法を説明します。
 
 ### 9.1. 準備
 リソースをアプリケーションに返却する為に、MediaStreamRecordingを実装します。<br>
@@ -757,7 +759,7 @@ standard-profile-specs/deviceOrientation.jsonをsample-profile-specsにコピー
 この画像をアプリケーションに渡すサンプルを作成します。
 
 ### 9.2. ContentProviderを利用
-ContentProviderを利用して、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。
+ContentProviderを利用して、リソースをプラグインからアプリケーションに返却する方法を説明します。
 
 ContentProviderを利用するにあたり、Device Connect SDKでは、`FileManager`というユーティリティクラスを用意しています。<br>
 この以下のサンプルでは、このFileManagerを使用してアプリケーションにリソースを渡します。
@@ -919,9 +921,9 @@ MyServiceからMediaStreamRecordingを選択し、takePhotoを実行します。
 レスポンスに、URIが返ってきますので、クリックすることで、保存した画像を表示することができます。
 
 ### 9.3. Webサーバを利用
-Webサーバを利用して、リソースをデバイスプラグインからアプリケーションに返却する方法を説明します。<br>
+Webサーバを利用して、リソースをプラグインからアプリケーションに返却する方法を説明します。<br>
 
-レスポンスにURIを返却して、アプリから直接デバイスプラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。<br>
+レスポンスにURIを返却して、アプリから直接プラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。<br>
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png">
@@ -1138,11 +1140,11 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 ContentProviderを利用する場合と同じ操作を行うことで、リソースを取得することが確認できます。
 
 ## <a name="section10">10. リソースの取得</a>
-デバイスプラグインがアプリケーションからリソースを取得する場合に、いくつかの手段があります。
+プラグインがアプリケーションからリソースを取得する場合に、いくつかの手段があります。
 
 ### 10.1. ContentProvider経由でリソースを取得
-アプリケーションからマルチパートでデータが送信されてきた場合には、Device Connect Managerがファイルに保存して、デバイスプラグインにURIを送信します。<br>
-デバイスプラグインはContentProvider経由でリソースを取得します。
+アプリケーションからマルチパートでデータが送信されてきた場合には、Device Connect Managerがファイルに保存して、プラグインにURIを送信します。<br>
+プラグインはContentProvider経由でリソースを取得します。
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_multipart.png">
@@ -1153,10 +1155,10 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
 ただし、Device Connect Managerは、送られてきたリソースをいつまでも保存してはいません。<br>
 アクセスが完了してから一定時間経過して時点でリソースを削除します。<br>
 
-後でリソースを使用する場合には、一度デバイスプラグイン内にリソースを保存するなどして対応する必要があります。
+後でリソースを使用する場合には、一度プラグイン内にリソースを保存するなどして対応する必要があります。
 
 ### 10.2. Webサーバ経由でリソースを取得
-アプリケーションからURIが送信されたきた場合には、デバイスプラグインはWebサーバ経由でリソースを取得します。
+アプリケーションからURIが送信されたきた場合には、プラグインはWebサーバ経由でリソースを取得します。
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_web_server.png">
