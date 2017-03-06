@@ -49,7 +49,7 @@ sample-profile-specsに使用したいAPIを定義したJSONファイルを配�
 JSONファイルを配置するディレクトリはsample-profile-specsから変更することもできます。<br>
 この後にDeviceConnect Codegenで詳しく説明します。
 
-#### <a name="section3_2">3.2. DeviceConnect Codegenの設定</a>
+### <a name="section3_2">3.2. DeviceConnect Codegenの設定</a>
 android-plugin.sh に DeviceConnect Codegen の設定を行います。<br>
 
 ```
@@ -87,7 +87,7 @@ DISPLAY_NAME="MyPlugin"
 Androidプラグインのアプリケーション名を指定します。<br>
 
 
-#### <a name="section3_3">3.3. DeviceConnect Codegenの実行</a>
+### <a name="section3_3">3.3. DeviceConnect Codegenの実行</a>
 
 ```
 $ DevicePluginManual/android-plugin.sh
@@ -102,7 +102,7 @@ $ DevicePluginManual/android-plugin.sh
     </a>
 </div>
 
-#### <a name="section3_4">3.4. スケルトーンコードの実行</a>
+### <a name="section3_4">3.4. スケルトーンコードの実行</a>
 出力されたスケルトンコードを Android Studio にインポートします。
 
 Android Studioを起動し、Open an existing Android Studio projectを選択します。
@@ -146,7 +146,7 @@ pluginからバツのマークが消えますので、Android Studioから実行
 
 これで、Android端末にプラグインがインストールされます。
 
-#### <a name="section3_5">3.5. スケルトーンコードの確認</a>
+### <a name="section3_5">3.5. スケルトーンコードの確認</a>
 Device Connect Managerを起動し、サービスの一覧にMyPlugin Serviceが表示されていれば、インストールに成功しています。
 
 MyPlugin Servcieを押下して、各サービスの確認画面へ遷移します。
@@ -218,7 +218,7 @@ DConnectService#addProfile()で追加したプロファイルが、そのサー�
 ## <a name="section5">5. プロファイルの実装</a>
 ここでは、DeviceConnect Codegenで出力したプロファイルの実装方法を説明します。
 
-標準化を行なっている各プロファイルの定義は、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Spec)で行なっています。<br>
+標準化を行なっている各プロファイルの定義は、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Spec)で行なっています。
 
 また、各プロファイルの定義は、HTTPリクエストの形式で行われています。<br>
 プラグインにリクエストが配送されてくる時には、Intentになっていますので、その変換方法については、[こちらのManagerとプラグインの通信について](Manager-Plugin-Communication-Format)を参照してください。
@@ -256,9 +256,9 @@ root.putFloat("level", 0.5f);
 3.4. スケルトーンコードの実行で、行った手順を再度を行いバッテリーの値が変更されていれば、修正成功です。
 
 ### <a name="section5_2">5.2. 非同期でレスポンスを返却</a>
-レスポンスは、非同期に返却することもできます。<br>
+レスポンスは、非同期に返却することもできます。
 
-関数の返り値を`false`にして、非同期に `DConnectMessageService#sendResponse(Intent)` もしくは`DConnectProfile#sendResponse(Intent)`を使用してレスポンスを返却します。<br>
+関数の返り値を`false`にして、非同期に `DConnectMessageService#sendResponse(Intent)` もしくは`DConnectProfile#sendResponse(Intent)`を使用してレスポンスを返却します。
 
 以下のサンプルでは、1秒後にレスポンスを返却します。
 
@@ -301,7 +301,7 @@ root.putFloat("level", 0.5f);
 
 処理に時間がかかり即座にレスポンスを返却できない場合には、上記のように非同期で処理を行い、最後にレスポンスを返却することができます。
 
-ただし、Device Connect Managerは、プラグインから30秒以内返答がない場合に、アプリケーションにタイムアウトエラーを返却します。<br>
+ただし、Device Connect Managerは、プラグインから30秒以内返答がない場合に、アプリケーションにタイムアウトエラーを返却します。
 
 プラグインは、出来るだけ速くレスポンスを返却するようにしてください。
 
@@ -436,7 +436,7 @@ MessageUtilsには、Device Connect で定義されているエラーを簡単�
 }
 ```
 
-DeviceConnect Codegenで生成されたプロジェクトに新たにMyEchoProfile.javaが追加されています。<br>
+DeviceConnect Codegenで生成されたプロジェクトに新たにMyEchoProfile.javaが追加されています。
 
 echo.jsonは、Swagger2.0の仕様に沿って作成しています。<br>
 Swagger2.0の仕様を確認したい場合は、[こちら](http://swagger.io/specification/)をご参照してください。
@@ -913,7 +913,7 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 FileManager#saveFile()が非同期になっていますが、これは、Android OS 6.0以降では、SDカードへのファイルアクセスにユーザ許可が必要になった為です。<br>
 
 ##### MediaStreamRecordingの実行
-MyServiceからMediaStreamRecordingを選択し、takePhotoを実行します。
+MyServiceからMediaStreamRecordingを選択し、POST /gotapi/mediaStreamRecording/takePhoto を実行します。
 
 <div>
     <a href="DevicePluginManual/DevicePluginManual200/architecture_streaming.png">
@@ -1047,7 +1047,7 @@ public class MyServer {
 
 ##### MyMediaStreamRecordingProfile.javaの実装
 
-`MyMediaStreamRecordingProfile`の写真撮影APIにおいて、Webサーバを起動して、そのURIを返却するようにします。<br>
+`MyMediaStreamRecordingProfile`の写真撮影APIにおいて、Webサーバを起動して、そのURIを返却するようにします。
 
 ```java
 package com.mydomain.myplugin.profiles;
@@ -1137,7 +1137,9 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 
 サンプルなので、MyServerの停止は、行っていません。<br>
 一度のアクセスが完了した時点で終了にするなどの処理が必要になります。<br>
+
 また、Webサーバへのアクセスに制限をかけていませんので、指定されたURIにアクセスされた場合にデータを取得されてしまいます。<br>
+他のアプリからアクセスされたくない場合には、URLパスにハッシュ値などを含めて類推できないようにする必要があります。
 
 ##### MediaStreamRecordingの実行
 ContentProviderを利用する場合と同じ操作を行うことで、リソースを取得することが確認できます。
@@ -1230,7 +1232,7 @@ public class MyCanvasProfile extends DConnectProfile {
                 String mode = (String) request.getExtras().get("mode");
 
                 if (data == null && uri == null) {
-                    MessageUtils.setInvalidRequestParameterError(response, "data is not set.");
+                    MessageUtils.setInvalidRequestParameterError(response, "data or uri is not set.");
                     return true;
                 }
 
@@ -1242,7 +1244,7 @@ public class MyCanvasProfile extends DConnectProfile {
                     intent.putExtra("uri", uri);
                 }
                 if (data != null) {
-                    intent.putExtra("data", uri);
+                    intent.putExtra("data", data);
                 }
                 getContext().startActivity(intent);
 
@@ -1419,5 +1421,5 @@ public class MyCanvasActivity extends Activity {
 ```
 
 ##### Canvasの実行
-MyServiceからCanvasを選択し、drawImageを実行します。<br>
-dataに選択されたリソースが画面に表示されれば成功になります。
+MyServiceからCanvasを選択し、POST /gotapi/canvas/drawImage を実行します。<br>
+dataで選択したリソース画像が画面に表示されれば成功になります。

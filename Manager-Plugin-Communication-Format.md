@@ -1,12 +1,12 @@
 # Managerとプラグイン間の通信について
-ここでは、Device Connect Managerとプラグインの間で行われる通信の形式について説明を行います。
+ここでは、Device Connect Managerとプラグインの間で行われる通信のフォーマットについて説明を行います。
 
 Device Connect Managerは、HTTPリクエストで受信した命令を、Intentに変換して、各プラグインに配送します。
 
-各プラグインは、受け取ったIntentからリクエスト情報を取得して、処理を行います。<br>
+各プラグインは、Device Connect Managerから送れてきたIntentからリクエスト情報を取得して、処理を行います。<br>
 そして、処理の結果をレスポンスをIntentに格納して、Device Connect Managerに返却します。
 
-Device Connect Managerは、受け取ったレスポンスをJSONに変換して、HTTPレスポンスのボディに格納してアプリに返却します。
+Device Connect Managerは、プラグインから送られてきたIntentからレスポンス情報を取得し、JSONに変換して、HTTPレスポンスのボディに格納してアプリに返却します。
 
 <div>
     <img src="img_Specification/architecture_manager_plugin.png" border="0" width="480" alt="" />
@@ -19,7 +19,8 @@ Device Connect システムのWebAPIでは、以下のようにHTTPリクエス�
 {METHOD} http://localhost:4035/{api}/{profile}/{interface}/{attribute}?{key1}={value1}&{key2}={value2}
 ```
 
-Device Connect Managerでは、これらの値を解析して、Intentに変換して、各プラグインに配送します。
+Device Connect Managerでは、HTTPリクエストを解析し、Intentに変換して、各プラグインに配送します。<br>
+ここでは、HTTPリクエストからIntentに変換する方法を解説します。
 
 ### 変換方法
 
@@ -48,7 +49,7 @@ HTTPリクエストのパスは、各セグメントを以下のようにapi、p
 |attribute|{attribute}|
 
 interface、attributeについては、省略されることがあります。<br>
-省略された時には、これらの要素はIntentには含まれません。
+省略された時には、これらの要素はIntentには含みません。
 
 #### 3. URLクエリパラメータ
 HTTPリクエストのクエリパラメータは、そのままIntentのExtraに格納します。
@@ -59,7 +60,7 @@ HTTPリクエストのクエリパラメータは、そのままIntentのExtra�
 |{key2}|{key2}|
 
 #### 4. マルチパート
-HTTPリクエストがマルチパートで画像などのデータが送られてきた場合には、大容量となるために、Broadcastで送ることができません。<br>
+HTTPリクエストがマルチパートで画像などのデータが送られてきた場合には、大容量となるために、Broadcastで送ることができません。
 
 その問題を回避するために、Device Connect Managerが一時的にファイルを保存して、Extraにキーをuriとした保存したファイルへのURLを格納してプラグインに送信します。
 
