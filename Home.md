@@ -1,8 +1,9 @@
 # はじめに
-DeviceConnect-Android は Android 上に Device Connect システムを実装したプラットフォームになります。<br>
-ここでは、Android版のデバイスプラグイン開発とアプリケーション開発を説明します。
+DeviceConnect-Android は Android 上に Device Connect システムを実装したプラットフォームになります。
 
-Device Connect システムについては、[こちら](https://github.com/DeviceConnect/DeviceConnect-Docs/wiki)を参照してください。
+ここでは、Android版のアプリケーション開発およびプラグイン開発とを説明します。
+
+Device Connect システムの詳細については、[こちら](https://github.com/DeviceConnect/DeviceConnect-Docs/wiki)を参照してください。
 
 # 目次
 1. [[Manager・プラグイン間通信フォーマット|Manager-Plugin-Communication-Format]]

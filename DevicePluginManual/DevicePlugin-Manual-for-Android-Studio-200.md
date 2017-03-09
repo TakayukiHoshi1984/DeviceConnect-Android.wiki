@@ -2,7 +2,7 @@
 本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>Device Connectプラグイン</b></font>の開発方法について説明します。
 
 DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグインのスケルトンコードなどを出力するツールになります。<br>
-詳しくは、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Experiments/DeviceConnectCodegen)をご参照ください。
+詳しくは、[こちら](https://github.com/DeviceConnect/DeviceConnect-Experiments/DeviceConnectCodegen)をご参照ください。
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
 
@@ -14,7 +14,7 @@ DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグイン�
 ### <a name="section1_1">1.1. Device Connectの構成</a>
 
 <div>
-    <img src="DevicePluginManual/DevicePluginManual200/architecture.png" border="0" width="400" alt="プラグインの内部構造" />
+    <img src="../DevicePluginManual/DevicePluginManual200/architecture.png" border="0" width="400" alt="プラグインの内部構造" />
 </div>
 
 ## <a name="section2">2. 準備</a>
@@ -26,13 +26,12 @@ DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグイン�
 * DeviceConnect Codegen
 
 Android Studioは、<a href="https://developer.android.com/studio/index.html?hl=ja">ここ</a>からインストールをしてください。<br>
-DeviceConnect Codegenは、<a href="https://github.com/TakayukiHoshi1984/DeviceConnect-Experiments/releases">ここ</a>からインストールをしてください。
-
+DeviceConnect Codegenは、[ここ](https://github.com/DeviceConnect/DeviceConnect-Experiments/releases)からインストールをしてください。
 
 DeviceConnect Codegenをインストールする以下のようディレクトリが生成されます。
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_project.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_project.png" border="0" width="180" alt="DeviceConnect Codegen" />
+    <a href="../DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_project.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_project.png" border="0" width="180" alt="DeviceConnect Codegen" />
     </a>
 </div>
 
@@ -42,7 +41,7 @@ DeviceConnect Codegenを使用して、プラグインのスケルトンコー�
 
 ### <a name="section3_1">3.1. サポートするAPIの決定</a>
 sample-profile-specsに使用したいAPIを定義したJSONファイルを配置します。<br>
-配置するJSONファイルは、<a href="http://swagger.io/specification/">Swagger2.0</a>でAPIを定義したファイルになります。<br>
+配置するJSONファイルは、[Swagger2.0](http://swagger.io/specification/)でAPIを定義したファイルになります。<br>
 
 標準で仕様を策定しているJSONファイルは、standard-profile-specsに格納してありますので、こちらからコピーして使用してください。
 
@@ -61,9 +60,10 @@ LANG="deviceConnectAndroidPlugin"
 
 ```
 # プロファイル定義ファイルのディレクトリ
-SPEC_DIR="./sample-profile-specs"
+SPEC="./sample-profile-specs/swagger.json"
 ```
-プラグインがサポートするAPIの定義ファイルを配置するディレクトリを指定します。
+プラグインがサポートするAPIの定義ファイルを指定します。<br>
+JSON形式もしくはYAML形式のファイルを指定することができます。
 
 ```
 # スケルトンコード出力先
@@ -90,15 +90,16 @@ Androidプラグインのアプリケーション名を指定します。<br>
 ### <a name="section3_3">3.3. DeviceConnect Codegenの実行</a>
 
 ```
-$ DevicePluginManual/android-plugin.sh
+$ cd samples
+$ ./android-plugin.sh
 ```
 シェルを実行することで、OUTPUT_DIR で指定したディレクトリにスケルトンコードを出力します。
 
 出力されたスケルトンコードは以下のようになります。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_output.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_output.png" border="0" width="180" alt="プロジェクト出力先" />
+    <a href="../DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_output.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectCodegen_output.png" border="0" width="180" alt="プロジェクト出力先" />
     </a>
 </div>
 
@@ -107,15 +108,15 @@ $ DevicePluginManual/android-plugin.sh
 
 Android Studioを起動し、Open an existing Android Studio projectを選択します。
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_01.png">
-        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_01.png" border="0" width="320" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/AndroidStudio_01.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/AndroidStudio_01.png" border="0" width="320" alt="Android Studio" />
     </a>
 </div>
 
 Open File or Projectのダイアログ上で、DeviceConnect Codegenから出力したディレクトリを指定します。
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_02.png">
-        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_02.png" border="0" width="240" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/AndroidStudio_02.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/AndroidStudio_02.png" border="0" width="240" alt="Android Studio" />
     </a>
 </div>
 
@@ -123,24 +124,24 @@ Open File or Projectのダイアログ上で、DeviceConnect Codegenから出力
 Android Studioのメニューからpluginを選択してEdit Configurationを選択して、プロジェクトの設定ダイアログを表示します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_03.png">
-        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_03.png" border="0" width="480" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/AndroidStudio_03.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/AndroidStudio_03.png" border="0" width="480" alt="Android Studio" />
     </a>
 </div>
 
 Launch Optionsの設定をDefault ActivityからNothingに変更して、OKを押下します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_04.png">
-        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_04.png" border="0" width="320" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/AndroidStudio_04.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/AndroidStudio_04.png" border="0" width="320" alt="Android Studio" />
     </a>
 </div>
 
 pluginからバツのマークが消えますので、Android Studioから実行ボタンを押下します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/AndroidStudio_05.png">
-        <img src="DevicePluginManual/DevicePluginManual200/AndroidStudio_05.png" border="0" width="180" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/AndroidStudio_05.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/AndroidStudio_05.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -151,16 +152,16 @@ Device Connect Managerを起動し、サービスの一覧にMyPlugin Serviceが
 
 MyPlugin Servcieを押下して、各サービスの確認画面へ遷移します。
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_01.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_01.png" border="0" width="180" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_01.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_01.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
 
 batteryを押下して、各プロファイルの確認画面へ遷移します。
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png" border="0" width="180" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_02.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -169,8 +170,8 @@ GET /gotapi/batteryを押下して、APIの実行メニューを開きます。<
 Send Requestボタンを押下して、APIを実行します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_03.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_03.png" border="0" width="180" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_03.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_03.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -190,8 +191,11 @@ MyMessageService.javaで以下のようにしてサービスを追加してい�
 
 ```java
 DConnectService service = new DConnectService("my_service_id");
-service.setName("My Service");
+// TODO サービス名の設定
+service.setName("MyPlugin Service");
+// TODO サービスの使用可能フラグのハンドリング
 service.setOnline(true);
+// TODO ネットワークタイプの指定 (例: BLE, Wi-Fi)
 service.setNetworkType(NetworkType.UNKNOWN);
 service.addProfile(new MyBatteryProfile());
 service.addProfile(new MyCanvasProfile());
@@ -199,7 +203,7 @@ service.addProfile(new MyDeviceOrientationProfile());
 getServiceProvider().addService(service);
 ```
 
-複数のサービスを管理する場合には、必要なサービス分だけ追加します。<br>
+複数のサービスを管理する場合には、必要なサービス分だけ追加します。
 
 DConnectServiceは、コンストラクタに渡すサービスIDで管理していますので、ユニークな値を指定します。<br>
 また、サービスIDが重複した場合には上書きします。<br>
@@ -218,7 +222,7 @@ DConnectService#addProfile()で追加したプロファイルが、そのサー�
 ## <a name="section5">5. プロファイルの実装</a>
 ここでは、DeviceConnect Codegenで出力したプロファイルの実装方法を説明します。
 
-標準化を行なっている各プロファイルの定義は、[こちら](https://github.com/TakayukiHoshi1984/DeviceConnect-Spec)で行なっています。
+標準化を行なっている各プロファイルの定義は、[こちら](https://github.com/DeviceConnect/DeviceConnect-Spec)で行なっています。
 
 また、各プロファイルの定義は、HTTPリクエストの形式で行われています。<br>
 プラグインにリクエストが配送されてくる時には、Intentになっていますので、その変換方法については、[こちらのManagerとプラグインの通信について](Manager-Plugin-Communication-Format)を参照してください。
@@ -332,22 +336,20 @@ MessageUtilsには、Device Connect で定義されているエラーを簡単�
 ここでは、送信したメッセージを返却するだけの簡単なプロファイルを作成します。
 
 ### <a name="section6_1">6.1. 独自プロファイルを定義</a>
-以下のecho.jsonをsample-profile-specsに追加して、DeviceConnect Codegenを実行します。
+以下のsample-profile-specs/swagger.jsonに以下の定義を追加して、DeviceConnect Codegenを実行します。
 
 ```javascript
 {
     "swagger": "2.0",
     "info": {
-        "title": "Echo Profile",
+        "title": "Device Connect API",
         "version": "2.0.0",
         "description": ""
     },
-    "consumes": [
-        "application/x-www-form-urlencoded",
-        "multipart/form-data"
-    ],
+    "consumes": [],
+    "basePath": "/gotapi",
     "paths": {
-        "/": {
+        "/echo": {
             "get": {
                 "x-type": "one-shot",
                 "summary": "Echo",
@@ -375,7 +377,10 @@ MessageUtilsには、Device Connect で定義されているエラーを簡単�
                     }
                 }
             }
-        }
+        },
+        
+        // ...省略 ...
+        
     },
     "definitions": {
         "EchoResponse": {
@@ -398,40 +403,9 @@ MessageUtilsには、Device Connect で定義されているエラーを簡単�
                 }
             ]
         },
-        "CommonResponse": {
-            "type": "object",
-            "required": [
-                "result",
-                "product",
-                "version"
-            ],
-            "properties": {
-                "result": {
-                    "type": "integer",
-                    "description": "0:正常応答<br>0以外:異常応答"
-                },
-                "product": {
-                    "type": "string",
-                    "description": ""
-                },
-                "version": {
-                    "type": "string",
-                    "description": ""
-                },
-                "errorCode": {
-                    "type": "string",
-                    "description": ""
-                },
-                "errorMessage": {
-                    "type": "string",
-                    "description": ""
-                },
-                "hmac": {
-                    "type": "string",
-                    "description": ""
-                }
-            }
-        }
+        
+        // ...省略 ...
+        
     }
 }
 ```
@@ -443,7 +417,7 @@ Swagger2.0の仕様を確認したい場合は、[こちら](http://swagger.io/s
 
 ### <a name="section6_2">6.2. 独自プロファイルを実装</a>
 
-##### サンプル
+##### MyEchoProfile.java
 
 ```java
 package com.mydomain.myplugin.profiles;
@@ -496,18 +470,18 @@ root.putString("message", "test");
 root.putString("message", message);
 ```
 
-プラグインを実行し、インストールを行います。<br>
+上記の修正を行ったらプラグインをビルドし、インストールを行います。<br>
 
 ### <a name="section6_3">6.3. 独自プロファイルの確認</a>
 Device Connect Managerを起動して、MyPlugin Serviceを開きます。<br>
 echoプロファイルが追加されていますので、echoのアイコンを押下して、プロファイル確認画面を開きます。<br>
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_04.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_04.png" border="0" width="180" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_04.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_04.png" border="0" width="180" alt="Android Studio" />
     </a>    
-    <a href="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_05.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_05.png" border="0" width="180" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_05.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_05.png" border="0" width="180" alt="Android Studio" />
     </a>
 </div>
 
@@ -516,13 +490,37 @@ messageに入力した文字列がレスポンスのJSONに返却されている
 ## <a name="section7">7. 設定画面の実装</a>
 プラグインの設定画面は、`MySystemProfile.java`で実装している`getSettingPageActivity()`で返却しているActivityを表示します。<br>
 
-スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。
+スケルトンコードでは、`MySettingActivity.java`を設定画面として表示します。<br>
 このActivity上で、周辺機器との接続や切断の管理を実装します。
 
 設定画面が不要な場合には、`getSettingPageActivity()`で`null`を返却します。
 
+##### MySystemProfile.java
+
+```java
+package com.mydomain.myplugin.profiles;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+
+import com.mydomain.myplugin.MySettingActivity;
+import org.deviceconnect.android.profile.SystemProfile;
+
+
+public class MySystemProfile extends SystemProfile {
+    @Override
+    protected Class<? extends Activity> getSettingPageActivity(final Intent request, final Bundle param) {
+        // TODO 設定画面が不要な場合、null を返却してください.
+        return MySettingActivity.class;
+    }
+}
+```
+
 ### 設定画面からMyMessageServiceを呼び出す
 設定画面から`MyMessageService`を呼び出して、情報を共有する場合には、以下のようにして`MyMessageService`をバインドします。
+
+##### MySettingActivity.java
 
 ```java
 package com.mydomain.myplugin;
@@ -600,8 +598,8 @@ public class MySettingActivity extends Activity {
 
 イベントを発生させるためには、以下のようなシーケスになるように実装する必要があります。
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/sequence_event.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_event.png" border="0" width="480" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/sequence_event.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/sequence_event.png" border="0" width="480" alt="Android Studio" />
     </a>    
 </div>
 
@@ -768,8 +766,8 @@ ContentProviderを利用するにあたり、Device Connect SDKでは、`FileMan
 この以下のサンプルでは、このFileManagerを使用してアプリケーションにリソースを渡します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png" border="0" width="460" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/sequence_resource_content_provider.png" border="0" width="460" alt="Android Studio" />
     </a>
 </div>
 
@@ -916,8 +914,8 @@ FileManager#saveFile()が非同期になっていますが、これは、Android
 MyServiceからMediaStreamRecordingを選択し、POST /gotapi/mediaStreamRecording/takePhoto を実行します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/architecture_streaming.png">
-        <img src="DevicePluginManual/DevicePluginManual200/DeviceConnectManager_06.png" border="0" width="240" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/architecture_streaming.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/DeviceConnectManager_06.png" border="0" width="240" alt="Android Studio" />
     </a>
 </div>
 
@@ -929,8 +927,8 @@ Webサーバを利用して、リソースをプラグインからアプリケ�
 レスポンスにURIを返却して、アプリから直接プラグインが立ち上げたWebサーバにアクセスして、自由なデータのやり取りを行います。<br>
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png" border="0" width="460" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/sequence_resource_streaming.png" border="0" width="460" alt="Android Studio" />
     </a>
 </div>
 
@@ -942,9 +940,7 @@ Webサーバを利用して、リソースをプラグインからアプリケ�
 <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
-##### MyServer.javaの実装 
-以下のようにWebサーバを用意します。<br>
-このWebサーバは、assetsの中にある画像データを返却するだけの簡単な作りになっています。
+##### MyServer.java
 
 ```java
 package com.mydomain.myplugin;
@@ -1045,9 +1041,10 @@ public class MyServer {
 }
 ```
 
-##### MyMediaStreamRecordingProfile.javaの実装
+上記のようにWebサーバを用意します。<br>
+このWebサーバは、assetsの中にある画像データを返却するだけの簡単な作りになっています。
 
-`MyMediaStreamRecordingProfile`の写真撮影APIにおいて、Webサーバを起動して、そのURIを返却するようにします。
+##### MyMediaStreamRecordingProfile.java
 
 ```java
 package com.mydomain.myplugin.profiles;
@@ -1135,6 +1132,8 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 }
 ```
 
+`MyMediaStreamRecordingProfile`の写真撮影APIにおいて、Webサーバを起動して、そのURIを返却するようにします。
+
 サンプルなので、MyServerの停止は、行っていません。<br>
 一度のアクセスが完了した時点で終了にするなどの処理が必要になります。<br>
 
@@ -1152,8 +1151,8 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
 プラグインはContentProvider経由でリソースを取得します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_multipart.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_multipart.png" border="0" width="480" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/sequence_resource_multipart.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/sequence_resource_multipart.png" border="0" width="480" alt="Android Studio" />
     </a>
 </div>
 
@@ -1166,8 +1165,8 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
 アプリケーションからURIが送信されたきた場合には、プラグインはWebサーバ経由でリソースを取得します。
 
 <div>
-    <a href="DevicePluginManual/DevicePluginManual200/sequence_resource_web_server.png">
-        <img src="DevicePluginManual/DevicePluginManual200/sequence_resource_web_server.png" border="0" width="480" alt="Android Studio" />
+    <a href="../DevicePluginManual/DevicePluginManual200/sequence_resource_web_server.png">
+        <img src="../DevicePluginManual/DevicePluginManual200/sequence_resource_web_server.png" border="0" width="480" alt="Android Studio" />
     </a>
 </div>
 
@@ -1193,9 +1192,7 @@ Webサーバ経由の場合には、通信が発生しますので、パーミ�
 <activity android:name=".MyCanvasActivity"/>
 ```
 
-##### MyCanvasProfile.javaの実装
-MyCanvasProfileを実装します。<br>
-送られてきたURIなどの情報をIntentに格納し、MyCanvasActivityを起動します。<br>
+##### MyCanvasProfile.java
 
 ```java
 package com.mydomain.myplugin.profiles;
@@ -1279,8 +1276,11 @@ public class MyCanvasProfile extends DConnectProfile {
 }
 ```
 
-##### MyCanvasActivity.javaの実装
-送られてきたIntentからURIを取得して、リソースを表示します。<br>
+MyCanvasProfileを実装します。<br>
+送られてきたURIなどの情報をIntentに格納し、MyCanvasActivityを起動します。
+
+
+##### MyCanvasActivity.java
 
 ```java
 package com.mydomain.myplugin;
@@ -1419,6 +1419,9 @@ public class MyCanvasActivity extends Activity {
     }
 }
 ```
+
+送られてきたIntentからURIを取得して、リソースを表示します。<br>
+
 
 ##### Canvasの実行
 MyServiceからCanvasを選択し、POST /gotapi/canvas/drawImage を実行します。<br>
