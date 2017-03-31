@@ -5,6 +5,9 @@ DeviceConnect-Android は Android 上に Device Connect システムを実装し
 
 Device Connect システムの詳細については、[こちら](https://github.com/DeviceConnect/DeviceConnect-Docs/wiki)を参照してください。
 
+# APIリファレンス
+Device Connect API のリファレンスは、[DeviceConnect-Spec](https://github.com/DeviceConnect/DeviceConnect-Spec/) に移動しました。<br>
+
 # 目次
 1. [[Manager・プラグイン間通信フォーマット|Manager-Plugin-Communication-Format]]
 1. [[開発マニュアル|Development Manual]]
