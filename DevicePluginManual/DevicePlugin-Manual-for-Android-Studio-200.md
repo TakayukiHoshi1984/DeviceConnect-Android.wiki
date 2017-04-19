@@ -2,7 +2,7 @@
 本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>Device Connectプラグイン</b></font>の開発方法について説明します。
 
 DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグインのスケルトンコードなどを出力するツールになります。<br>
-詳しくは、[こちら](https://github.com/DeviceConnect/DeviceConnect-Experiments/DeviceConnectCodegen)をご参照ください。
+詳しくは、[こちら](https://github.com/DeviceConnect/DeviceConnect-Experiments/tree/master/DeviceConnectCodegen)をご参照ください。
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
 
