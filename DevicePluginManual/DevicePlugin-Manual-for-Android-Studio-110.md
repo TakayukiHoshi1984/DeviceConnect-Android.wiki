@@ -1,15 +1,19 @@
 ## 目次
 * [1\. はじめに](#section1)
- * [1\.1\. サンプル](#section1_1)
- * [1\.2\. デバイスプラグインの内部構成](#section1_2)
+  * [1\.1\. サンプル](#section1_1)
+  * [1\.2\. デバイスプラグインの内部構成](#section1_2)
 * [2\. 準備](#section2)
- * [2\.1\. 開発環境](#section2_1)
- * [2\.2\. サポートするAPIの決定](#section2_2)
+  * [2\.1\. 開発環境](#section2_1)
+  * [2\.2\. サポートするAPIの決定](#section2_2)
 * [3\. 実装](#section3)
- * [3\.1\. APIリクエスト受信部](#section3_1)
- * [3\.2\. サービス](#section3_2)
- * [3\.3\. プロファイル](#section3_3)
- * [3\.4\. API](#section3_4)
+  * [3\.1\. APIリクエスト受信部](#section3_1)
+  * [3\.2\. サービス](#section3_2)
+  * [3\.3\. プロファイル](#section3_3)
+  * [3\.4\. API](#section3_4)
+* [4\. SDK1.0.0からのマイグレーション](#section4)
+  * [4\.1\. Device Connect APIを実装する箇所](#section4_1)
+  * [4\.2\. サポートするプロファイルおよびAPIの設定](#section4_2)
+  * [4\.3\. サービス管理](#section4_3)
 
 ## <a name="section1">1\. はじめに</a>
 
@@ -93,3 +97,120 @@ APIのパスが /gotapi/\<profile\>/\<interface\>/\<attribute\> となる場合�
 APIのパスが /gotapi/\<profile\>/\<attribute\> となる場合は、DConnectApi#getAttribute()だけをオーバーライドし、返り値として\<attribute\>を返すように実装してください。
 
 APIのパスが /gotapi/\<profile\> となる場合は、上記のオーバーライドは不要です。
+
+本ページでは、プラグインSDK 1.1.0に移行するにあたって、プラグインのコーディングの仕方が具体的にどのように変わるかを説明します。
+
+## <a name="section4">4\. SDK1.0.0からのマイグレーション</a>
+
+### <a name="section4_1">4\.1\. Device Connect APIを実装する箇所</a>
+特定のサービスがどのAPIをサポートしているかどうかを管理できるように、プラグインSDKからDConnectApiクラスを新たに提供します。
+
+それに伴い、APIのコーディングは、DConnectProfileクラスのメソッドではなく、DConnectApiクラスのメソッドで行っていただくようになります。
+
+#### 旧SDK
+```
+public class OldBatteryProfile extends BatteryProfile {
+
+    @Override
+    protected boolean onGetAll(final Intent request, final Intent response, final String serviceId) {
+        // ここにバッテリー取得処理
+        return false;
+    }
+}
+```
+
+#### 新SDK
+```
+public class NewBatteryProfile extends BatteryProfile {
+
+   private final DConnectApi mGetAllApi = new GetApi() {
+        @Override
+        public boolean onRequest(final Intent request, final Intent response) {
+            // ここにバッテリー取得処理
+            return false;
+        }
+    };
+    
+    public ThetaBatteryProfile(final ThetaDeviceClient client) {
+        addApi(mGetAllApi); // サポートするAPIを追加
+    }
+}
+```
+
+注：上記ではNewBatteryProfileクラスの内部クラスとしてDConnectApiクラスを実装していますが、あくまでもサンプルです。NewBatteryProfileクラスの外でDConnectApiを実装することもできます。
+
+
+### <a name="section4_2">4\.2\. サポートするプロファイルおよびAPIの設定</a>
+DConnectProfileは、プラグインの本体ではなく、特定のサービスに対して設定するようになります。
+そうすることで、Service Informationに余計なAPIの情報が入ってしまう問題を解消します。
+
+#### 旧SDK
+```
+public class MyPluginService extends DConnectMessageService {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        addProfile(new MyBatteryProfile());
+        addProfile(new MyCanvasProfile());
+        addProfile(new MyVibrationProfile());
+    }
+}
+```
+上記のように、いままではプラグイン本体に追加されていたプロファイル一覧をもとにService Informationを作成していました。
+よって、たとえば、あるデバイスはVibrationをサポートしなくても、プラグイン全体としてサポートしていれば、そのサービスのService InformationにはVibrationが含まれてしまっていました。
+
+#### 新SDK
+今後は、DConnectServiceのインスタンスごとにプロファイルを追加します。
+よって、そのサービスにとって必要なプロファイルだけを追加できます。
+
+```
+DConnectService sampleService = new DConnectService("service_id");
+sampleService.addProfile(new MyBatteryProfile());
+sampleService.addProfile(new MyCanvasProfile());
+// Vibrationはサポートしないので、追加しない。
+```
+
+### <a name="section4_3">4\.3\. サービス管理</a>
+Service DiscoveryのレスポンスはSDKで自動化するようになります。
+ただし、デバイスのライフサイクルに合わせて、DConnectServiceを管理していただく必要があります。
+
+#### 旧SDK
+（旧SDKにはDConnectServiceクラスは無し）
+
+#### 新SDK
+まず、新しいデバイスが見つかったら、DConnectServiceを生成して、DConnectServiceProviderへ登録します。
+DConnectServiceProviderはプラグイン本体から取得できます。
+
+```
+public void onFound(final MyDevice device) {
+	DConnectService service = getServiceProvider().getService(device.getId());
+    if (service == null) {
+        service = new MyService(device);
+        getServiceProvider().addService(service);
+    }
+}
+```
+
+その後、デバイスとの接続が完了したら、onlineフラグをtrueに変更します。
+
+```
+public void onConnected(final MyDevice device) {
+	DConnectService service = getServiceProvider().getService(device.getId());
+    if (service != null) {
+        service.setOnline(true);
+    }
+}
+```
+
+その後、デバイスとの接続が切断されたら、onlineフラグをfalseに変更します。
+
+```
+public void onDisconnected(final MyDevice device) {
+	DConnectService service = getServiceProvider().getService(device.getId());
+    if (service != null) {
+        service.setOnline(false);
+    }
+}
+```
