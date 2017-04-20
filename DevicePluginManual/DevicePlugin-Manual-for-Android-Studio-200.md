@@ -40,7 +40,7 @@ DeviceConnect Codegenを使用して、プラグインのスケルトンコー�
 ここでは、DeviceConnect Codegenの簡単な使い方を説明します。
 
 ### <a name="section3_1">3.1. サポートするAPIの決定</a>
-sample-profile-specsフォルダに使用したいAPIを定義したJSONファイルを配置します。<br>
+sample-profile-specsフォルダに、プラグインで使用したいAPIを定義したJSONファイルを配置します。<br>
 配置するJSONファイルは、[Swagger2.0](http://swagger.io/specification/)でAPIを定義したファイルになります。<br>
 
 標準で仕様を策定しているJSONファイルは、standard-profile-specsに格納してありますので、こちらからコピーして使用してください。
