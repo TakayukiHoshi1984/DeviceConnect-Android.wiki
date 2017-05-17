@@ -1442,12 +1442,3 @@ public class MyCanvasActivity extends Activity {
 ##### Canvasの実行
 MyServiceからCanvasを選択し、POST /gotapi/canvas/drawImage を実行します。<br>
 dataで選択したリソース画像が画面に表示されれば成功になります。
-
-## <a name="section11">11. プラグインSDKのアップデート</a>
-プラグインSDKをアップデートする場合は、plugin/buidle.gradle に記載されている下記のバージョン名を変更してください。
-
-```
-dependencies {
-    compile 'org.deviceconnect:dconnect-device-plugin-sdk:<使用するSDKのバージョン名>
-}
-```
