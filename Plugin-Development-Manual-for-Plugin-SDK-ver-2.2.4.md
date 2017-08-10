@@ -30,11 +30,72 @@ repositories {
 }
 
 dependencies {
-    compile 'org.deviceconnect:dconnect-device-plugin-sdk:2.x.x
+    compile 'org.deviceconnect:dconnect-device-plugin-sdk:2.2.4
 }
 ```
 
-DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.x.x` の部分を手動で変更し、Gradle Syncを実行してください。
+DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.2.4` の部分を手動で変更し、Gradle Syncを実行してください。
+
+### <a name="section1_3">1.3. マネージャとの連携タイプ</a>
+
+プラグインSDK ver. 2.2.3 まで、プラグインはインテントの「Broadcast」によってマネージャと通信していました。
+ver. 2.2.4 からは、 「Binder」経由での通信も可能となります。
+
+Binderによって連携するように変更すると、下記のメリットがあります。
+- Android O以降、
+- マネージャ側の設定画面でプラグインをOFFにしたときに、即座にプラグイン本体が破棄されるようになります。
+　これによって、Android端末のリソースを節約できます。
+- プラグインが異常終了した場合、 Binderの切断によって即座にマネージャが異常終了を検知できます。
+
+以下、連携タイプの設定方法を説明します。
+接続タイプの設定は、プラグインのAndroidManifest.xmlで行います。
+
+#### <a name="section1_3_1">1.3.1. Binderで連携する場合の設定</a>
+マネージャからプラグインに対してのメッセージをBinder経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
+```
+<service
+    android:name="com.mycompany.myplugin.MyMessageService"
+    android:exported="true">
+    <meta-data
+        android:name="org.deviceconnect.android.deviceplugin"
+        android:resource="@xml/com_mycompany_myplugin"/>
+</service>
+```
+ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
+
+上記のように、 プラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、MyMessageServiceクラスがプラグイン本体であるとマネージャによって認識されるようになります。
+
+また、マネージャからプラグイン本体をバインドできるようにするために、`exported` 属性を `true` にする必要があります。
+
+#### <a name="section1_3_2">1.3.2. Broadcastで連携する場合の設定</a>
+マネージャからプラグインに対してのメッセージをBroadcast経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
+```
+<receiver android:name="com.mycompany.myplugin.MyMessageServiceProvider">
+    <meta-data
+        android:name="org.deviceconnect.android.deviceplugin"
+        android:resource="@xml/com_mycompany_myplugin"/>
+
+    <intent-filter>
+        <action android:name="org.deviceconnect.action.GET"/>
+        <action android:name="org.deviceconnect.action.PUT"/>
+        <action android:name="org.deviceconnect.action.POST"/>
+        <action android:name="org.deviceconnect.action.DELETE"/>
+
+        <!-- uninstall notification -->
+        <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED"/>
+        <data android:scheme="package"/>
+    </intent-filter>
+</receiver>
+
+<service
+    android:name="com.mycompany.myplugin.MyMessageService"
+    android:exported="false" />
+```
+
+ここでも MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
+また、MyMessageServiceProviderというクラスでBroadcast Intentを受信することを前提にしています。
+
+MyMessageServiceクラスの`export`属性は`false`に設定してください。
 
 ## <a name="section2">2. 準備</a>
 ここでは、プラグインを開発するために必要な準備を説明します。
