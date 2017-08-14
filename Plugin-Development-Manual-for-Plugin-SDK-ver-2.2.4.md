@@ -97,6 +97,34 @@ Binderによって連携するように変更すると、下記のメリット�
 
 MyMessageServiceクラスの`export`属性は`false`に設定してください。
 
+#### <a name="section1_3_2">1.3.3. オンメモリ上で連携する場合の設定</a>
+現在のマネージャにはHostデバイスプラグインが同梱されていますが、マネージャのソースコードを改変することで、さらに別のプラグインを同梱することができます。
+
+その際、同梱したプラグインの本体について、下記のようにBinderの場合と同じ宣言を行うことで、マネージャとプラグインはオンメモリ上で通信を行うようになります。
+
+```
+<service
+    android:name="com.mycompany.myplugin.IncludedMessageService"
+    android:exported="true">
+    <meta-data
+        android:name="org.deviceconnect.android.deviceplugin"
+        android:resource="@xml/com_mycompany_myplugin"/>
+</service>
+```
+
+ただし、 下記のように同梱したプラグインをマネージャとは別のプロセス上で動作させるように設定した場合は、マネージャとプラグインはメモリ空間を共有しないため、1.3.1節と同じ扱いになります。
+
+```
+<service
+    android:name="com.mycompany.myplugin.IncludedMessageService"
+    android:exported="true"
+    android:process=":another_process">
+    <meta-data
+        android:name="org.deviceconnect.android.deviceplugin"
+        android:resource="@xml/com_mycompany_myplugin"/>
+</service>
+```
+
 ## <a name="section2">2. 準備</a>
 ここでは、プラグインを開発するために必要な準備を説明します。
 
