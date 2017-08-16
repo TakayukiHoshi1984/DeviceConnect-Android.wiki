@@ -13,8 +13,6 @@ DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグイン�
 * Android Studio
 * Swagger
 
-なお、特に断らない限りは、「Manager」は「Device Connect Manager」を指します。
-
 ### <a name="section1_1">1.1. Device Connectの構成</a>
 
 <div>
@@ -38,9 +36,9 @@ dependencies {
 
 DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.2.4` の部分を手動で変更し、Gradle Syncを実行してください。
 
-### <a name="section1_3">1.3. Managerとの連携タイプ</a>
+### <a name="section1_3">1.3. Device Connect Managerとの連携タイプ</a>
 
-プラグインSDK ver. 2.2.3 まで、プラグインはIntentを「Broadcast」することによってManagerと通信していました。
+プラグインSDK ver. 2.2.3 まで、プラグインはIntentを「Broadcast」することによってDevice Connect Managerと通信していました。
 ver. 2.2.4 からは、 「Binder」経由での通信も可能となります。
 
 Binderによって連携するように変更すると、下記のメリットがあります。
