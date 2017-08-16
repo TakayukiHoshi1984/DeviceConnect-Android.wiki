@@ -13,6 +13,8 @@ DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグイン�
 * Android Studio
 * Swagger
 
+なお、特に断らない限りは、「Manager」は「Device Connect Manager」を指します。
+
 ### <a name="section1_1">1.1. Device Connectの構成</a>
 
 <div>
@@ -36,22 +38,22 @@ dependencies {
 
 DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.2.4` の部分を手動で変更し、Gradle Syncを実行してください。
 
-### <a name="section1_3">1.3. マネージャとの連携タイプ</a>
+### <a name="section1_3">1.3. Managerとの連携タイプ</a>
 
-プラグインSDK ver. 2.2.3 まで、プラグインはインテントの「Broadcast」によってマネージャと通信していました。
+プラグインSDK ver. 2.2.3 まで、プラグインはIntentを「Broadcast」することによってManagerと通信していました。
 ver. 2.2.4 からは、 「Binder」経由での通信も可能となります。
 
 Binderによって連携するように変更すると、下記のメリットがあります。
-- マネージャ側の設定画面でプラグインをOFFにしたときに、即座にプラグイン本体が破棄されるようになります。
+- Device Connect Manager側の設定画面でプラグインをOFFにしたときに、即座にプラグイン本体が破棄されるようになります。
 　これによって、Android端末のリソースを節約できます。
-- プラグインが異常終了した場合、 Binderの切断によって即座にマネージャが異常終了を検知できます。
-- [Android O以降] フォアグラウンドで動作するマネージャとバインドすることで、OSから強制終了させられることを回避します。
+- プラグインが異常終了した場合、 Binderの切断によって即座にDevice Connect Managerが異常終了を検知できます。
+- [Android O以降] フォアグラウンドで動作するDevice Connect Managerとバインドすることで、OSから強制終了させられることを回避します。
 
 以下、連携タイプの設定方法を説明します。
 接続タイプの設定は、プラグインのAndroidManifest.xmlで行います。
 
 #### <a name="section1_3_1">1.3.1. Binderで連携する場合の設定</a>
-マネージャからプラグインに対してのメッセージをBinder経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
+Device Connect Managerからプラグインに対してのメッセージをBinder経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
 ```
 <service
     android:name="com.mycompany.myplugin.MyMessageService"
@@ -63,12 +65,12 @@ Binderによって連携するように変更すると、下記のメリット�
 ```
 ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
 
-上記のように、 プラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、MyMessageServiceクラスがプラグイン本体であるとマネージャによって認識されるようになります。
+上記のように、 プラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、「MyMessageServiceクラスがプラグイン本体である」とDevice Connect Managerによって認識されるようになります。
 
-また、マネージャからプラグイン本体をバインドできるようにするために、`exported` 属性を `true` にする必要があります。
+また、Device Connect Managerからプラグイン本体をバインドできるようにするために、`exported` 属性を `true` にする必要があります。
 
 #### <a name="section1_3_2">1.3.2. Broadcastで連携する場合の設定</a>
-マネージャからプラグインに対してのメッセージをBroadcast経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
+プラグインに対してのメッセージをBroadcast経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
 ```
 <receiver android:name="com.mycompany.myplugin.MyMessageServiceProvider">
     <meta-data
@@ -98,9 +100,9 @@ Binderによって連携するように変更すると、下記のメリット�
 MyMessageServiceクラスの`export`属性は`false`に設定してください。
 
 #### <a name="section1_3_2">1.3.3. オンメモリ上で連携する場合の設定</a>
-現在のマネージャにはHostデバイスプラグインが同梱されていますが、マネージャのソースコードを改変することで、さらに別のプラグインを同梱することができます。
+現在のDevice Connect ManagerにはHostプラグインが同梱されていますが、Device Connect Managerのソースコードを改変することで、さらに別のプラグインを同梱することができます。
 
-その際、同梱したプラグインの本体について、下記のようにBinderの場合と同じ宣言を行うことで、マネージャとプラグインはオンメモリ上で通信を行うようになります。
+その際、同梱したプラグインの本体について、下記のようにBinderの場合と同じ宣言を行うことで、Device Connect Managerとプラグインはオンメモリ上で通信を行うようになります。
 
 ```
 <service
@@ -112,7 +114,7 @@ MyMessageServiceクラスの`export`属性は`false`に設定してください�
 </service>
 ```
 
-ただし、 下記のように同梱したプラグインをマネージャとは別のプロセス上で動作させるように設定した場合は、マネージャとプラグインはメモリ空間を共有しないため、1.3.1節と同じ扱いになります。
+ただし、 下記のように同梱したプラグインをDevice Connect Managerとは別のプロセス上で動作させるように設定した場合は、Device Connect Managerとプラグインはメモリ空間を共有しないため、1.3.1節と同じ扱いになります。
 
 ```
 <service
@@ -255,7 +257,7 @@ pluginからバツのマークが消えますので、Android Studioから実行
 これで、Android端末にプラグインがインストールされます。
 
 ### <a name="section3_5">3.5. スケルトーンコードの確認</a>
-Device Connect Managerを起動し、サービスの一覧にMyPlugin Serviceが表示されていれば、インストールに成功しています。
+Managerを起動し、サービスの一覧にMyPlugin Serviceが表示されていれば、インストールに成功しています。
 
 MyPlugin Servcieを押下して、各サービスの確認画面へ遷移します。
 <div>
@@ -412,7 +414,7 @@ root.putFloat("level", 0.5f);
 
 処理に時間がかかり即座にレスポンスを返却できない場合には、上記のように非同期で処理を行い、最後にレスポンスを返却することができます。
 
-ただし、Device Connect Managerは、プラグインから30秒以内返答がない場合に、アプリケーションにタイムアウトエラーを返却します。
+ただし、Managerは、プラグインから30秒以内返答がない場合に、アプリケーションにタイムアウトエラーを返却します。
 
 プラグインは、出来るだけ速くレスポンスを返却するようにしてください。
 
@@ -580,7 +582,7 @@ root.putString("message", message);
 上記の修正を行ったらプラグインをビルドし、インストールを行います。<br>
 
 ### <a name="section6_3">6.3. 独自プロファイルの確認</a>
-Device Connect Managerを起動して、MyPlugin Serviceを開きます。<br>
+Managerを起動して、MyPlugin Serviceを開きます。<br>
 echoプロファイルが追加されていますので、echoのアイコンを押下して、プロファイル確認画面を開きます。<br>
 
 <div>
@@ -820,7 +822,7 @@ public class MySettingActivity extends Activity {
 
 その為に、アプリケーションからの停止要求以外にもイベントを解除するタイミングを用意しています。
 
-* `MyMessageService#onManagerTerminated` : Device Connect Managerがアンインストールされたことを通知します。
+* `MyMessageService#onManagerTerminated` : Managerがアンインストールされたことを通知します。
 * `MyMessageService#onManagerEventTransmitDisconnected` : WebSocketの接続が切断されたことを通知します。
 * `MyMessageService#onDevicePluginReset` : プラグインのリセット要求を通知します。
 
@@ -1254,7 +1256,7 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
 プラグインがアプリケーションからリソースを取得する場合に、いくつかの手段があります。
 
 ### 10.1. ContentProvider経由でリソースを取得
-アプリケーションからマルチパートでデータが送信されてきた場合には、Device Connect Managerがファイルに保存して、プラグインにURIを送信します。<br>
+アプリケーションからマルチパートでデータが送信されてきた場合には、Managerがファイルに保存して、プラグインにURIを送信します。<br>
 プラグインはContentProvider経由でリソースを取得します。
 
 <div>
@@ -1263,7 +1265,7 @@ ContentProviderを利用する場合と同じ操作を行うことで、リソ�
     </a>
 </div>
 
-ただし、Device Connect Managerは、送られてきたリソースをいつまでも保存してはいません。<br>
+ただし、Managerは、送られてきたリソースをいつまでも保存してはいません。<br>
 アクセスが完了してから一定時間経過して時点でリソースを削除します。<br>
 
 後でリソースを使用する場合には、一度プラグイン内にリソースを保存するなどして対応する必要があります。
