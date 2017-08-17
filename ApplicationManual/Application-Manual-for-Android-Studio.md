@@ -36,17 +36,16 @@ Device Connectで、使用出来るProfileを以下に示します。
 
 |Profile名|説明|
 |:---|:---|
-|System API|Device Connect本体の情報や、プラグインの情報、プラグインの設定画面の起動などを行います。|
-|Battery Status API|バッテリーの状態を保持します|
-|Proximity API|デバイスと物体との近接状態を取得します。|
-|Media Player API|メディアの再生(音声, 音楽, 動画)を行います。|
-|Service Discovery API|デバイスの対応Profile一覧を取得します。|
-|Vibration API|デバイスをバイブレートする命令を送ります。|
-|Notification API|デバイスに通知(Notification)を行います。|
-|Setting API|デバイスの設定(音量, 画面輝度, 画面スリープ時間等)を行います。|
-|DeviceOrientation API|デバイスの加速度等を取得します。|
-|File API|デバイスとFileの送信、受信等を行います。|
-|File Descriptor API|デバイスにFileの生成、書き込み/読み込み等を行います。|
+|System|Device Connect本体の情報や、プラグインの情報、プラグインの設定画面の起動などを行います。|
+|Battery|バッテリーの状態を保持します|
+|Proximity|デバイスと物体との近接状態を取得します。|
+|Media Player|メディアの再生(音声, 音楽, 動画)を行います。|
+|Service Discovery|デバイスの対応Profile一覧を取得します。|
+|Vibration|デバイスをバイブレートする命令を送ります。|
+|Notification|デバイスに通知(Notification)を行います。|
+|Setting|デバイスの設定(音量, 画面輝度, 画面スリープ時間等)を行います。|
+|DeviceOrientation|デバイスの加速度等を取得します。|
+|File|デバイスとFileの送信、受信等を行います。|
 |MediaStream Recording API|メディアの録音(音声,音楽,動画)を行います。|
 |Phone API|デバイスに電話発信の命令を送ります。|
 
