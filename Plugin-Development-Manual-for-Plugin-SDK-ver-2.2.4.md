@@ -37,7 +37,6 @@ dependencies {
 DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.2.4` の部分を手動で変更し、Gradle Syncを実行してください。
 
 ### <a name="section1_3">1.3. Device Connect Managerとの連携タイプ</a>
-
 プラグインSDK ver. 2.2.3 まで、プラグインはIntentを「Broadcast」することによってDevice Connect Managerと通信していました。
 ver. 2.2.4 からは、 「Binder」経由での通信も可能となります。
 
@@ -50,25 +49,8 @@ Binderによって連携するように変更すると、下記のメリット�
 以下、連携タイプの設定方法を説明します。
 接続タイプの設定は、プラグインのAndroidManifest.xmlで行います。
 
-#### <a name="section1_3_1">1.3.1. Binderで連携する場合の設定</a>
-Device Connect Managerからプラグインに対してのメッセージをBinder経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
-```
-<service
-    android:name="com.mycompany.myplugin.MyMessageService"
-    android:exported="true">
-    <meta-data
-        android:name="org.deviceconnect.android.deviceplugin"
-        android:resource="@xml/com_mycompany_myplugin"/>
-</service>
-```
-ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
-
-上記のように、 プラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、「MyMessageServiceクラスがプラグイン本体である」とDevice Connect Managerによって認識されるようになります。
-
-また、Device Connect Managerからプラグイン本体をバインドできるようにするために、`exported` 属性を `true` にする必要があります。
-
-#### <a name="section1_3_2">1.3.2. Broadcastで連携する場合の設定</a>
-プラグインに対してのメッセージをBroadcast経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
+#### <a name="section1_3_2">1.3.1. Broadcastで連携する場合の設定</a>
+従来通り、プラグインに対してのメッセージをBroadcast経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
 ```
 <receiver android:name="com.mycompany.myplugin.MyMessageServiceProvider">
     <meta-data
@@ -97,33 +79,22 @@ Device Connect Managerからプラグインに対してのメッセージをBind
 
 MyMessageServiceクラスの`export`属性は`false`に設定してください。
 
-#### <a name="section1_3_2">1.3.3. オンメモリ上で連携する場合の設定</a>
-現在のDevice Connect ManagerにはHostプラグインが同梱されていますが、Device Connect Managerのソースコードを改変することで、さらに別のプラグインを同梱することができます。
-
-その際、同梱したプラグインの本体について、下記のようにBinderの場合と同じ宣言を行うことで、Device Connect Managerとプラグインはオンメモリ上で通信を行うようになります。
-
+#### <a name="section1_3_1">1.3.2. Binderで連携する場合の設定</a>
+Device Connect Managerからプラグインに対してのメッセージをBinder経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
 ```
 <service
-    android:name="com.mycompany.myplugin.IncludedMessageService"
+    android:name="com.mycompany.myplugin.MyMessageService"
     android:exported="true">
     <meta-data
         android:name="org.deviceconnect.android.deviceplugin"
         android:resource="@xml/com_mycompany_myplugin"/>
 </service>
 ```
+ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
 
-ただし、 下記のように同梱したプラグインをDevice Connect Managerとは別のプロセス上で動作させるように設定した場合は、Device Connect Managerとプラグインはメモリ空間を共有しないため、1.3.1節と同じ扱いになります。
+上記のように、 プラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、「MyMessageServiceクラスがプラグイン本体である」とDevice Connect Managerによって認識されるようになります。
 
-```
-<service
-    android:name="com.mycompany.myplugin.IncludedMessageService"
-    android:exported="true"
-    android:process=":another_process">
-    <meta-data
-        android:name="org.deviceconnect.android.deviceplugin"
-        android:resource="@xml/com_mycompany_myplugin"/>
-</service>
-```
+また、Device Connect Managerからプラグイン本体をバインドできるようにするために、`exported` 属性を `true` にする必要があります。
 
 ## <a name="section2">2. 準備</a>
 ここでは、プラグインを開発するために必要な準備を説明します。
