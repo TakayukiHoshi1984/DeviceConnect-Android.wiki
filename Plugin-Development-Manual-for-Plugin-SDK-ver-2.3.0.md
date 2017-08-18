@@ -52,7 +52,7 @@ Android上では、Device Connect Managerとプラグインは Intent オブジ�
 <tr>
 <td>Binder</td>
 <td>
-Device Connect Managerがプラグインに対して<a href="https://developer.android.com/guide/components/bound-services.html">バインド</a>し、プラグインSDKの提供するAIDLを通じて、Intentを送受信します。<br>
+Device Connect Managerがプラグインに対して<a href="https://developer.android.com/guide/components/bound-services.html">バインド</a>し、プラグインSDKの定義するインターフェースを通じて、Intentを送受信します。<br>
 <br>
 Binderによる連携には、下記のメリットがあります。<br>
 ・Device Connect Manager側の設定画面でプラグインをOFFにしたときに、即座にプラグイン本体が破棄されるようになります。これによって、Android端末のリソースを節約できます。<br>
