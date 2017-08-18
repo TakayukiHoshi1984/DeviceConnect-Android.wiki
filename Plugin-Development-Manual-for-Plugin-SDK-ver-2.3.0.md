@@ -30,24 +30,41 @@ repositories {
 }
 
 dependencies {
-    compile 'org.deviceconnect:dconnect-device-plugin-sdk:2.2.4
+    compile 'org.deviceconnect:dconnect-device-plugin-sdk:2.3.0
 }
 ```
 
-DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.2.4` の部分を手動で変更し、Gradle Syncを実行してください。
+DeviceConnectプラグインSDKのバージョンをアップデートしたい場合は、上記の `2.3.0` の部分を手動で変更し、Gradle Syncを実行してください。
 
-### <a name="section1_3">1.3. Device Connect Managerとの連携タイプ</a>
-プラグインSDK ver. 2.2.3 まで、プラグインはIntentを「Broadcast」することによってDevice Connect Managerと通信していました。
-ver. 2.2.4 からは、 「Binder」経由での通信も可能となります。
+### <a name="section1_3">1.3. Device Connect Managerとの連携</a>
+Android上では、Device Connect Managerとプラグインは Intent オブジェクトを送受信することによって連携します。その Intent は下記のいずれかの経路で送信されます。実際にどの経路が使用されるかは、プラグインごとに、プラグインの実装の仕方によって決定されます。
 
-Binderによって連携するように変更すると、下記のメリットがあります。
-- Device Connect Manager側の設定画面でプラグインをOFFにしたときに、即座にプラグイン本体が破棄されるようになります。
-　これによって、Android端末のリソースを節約できます。
-- プラグインが異常終了した場合、 Binderの切断によって即座にDevice Connect Managerが異常終了を検知できます。
-- [Android O以降] フォアグラウンドで動作するDevice Connect Managerとバインドすることで、OSから強制終了させられることを回避します。
+<table>
+<tr>
+<th>経路</th>
+<th>概要</th>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>Device Connect Managerとプラグインが互いに明示的なIntentを<a href="https://developer.android.com/guide/components/broadcasts.html">ブロードキャスト</a>します。
+</td>
+</tr>
+<tr>
+<td>Binder</td>
+<td>
+Device Connect Managerがプラグインに対して<a href="https://developer.android.com/guide/components/bound-services.html">バインド</a>し、プラグインSDKの提供するAIDLを通じて、Intentを送受信します。<br>
+<br>
+Binderによる連携には、下記のメリットがあります。<br>
+・Device Connect Manager側の設定画面でプラグインをOFFにしたときに、即座にプラグイン本体が破棄されるようになります。これによって、Android端末のリソースを節約できます。<br>
+・プラグインが異常終了した場合、 Binderの切断によって即座にDevice Connect Managerが異常終了を検知できます。<br>
+・[Android O以降] フォアグラウンドで動作するDevice Connect Managerとバインドすることで、OSから強制終了させられることを回避します。
+</td>
+</tr>
+</table>
 
-以下、連携タイプの設定方法を説明します。
-接続タイプの設定は、プラグインのAndroidManifest.xmlで行います。
+注: プラグインSDK ver 2.3.0 から、Binderによって通信することが可能になりました。
+
+以下、連携タイプの設定方法を説明します。連携タイプの設定は、プラグインのAndroidManifest.xmlで行います。
 
 #### <a name="section1_3_2">1.3.1. Broadcastで連携する場合の設定</a>
 従来通り、プラグインに対してのメッセージをBroadcast経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
@@ -74,10 +91,9 @@ Binderによって連携するように変更すると、下記のメリット�
     android:exported="false" />
 ```
 
-ここでも MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
-また、MyMessageServiceProviderというクラスでBroadcast Intentを受信することを前提にしています。
+ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。MyMessageServiceProviderというクラスでBroadcast Intentを受信することを前提にしています。
 
-MyMessageServiceクラスの`export`属性は`false`に設定してください。
+Device Connect ManagerからBinderで接続されることを回避するために、MyMessageServiceクラスの`export`属性は`false`にする必要があります。
 
 #### <a name="section1_3_1">1.3.2. Binderで連携する場合の設定</a>
 Device Connect Managerからプラグインに対してのメッセージをBinder経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
@@ -90,7 +106,7 @@ Device Connect Managerからプラグインに対してのメッセージをBind
         android:resource="@xml/com_mycompany_myplugin"/>
 </service>
 ```
-ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
+ここでも MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
 
 上記のように、 プラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、「MyMessageServiceクラスがプラグイン本体である」とDevice Connect Managerによって認識されるようになります。
 
