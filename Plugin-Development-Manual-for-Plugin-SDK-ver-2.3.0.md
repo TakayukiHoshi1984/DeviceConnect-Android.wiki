@@ -67,8 +67,14 @@ Binderによる連携には、下記のメリットがあります。<br>
 以下、連携タイプの設定方法を説明します。連携タイプの設定は、プラグインのAndroidManifest.xmlで行います。
 
 #### <a name="section1_3_2">1.3.1. Broadcastで連携する場合の設定</a>
-従来通り、プラグインに対してのメッセージをBroadcast経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
+DeviceConnect Codegen (バージョン 1.4.0 以上) の `connect-type` オプションに `broadcast` を指定してください。
+それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
+
 ```
+<service
+    android:name="com.mycompany.myplugin.MyMessageService"
+    android:exported="false" />
+
 <receiver android:name="com.mycompany.myplugin.MyMessageServiceProvider">
     <meta-data
         android:name="org.deviceconnect.android.deviceplugin"
@@ -85,18 +91,19 @@ Binderによる連携には、下記のメリットがあります。<br>
         <data android:scheme="package"/>
     </intent-filter>
 </receiver>
-
-<service
-    android:name="com.mycompany.myplugin.MyMessageService"
-    android:exported="false" />
 ```
 
-ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。MyMessageServiceProviderというクラスでBroadcast Intentを受信することを前提にしています。
+ここでは MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。Device Connect ManagerからBinderで接続されることを回避するために、MyMessageServiceクラスの `export` 属性は `false` にする必要があります。
 
-Device Connect ManagerからBinderで接続されることを回避するために、MyMessageServiceクラスの`export`属性は`false`にする必要があります。
+MyMessageServiceProviderというクラスでBroadcast Intentを受信することを前提にしています。このクラスにプラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、「MyMessageServiceProviderクラスがDeviceConnectリクエストの送信先である」とDevice Connect Managerによって認識されるようになります。
 
 #### <a name="section1_3_1">1.3.2. Binderで連携する場合の設定</a>
-Device Connect Managerからプラグインに対してのメッセージをBinder経由で送信してもらう場合は、下記のようにプラグイン本体を宣言します。
+Binderで連携する場合は、対象とするDevice Connect Managerのバージョンによって２通りの設定があります。
+
+<b>(1) Binder対応前のDevice Connect Managerとも通信したい場合</b><br>
+DeviceConnect Codegen (バージョン 1.4.0 以上) の `connect-type` オプションに `binder` を指定するか、または `connect-type` オプションを省略してください。
+それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
+
 ```
 <service
     android:name="com.mycompany.myplugin.MyMessageService"
@@ -105,12 +112,49 @@ Device Connect Managerからプラグインに対してのメッセージをBind
         android:name="org.deviceconnect.android.deviceplugin"
         android:resource="@xml/com_mycompany_myplugin"/>
 </service>
+
+<receiver android:name="com.mycompany.myplugin.MyMessageServiceProvider">
+    <meta-data
+        android:name="org.deviceconnect.android.deviceplugin"
+        android:resource="@xml/com_mycompany_myplugin"/>
+
+    <intent-filter>
+        <action android:name="org.deviceconnect.action.GET"/>
+        <action android:name="org.deviceconnect.action.PUT"/>
+        <action android:name="org.deviceconnect.action.POST"/>
+        <action android:name="org.deviceconnect.action.DELETE"/>
+
+        <!-- uninstall notification -->
+        <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED"/>
+        <data android:scheme="package"/>
+    </intent-filter>
+</receiver>
 ```
-ここでも MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。
 
-上記のように、 プラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、「MyMessageServiceクラスがプラグイン本体である」とDevice Connect Managerによって認識されるようになります。
+Broadcastでの連携と同様、MyMessageServiceというクラスでプラグインの本体が実装されているものとしています。Device Connect Managerからプラグイン本体をバインドできるようにするために、MyMessageServiceクラスの `exported` 属性を `true` にする必要があります。
 
-また、Device Connect Managerからプラグイン本体をバインドできるようにするために、`exported` 属性を `true` にする必要があります。
+Binder対応前のDevice Connect Managerとの互換性を考慮し、MyMessageServiceProviderによって、Broadcast経由でのDeviceConnectリクエストを受信できるように設定しています。
+
+<b>(2) Binder対応後のDevice Connect Managerとのみ通信すれば良い場合</b>
+```
+<service
+    android:name="com.mycompany.myplugin.MyMessageService"
+    android:exported="true">
+    <meta-data
+        android:name="org.deviceconnect.android.deviceplugin"
+        android:resource="@xml/com_mycompany_myplugin"/>
+</service>
+
+<receiver android:name="com.mycompany.myplugin.MyMessageServiceProvider">
+    <intent-filter>
+        <!-- uninstall notification -->
+        <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED"/>
+        <data android:scheme="package"/>
+    </intent-filter>
+</receiver>
+```
+
+一方、Binder対応後のDevice Connect Managerのみと通信する場合、MyMessageServiceProviderは Device Connect Managerのアンインストール通知だけを受信するような設定にします。
 
 ## <a name="section2">2. 準備</a>
 ここでは、プラグインを開発するために必要な準備を説明します。
