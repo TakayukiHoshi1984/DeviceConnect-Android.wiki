@@ -117,8 +117,8 @@ Device Connect Managerからプラグインに対してのメッセージをBind
 
 ### <a name="section2_1">2.1. 開発環境</a>
 
-* Android Studio 2.2.1以降
-* DeviceConnect Codegen
+* Android Studio 2.2.1 以上
+* DeviceConnect Codegen 1.4.0 以上
 
 Android Studioは、<a href="https://developer.android.com/studio/index.html?hl=ja">ここ</a>からインストールをしてください。<br>
 DeviceConnect Codegenは、[ここ](https://github.com/DeviceConnect/DeviceConnect-Experiments/releases)からインストールをしてください。
@@ -180,6 +180,12 @@ DISPLAY_NAME="MyPlugin"
 ```
 Androidプラグインのアプリケーション名を指定します。<br>
 
+```
+# Androidプラグインの連携タイプ
+CONNECTION_TYPE="binder"
+```
+Androidプラグインの連携タイプを指定します。<br>
+Binderの場合は `binder` または省略、Broadcastの場合は `broadcast` と指定してください。
 
 ### <a name="section3_3">3.3. DeviceConnect Codegenの実行</a>
 
