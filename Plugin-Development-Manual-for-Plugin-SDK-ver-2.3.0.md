@@ -66,7 +66,7 @@ Binderによる連携には、下記のメリットがあります。<br>
 
 以下、連携タイプの設定方法を説明します。連携タイプの設定は、プラグインのAndroidManifest.xmlで行います。
 
-#### <a name="section1_3_2">1.3.1. Broadcastで連携する場合の設定</a>
+#### <a name="section1_3_1">1.3.1. Broadcastで連携する場合の設定</a>
 DeviceConnect Codegen (バージョン 1.4.0 以上) の `connect-type` オプションに `broadcast` を指定してください。
 それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
 
@@ -97,10 +97,10 @@ DeviceConnect Codegen (バージョン 1.4.0 以上) の `connect-type` オプ�
 
 MyMessageServiceProviderというクラスでBroadcast Intentを受信することを前提にしています。このクラスにプラグイン設定ファイル(のリソースID)を示す `meta-data` 要素を追加することで、「MyMessageServiceProviderクラスがDeviceConnectリクエストの送信先である」とDevice Connect Managerによって認識されるようになります。
 
-#### <a name="section1_3_1">1.3.2. Binderで連携する場合の設定</a>
-Binderで連携する場合は、対象とするDevice Connect Managerのバージョンによって２通りの設定があります。
+#### <a name="section1_3_2">1.3.2. Binderで連携する場合の設定</a>
+Binderで連携する場合は、連携対象とするDevice Connect Managerのバージョンの範囲によって２通りの設定があります。
 
-<b>(1) Binder対応前のDevice Connect Managerとも通信したい場合</b><br>
+#### <a name="section1_3_2_1">1.3.2.1. Binder対応前のDevice Connect Managerとも通信したい場合</a>
 DeviceConnect Codegen (バージョン 1.4.0 以上) の `connect-type` オプションに `binder` を指定するか、または `connect-type` オプションを省略してください。
 それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
 
@@ -135,7 +135,9 @@ Broadcastでの連携と同様、MyMessageServiceというクラスでプラグ�
 
 Binder対応前のDevice Connect Managerとの互換性を考慮し、MyMessageServiceProviderによって、Broadcast経由でのDeviceConnectリクエストを受信できるように設定しています。
 
-<b>(2) Binder対応後のDevice Connect Managerとのみ通信すれば良い場合</b>
+#### <a name="section1_3_2_2">1.3.2.2. Binder対応後のDevice Connect Managerとのみ通信すれば良い場合</a>
+この場合も、まずは 1.3.2.1 節の場合と同じオプション指定でプラグインを生成してください。
+
 ```
 <service
     android:name="com.mycompany.myplugin.MyMessageService"
@@ -154,7 +156,7 @@ Binder対応前のDevice Connect Managerとの互換性を考慮し、MyMessageS
 </receiver>
 ```
 
-一方、Binder対応後のDevice Connect Managerのみと通信する場合、MyMessageServiceProviderは Device Connect Managerのアンインストール通知だけを受信するような設定にします。
+プラグイン生成後、上記のように、MyMessageServiceProviderが Device Connect Managerのアンインストール通知だけを受信するような設定に手動で変更してください。
 
 ## <a name="section2">2. 準備</a>
 ここでは、プラグインを開発するために必要な準備を説明します。
