@@ -1,5 +1,3 @@
-<div><b>現在編集中</b></div>
-
 ## <a name="section1">1. はじめに</a>
 本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>DeviceConnectプラグイン</b></font>の開発方法について説明します。
 
