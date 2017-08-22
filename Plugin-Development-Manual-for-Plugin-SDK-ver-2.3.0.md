@@ -67,7 +67,7 @@ Binderによる連携には、下記のメリットがあります。<br>
 以下、連携タイプの設定方法を説明します。連携タイプの設定は、プラグインのAndroidManifest.xmlで行います。
 
 #### <a name="section1_3_1">1.3.1. Broadcastで連携する場合の設定</a>
-DeviceConnect Codegen (バージョン 1.4.0 以上) の `connect-type` オプションに `broadcast` を指定してください。
+DeviceConnect Codegen (バージョン 1.4.0 以上) の `connection-type` オプションに `broadcast` を指定してください。
 それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
 
 ```
@@ -101,7 +101,7 @@ MyMessageServiceProviderというクラスでBroadcast Intentを受信するこ�
 Binderで連携する場合は、連携対象とするDevice Connect Managerのバージョンの範囲によって２通りの設定があります。
 
 #### <a name="section1_3_2_1">1.3.2.1. Binder対応前のDevice Connect Managerとも通信したい場合</a>
-DeviceConnect Codegen (バージョン 1.4.0 以上) の `connect-type` オプションに `binder` を指定するか、または `connect-type` オプションを省略してください。
+DeviceConnect Codegen (バージョン 1.4.0 以上) の `connection-type` オプションに `binder` を指定するか、または `connection-type` オプションを省略してください。
 それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
 
 ```
