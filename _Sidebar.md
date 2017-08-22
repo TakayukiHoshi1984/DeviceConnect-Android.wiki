@@ -4,5 +4,6 @@
     * [[デバイスプラグイン開発マニュアル|DevicePlugin-Manual]]
         * [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
         * [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
-        * [[v2.0.0|DevicePlugin-Manual-for-Android-Studio-200]]
+        * [[v2.0.0 - v2.2.3|DevicePlugin-Manual-for-Android-Studio-200]]
+        * [[v2.3.0|Plugin-Development-Manual-for-Plugin-SDK-ver-2.3.0]]
 1. [[ビルドマニュアル|Build Manuals]]
