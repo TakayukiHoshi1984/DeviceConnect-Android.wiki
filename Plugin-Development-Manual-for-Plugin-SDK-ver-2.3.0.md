@@ -68,7 +68,7 @@ Binderによる連携には、下記のメリットがあります。<br>
 DeviceConnect Codegen (バージョン 1.4.0 以上) の `connection-type` オプションに `broadcast` を指定してください。
 それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
 
-```
+```xml
 <service
     android:name="com.mycompany.myplugin.MyMessageService"
     android:exported="false" />
@@ -102,7 +102,7 @@ Binderで連携する場合は、連携対象とするDevice Connect Managerの�
 DeviceConnect Codegen (バージョン 1.4.0 以上) の `connection-type` オプションに `binder` を指定するか、または `connection-type` オプションを省略してください。
 それによって、プラグインのAndroidManifest.xmlに下記のようなコンポーネントが生成されます。
 
-```
+```xml
 <service
     android:name="com.mycompany.myplugin.MyMessageService"
     android:exported="true">
@@ -136,7 +136,7 @@ Binder対応前のDevice Connect Managerとの互換性を考慮し、MyMessageS
 #### <a name="section1_3_2_2">1.3.2.2. Binder対応後のDevice Connect Managerとのみ通信すれば良い場合</a>
 この場合も、まずは 1.3.2.1 節の場合と同じオプション指定でプラグインを生成してください。
 
-```
+```xml
 <service
     android:name="com.mycompany.myplugin.MyMessageService"
     android:exported="true">
