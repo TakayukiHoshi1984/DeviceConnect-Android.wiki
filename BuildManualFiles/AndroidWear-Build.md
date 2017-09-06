@@ -5,12 +5,13 @@
  * [2.1 dConnectDeviceWearのImport](#section2.1)
  * [2.2 dConnectDeviceWearのBuild](#section2.2)
 * [3 dConnectWearWatchのBuild手順](#section3)
+* [4 Wearアプリのインストール](#section4)
 
-####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+#### ※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
 <img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
 </a><br>
-####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
 詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
@@ -100,3 +101,40 @@ Importが終わったら、このようなウィンドウが表示されます�
 dConnectWearWatchのBuild手順については、[こちら](https://github.com/DeviceConnect/DeviceConnect-Common/wiki/1.2.AndroidWear)を参照してください。
 
 <b>Android側とAndroidWear側のアプリは、それぞれ同じ証明書を使ったものでしか通信を行うことができないため、注意してください。</b>
+
+
+## <a name="section4">4 Wearアプリのインストール</a>
+ AndroidWear2.0.0から、AndroidWear側でのアプリのインストール方法が変わりました。<br>
+ そのため、スマートフォンとAndroidWearの接続とdConnectDeviceAndroidWearのインストールが完了後に以下の手順を行う必要があります。<br>
+<br>
+1. AndroidWearとAndroid端末の接続処理を行う。
+2. Android端末側にdConnectDeviceAndroidWearをインストールする。
+3. AndroidWear側のアプリ一覧画面を開く。
+
+<a href="BuildManualFiles/WearAndroid/WearImage10.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/WearImage10.png" border="0" width="320" alt="" />
+</a>
+
+4. GooglePlayアイコンをタップする。
+
+<a href="BuildManualFiles/WearAndroid/WearImage11.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/WearImage11.png" border="0" width="320" alt="" />
+</a>
+
+5. 同意するをタップする。
+
+<a href="BuildManualFiles/WearAndroid/WearImage12.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/WearImage12.png" border="0" width="320" alt="" />
+</a>
+
+6. 次に開く画面を下にスクロールするとdConnectDeviceAndroidWearが存在しているので、それをタップする。
+
+<a href="BuildManualFiles/WearAndroid/WearImage13.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/WearImage13.png" border="0" width="320" alt="" />
+</a>
+<a href="BuildManualFiles/WearAndroid/WearImage14.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/WearImage14.png" border="0" width="320" alt="" />
+</a><br>
+
+7. インストールが完了するのを待つとDeviceConnectのAPIが使用できるようになる。
+
