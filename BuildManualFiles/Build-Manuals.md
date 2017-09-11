@@ -21,6 +21,7 @@
  * [[Linking|Linking-Build]]
  * [[Pebble|Pebble-Build]]
  * [[SlackBot|SlackBot-Build]]
+ * [[SmartMeter|SmartMeter-Build]]
  * [[SonyCamera|SonyCamera-Build]]
  * [[SonySW|SonySW-Build]]
  * [[Sphero|Sphero-Build]]
