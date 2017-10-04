@@ -31,6 +31,8 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 
 [docomo Developer support](https://dev.smt.docomo.ne.jp/?p=docs.api.page&api_name=iot_control&p_name=sdk#tag01)
 
+ライブラリの中の/HitoeTransmitter_SDK_for_Android_vx.y.z/sample/Sample/app/libs
+にある以下のjarファイルを利用します。
 * achartengine-1.1.0.jar
 * docomo-hitoetransmitter-android-sdk-1.1.0.jar
 * docomo-hitoetransmittereai-android-sdk-1.1.0.jar
