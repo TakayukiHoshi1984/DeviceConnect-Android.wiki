@@ -6,11 +6,11 @@
    * [2.2. dConnectDeviceHitoeのImport](#section2.2)
    * [2.3. dConnectDeviceHitoeのBuild](#section2.3)
 
-####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+#### ※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
 <img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
 </a><br>
-####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
 詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
@@ -30,6 +30,7 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 
 [docomo Developer support](https://dev.smt.docomo.ne.jp/?p=docs.api.page&api_name=iot_control&p_name=sdk#tag01)
 
+* achartengine-1.1.0.jar
 * docomo-hitoetransmitter-android-sdk-1.1.0.jar
 * docomo-hitoetransmittereai-android-sdk-1.1.0.jar
 
