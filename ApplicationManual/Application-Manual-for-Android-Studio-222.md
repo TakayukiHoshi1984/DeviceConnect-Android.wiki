@@ -65,7 +65,7 @@ Device Connect で提供される Profile は、<a href="https://github.com/Devi
 Android版Device Connectでは、端末内のローカルに起動しているHTTPサーバ(Device Connect Manager)に問い合わせを行う事で、ハードウェアの操作や、情報取得を行う事が可能です。
 
 <a href="ApplicationManual/ApplicationManual/image1.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/image1.png" border="0" width="600" alt="" />
+    <img src="ApplicationManual/ApplicationManual/image1.png" border="0" width="600" alt="" />
 </a>
  
 図1. Device Connect Managerへの問い合わせ
@@ -77,7 +77,7 @@ Android版Device Connectでは、端末内のローカルに起動しているHT
 githubのDownload ZIPボタンを押下して、ダウンロードしてください。
 
 <a href="ApplicationManual/ApplicationManual/image51.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/image51.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/image51.png" border="0" width="160" alt="" />
 </a>
 
 もしくは、gitコマンドを用いてプロジェクトをチェックアウトしてください。
@@ -91,17 +91,17 @@ $ git clone https://github.com/DeviceConnect/DeviceConnect-Android.git
 Android Studio で /DeviceConnect-Android/dConnectManager/dConnectManager にあるプロジェクトを開きます。
 
 <a href="ApplicationManual/ApplicationManual/image44.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/image44.png" border="0" width="400" alt="" />
+    <img src="ApplicationManual/ApplicationManual/image44.png" border="0" width="400" alt="" />
 </a>
 
 <a href="ApplicationManual/ApplicationManual/image45.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/image45.png" border="0" width="200" alt="" />
+    <img src="ApplicationManual/ApplicationManual/image45.png" border="0" width="200" alt="" />
 </a>
 
 appを実行することで、Device Connect Manager がインストールされます。
 
 <a href="ApplicationManual/ApplicationManual/image46.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/image46.png" border="0" width="400" alt="" />
+    <img src="ApplicationManual/ApplicationManual/image46.png" border="0" width="400" alt="" />
 </a>
 
 ### <a name="section2_3_2">2.3.2 Device Connect Managerの起動</a>
@@ -110,7 +110,7 @@ Device Connect Managerのアイコンを押下して、アプリを起動しま�
 Device Connect Managerのスイッチを押下して、オンにすることでサーバを起動します。<br>
 
 <a href="ApplicationManual/ApplicationManual/manager01.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/manager01.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/manager01.png" border="0" width="160" alt="" />
 </a>
 
 ### <a name="section2_3_4">2.3.4 HOSTデバイスプラグインの確認</a>
@@ -118,7 +118,7 @@ Device Connect Managerのスイッチを押下して、オンにすることで�
 Device Connect Manager の起動を行うとサービスのリストの中にHOSTが存在することを確認します。
 
 <a href="ApplicationManual/ApplicationManual/manager02.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/manager02.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/manager02.png" border="0" width="160" alt="" />
 </a>
 
 以上で、Device Connectを使用するための準備が整いました。<br>
@@ -133,7 +133,7 @@ Device Connect Manager の起動を行うとサービスのリストの中にHOS
 Android Studio の[Start a new Android Studio project]を選択します。
 
 <a href="ApplicationManual/ApplicationManual/studio01.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/studio01.png" border="0" width="480" alt="" />
+    <img src="ApplicationManual/ApplicationManual/studio01.png" border="0" width="480" alt="" />
 </a>
 
 Application Name, Company domain、Project locationを入力します。<br>
@@ -147,23 +147,23 @@ Project locationはサンプルアプリケーションのソースコードを�
 | Package Name | org.deviceconnect.android.exampleapp |
 
 <a href="ApplicationManual/ApplicationManual/studio02.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/studio02.png" border="0" width="480" alt="" />
+    <img src="ApplicationManual/ApplicationManual/studio02.png" border="0" width="480" alt="" />
 </a>
 
 ターゲットとするAndroid SDKバージョンなどは、デフォルトのまま。
 
 <a href="ApplicationManual/ApplicationManual/studio03.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/studio03.png" border="0" width="480" alt="" />
+    <img src="ApplicationManual/ApplicationManual/studio03.png" border="0" width="480" alt="" />
 </a>
 
 Empty Activityを選択します。
 
 <a href="ApplicationManual/ApplicationManual/studio04.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/studio04.png" border="0" width="480" alt="" />
+    <img src="ApplicationManual/ApplicationManual/studio04.png" border="0" width="480" alt="" />
 </a>
 
 <a href="ApplicationManual/ApplicationManual/studio05.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/studio05.png" border="0" width="480" alt="" />
+    <img src="ApplicationManual/ApplicationManual/studio05.png" border="0" width="480" alt="" />
 </a>
 
 Finish ボタンを押下して、プロジェクトを作成します。
@@ -282,7 +282,7 @@ public class MainActivity extends AppCompatActivity {
 AVAILABILITYボタンを押下することでDevice Connect Managerの生存確認が行えます。
 
 <a href="ApplicationManual/ApplicationManual/example01.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/example01.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/example01.png" border="0" width="160" alt="" />
 </a>
 
 Device Connect Managerが起動している場合には、上記のようなログが表示されます。
@@ -404,7 +404,7 @@ DConnectSDK#authorization(appName, scopes, listener) を呼び出すと以下の
 ここで、サンプルアプリケーションが使用する Profile の確認を行い、ユーザから使用許可の認可を受けます。
 
 <a href="ApplicationManual/ApplicationManual/example02.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/example02.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/example02.png" border="0" width="160" alt="" />
 </a>
 
 認可された場合には、以下のようにアクセストークンが取得できます。<br>
@@ -412,7 +412,7 @@ DConnectSDK#authorization(appName, scopes, listener) を呼び出すと以下の
 DConnectSDKでは、設定されたアクセストークンで Device Connect Managerにアクセスします。
 
 <a href="ApplicationManual/ApplicationManual/example03.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/example03.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/example03.png" border="0" width="160" alt="" />
 </a>
 
 不正なアクセストークンでAPIにアクセスした場合には、以下のようなエラーが発生します。
@@ -499,7 +499,7 @@ findViewById(R.id.btn_sevice_discovery).setOnClickListener(new View.OnClickListe
 SERVICEDISCOVERYのボタンを押下することで、Device Connect Managerに接続されているサービスの一覧を取得することができます。
 
 <a href="ApplicationManual/ApplicationManual/example04.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/example04.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/example04.png" border="0" width="160" alt="" />
 </a>
 
 プラグインをインストールしていない状態では、HOSTのみが表示されます。
@@ -534,7 +534,7 @@ HOSTに搭載されているライトの操作を行う手順を説明します�
 ```
 
 <a href="ApplicationManual/ApplicationManual/example05.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/example05.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/example05.png" border="0" width="160" alt="" />
 </a>
 
 ### <a name="section3_6_1">3.6.1. ライト点灯</a>
@@ -777,7 +777,7 @@ findViewById(R.id.btn_sensor_on).setOnClickListener(new View.OnClickListener() {
 
 
 <a href="ApplicationManual/ApplicationManual/example06.png" target="_blank">
-    <img src="../ApplicationManual/ApplicationManual/example06.png" border="0" width="160" alt="" />
+    <img src="ApplicationManual/ApplicationManual/example06.png" border="0" width="160" alt="" />
 </a>
 
 
