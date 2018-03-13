@@ -45,7 +45,7 @@ dConnectDeviceSmartMeterは<br>
 
 Importが終わったら、このようなウィンドウが表示されます。<br>
 
-<a href="BuildManualFiles/SmartMeterAndroid/SmartMetermage3.png" target="_blank">
+<a href="BuildManualFiles/SmartMeterAndroid/SmartMeterImage3.png" target="_blank">
 <img src="BuildManualFiles/SmartMeterAndroid/SmartMeterImage3.png" border="0" width="304" alt="" />
 </a>
 
