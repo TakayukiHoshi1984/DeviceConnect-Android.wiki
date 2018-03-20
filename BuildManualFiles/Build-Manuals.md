@@ -20,7 +20,6 @@
  * [[Linking|Linking-Build]]
  * [[Pebble|Pebble-Build]]
  * [[RuleEngine|RuleEngine-Build]]
- * [[SmartMeter|SmartMeter-Build]]
  * [[SonyCamera|SonyCamera-Build]]
  * [[SonySW|SonySW-Build]]
  * [[Sphero|Sphero-Build]]
