@@ -34,11 +34,10 @@ Android OSの仕様上、Android端末にユーザーの手によって証明書
 これによって、Android端末の内部 (WebView、または端末にインストールされているWebブラウザ）からDevice Connect ManagerとHTTPS通信ができるようになります。
 
 #### 2.2.2 ホスト端末の外部からアクセスする場合
-この場合は、SDカード経由で証明書を取得し、
-ここでは、端末の外部とは、Windows または macOS のPCとします。
+この場合、証明書をSDカード等の外部ストレージに保存することで、外部から証明書を取得できるようにします。
+また、ここでは、端末の外部とは Windows または macOS のPCとします。
 
 Device Connect Managerの設定画面で「証明書出力」を選択してください。証明書出力ダイアログが表示されます。SDカード上の出力先のフォルダを入力してください。
-
 
 デフォルトのフォルダは以下のとおりです。
 
@@ -55,12 +54,13 @@ Device Connect Managerの設定画面で「証明書出力」を選択してく�
 $ adb pull /storage/emulated/0/Android/data/org.deviceconnect.android.manager/files/Documents/keystore.p12 ./
 ```
 
-PC側にコピーしたら、証明書のファイルをPCにインストールしてください。
-PCへのインストール手順はOSによって異なります。
-OSによって提供されているヘルプ、または以下の外部サイトのページを参考にしてください。
+あとは所定の手順により、PCに証明書をインストールしてください。
+詳細は OS側から提供されるヘルプ、または以下の外部サイトを参考にしてください。
 
 - Windows: [Windows環境で証明書をインポートする方法](https://jp.globalsign.com/support/faq/10.html)
 - macOS: [Mac端末での手順](http://www.nu-camcr.org/cert-inst/mac/)
+
+基本的には証明書のファイルをクリックして開くことで、インストールするためのダイアログが起動します。
 
 ### 2.3 HTTPSサーバー起動
 Device Connect Manager の設定画面で「SSL」が ON になっているかどうかを確認してください。
