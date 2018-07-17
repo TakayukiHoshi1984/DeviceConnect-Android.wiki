@@ -104,38 +104,7 @@ Device Connect Managerのスイッチを押下して、オンにします。<br>
     <img src="ApplicationManual/ApplicationManual/image47.png" border="0" width="160" alt="" />
 </a>
 
-#### <a name="section2_3_3">2.3.3 HOSTデバイスプラグインのインストール</a>
-
-Android Studioで、/DeviceConnect-Android/dConnectDevicePlugin/dConnectDeviceHostを開き、ビルドを行うことでHOSTデバイスプラグインがインストールされます。
-
-<a href="ApplicationManual/ApplicationManual/image44.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManual/image44.png" border="0" width="400" alt="" />
-</a>
-
-<a href="ApplicationManual/ApplicationManual/image48.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManual/image48.png" border="0" width="200" alt="" />
-</a>
-
-HOSTデバイスプラグインのプロジェクトを開いてもappにxが付いていてが実行できない状態になっています。<br>
-appを押下し、[app>Edit Configurations]を押下すると実行設定ダイアログが表示されます。
-
-<a href="ApplicationManual/ApplicationManual/image52.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManual/image52.png" border="0" width="200" alt="" />
-</a>
-
-実行設定ダイアログにある[Launch Options>Launch:]をNothingに設定して、applyを押下します。
-
-<a href="ApplicationManual/ApplicationManual/image53.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManual/image53.png" border="0" width="200" alt="" />
-</a>
-
-これで、実行ボタンが押下できるようになりますので実行して、HOSTデバイスプラグインをインストールします。
-
-<a href="ApplicationManual/ApplicationManual/image46.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManual/image46.png" border="0" width="400" alt="" />
-</a>
-
-#### <a name="section2_3_4">2.3.4 HOSTデバイスプラグインの確認</a>
+#### <a name="section2_3_3">2.3.3 HOSTデバイスプラグインの確認</a>
 
 Device Connect Manager [デバイスプラグイン>デバイスプラグイン管理]を選択します。
 
@@ -214,7 +183,7 @@ Activity名を入力します。
     tools:context="${relativePackage}.${activityClass}" >
 
     <Button android:id="@+id/button"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Button" />
 
@@ -398,7 +367,7 @@ GradleScriptのビルドに成功すると、dconnect-sdk-for-androidがイン�
 #### <a name="section4_1_2">4.1.2. AccessToken取得部の実装</a>
 画面にボタンを追加して、ボタン押下でAccessToken取得処理を行わせるように実装します。
 
-res/layout/main_activity.xml
+res/layout/activity_main.xml
 
 ```xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -408,12 +377,12 @@ res/layout/main_activity.xml
     tools:context="${relativePackage}.${activityClass}" >
 
     <Button android:id="@+id/button1"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="System" />
 
     <Button android:id="@+id/button2"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/button1"
@@ -473,7 +442,7 @@ public class MainActivity extends Activity implements OnClickListener {
  		    ServiceInformationProfileConstants.PROFILE_NAME,
             AuthorizationProfileConstants.PROFILE_NAME,
             BatteryProfileConstants.PROFILE_NAME,
-            ConnectProfileConstants.PROFILE_NAME,
+            ConnectionProfileConstants.PROFILE_NAME,
             DeviceOrientationProfileConstants.PROFILE_NAME,
             FileDescriptorProfileConstants.PROFILE_NAME,
             FileProfileConstants.PROFILE_NAME,
@@ -483,7 +452,7 @@ public class MainActivity extends Activity implements OnClickListener {
             NotificationProfileConstants.PROFILE_NAME,
             PhoneProfileConstants.PROFILE_NAME,
             ProximityProfileConstants.PROFILE_NAME,
-            SettingsProfileConstants.PROFILE_NAME,
+            SettingProfileConstants.PROFILE_NAME,
             SystemProfileConstants.PROFILE_NAME,
             VibrationProfileConstants.PROFILE_NAME,
     };
@@ -597,19 +566,19 @@ res/layout/main_activity.xml
     tools:context="${relativePackage}.${activityClass}" >
 
     <Button android:id="@+id/button1"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="System" />
 
     <Button android:id="@+id/button2"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/button1"
         android:text="Get AccessToken" />
 
     <Button android:id="@+id/button3"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/button2"
@@ -1065,26 +1034,26 @@ res/layout/main_activity.xml
     tools:context="${relativePackage}.${activityClass}" >
 
     <Button android:id="@+id/button1"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="System" />
 
     <Button android:id="@+id/button2"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/button1"
         android:text="Get AccessToken" />
 
     <Button android:id="@+id/button3"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/button2"
         android:text="Service Discovery" />
 
     <Button android:id="@+id/button4"
-        android:layout_width="fill_parent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentLeft="true"
         android:layout_below="@+id/button3"
