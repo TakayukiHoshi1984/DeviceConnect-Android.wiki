@@ -556,7 +556,7 @@ public class MainActivity extends Activity implements OnClickListener {
 画面にボタンを追加して、ボタン押下でServiceDiscovery処理を行わせるように実装します。
 また、Toastで表示していた応答を、EditTextにて表示できるように変更も行います。
 
-res/layout/main_activity.xml
+res/layout/activity_main.xml
 
 ```xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -1024,7 +1024,7 @@ public class SmartService {
 ここまでの実装で取得した「AccessToken」「ServiceId」を使用して、デバイスプラグインへRESTfulでの問い合わせ処理の実装を行います。
 ここでは、画面にボタンを追加して、ボタン押下でService Discoveryで最初に発見されたデバイスプラグインに対して、「/serviceinformation」を実行し、その応答を得る実装を行います。
 
-res/layout/main_activity.xml
+res/layout/activity_main.xml
 
 ```xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
