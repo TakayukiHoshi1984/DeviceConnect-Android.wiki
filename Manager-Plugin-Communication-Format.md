@@ -39,7 +39,7 @@ HTTPメソッドは、以下のように変換して、IntentのActionに格納�
 |DELETE|org.deviceconnect.action.DELETE|
 
 #### 2. URLパス
-HTTPリクエストのパスは、各セグメントを以下のようにapi、profile、interfce、attributeのパラメータ名に変換して、IntentのExtraに格納します。
+HTTPリクエストのパスは、各セグメントを以下のようにapi、profile、interface、attributeのパラメータ名に変換して、IntentのExtraに格納します。
 
 |Extraのキー|Extraのバリュー|
 |---|---|
@@ -171,7 +171,9 @@ Device Connect Managerでは、プラグインからのIntentのレスポンス�
 ### 変換方法
 
 1. Extraは、JSONのルートオブジェクト(JSONObject)として格納します。
-1. Extraに格納されたkey-valueは、JSONのルートオブジェクトにkey-valuとして格納します。1. Bundleは、JSONのオブジェクト(JSONObject)として格納します。1. 配列は、JSONの配列(JSONArray)として格納します。
+1. Extraに格納されたkey-valueは、JSONのルートオブジェクトにkey-valueとして格納します。
+1. Bundleは、JSONのオブジェクト(JSONObject)として格納します。
+1. 配列は、JSONの配列(JSONArray)として格納します。
 
 #### 1. Extra型
 IntentのExtraは、JSONObjectのルートオブジェクトになります。<br>
@@ -256,7 +258,7 @@ intent.putExtra("name", list);
 }
 ```
 
-配列の中に、Bundle型が格納されいた場合には、JSONObjectの配列にして格納します。
+配列の中に、Bundle型が格納されていた場合には、JSONObjectの配列にして格納します。
 
 ```
 Bundle[] b = new Bundle[2];
@@ -336,7 +338,7 @@ intent.putExtra("result", 0);
 ```
 {
     "result": 0,
-    "file": [
+    "bundle": [
         {
             "path": "xxxx/xxxx.png",
             "mimeType": "image/png",
