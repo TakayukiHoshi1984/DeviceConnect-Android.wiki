@@ -6,11 +6,12 @@
    * [2.2. dConnectDeviceFaBoのBuild](#section2.2)
 * [3. デバイス(Genuino)との接続](#section3)
 
-####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+#### ※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
 <img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
 </a><br>
-####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+
+#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
 詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
@@ -98,13 +99,13 @@ AndroidデバイスとArduino/GenuinoをUSBで接続します。
 <img src="BuildManualFiles/FaBoAndroid/FaBoImage10.png" border="0" width="500" alt="" />
 </a>
 
-Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に内部分裂しています。本プラグインは、Arduino LLC(Ardiono.cc)のArduino/Geduinoに対応しています。Arduino LLC(Ardiono.cc)製のArduino/Geduinoは、米国では商標を保持しているためArduinoという製品名で売られ、米国以外ではGeduinoという製品名で売られています。本プラグインでは、国内で流通するGeduinoをサポートしています。Arduino.org製のArduinoは現時点ではサポートしていません。
+Arduinoは、2015年3月にArduino LLC(Ardiono.cc)とArduino SRL(Arduino.org)に内部分裂しています。本プラグインは、Arduino LLC(Ardiono.cc)のArduino/Genuinoに対応しています。Arduino LLC(Ardiono.cc)製のArduino/Genuinoは、米国では商標を保持しているためArduinoという製品名で売られ、米国以外ではGenuinoという製品名で売られています。本プラグインでは、国内で流通するGenuinoをサポートしています。Arduino.org製のArduinoは現時点ではサポートしていません。
 
 対応デバイス
 
 |製品名|説明|
 |:--|:--|
-|<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno">Geduino Uno</a>|Arduino LLC(Ardiono.cc)製のArduino|
+|<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno">Genuino Uno</a>|Arduino LLC(Ardiono.cc)製のArduino|
 |<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno">Arduino Uno</a>|Arduino LLC(Ardiono.cc)製のArduino|
 
 非対応デバイス
