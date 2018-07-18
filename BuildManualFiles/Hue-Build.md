@@ -5,11 +5,12 @@
      * [2.1. dConnectDeviceHue のImport](#section2.1)
      * [2.2. dConnectDeviceHue のBuild](#section2.2)
 
-####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+#### ※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
 <img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
 </a><br>
-####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+
+#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
 詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
@@ -29,7 +30,7 @@ dConnectDeviceHueのBuildに必要なパッケージは以下の通りになり�
 また、本書ではandroidフォルダにプロジェクトをチェックアウトしたことを前提で説明を行います。<br>
 {AndroidSDKのルートフォルダ}はAndroidSDKをインストールしたフォルダであることを前提で説明を行います。以下の画像では、sdkが{Android SDKのルートフォルダ}にあたります。
 
-### <a name="section2.1">2.1 dConnectDeviceChromeCast のImport</a>
+### <a name="section2.1">2.1 Hue のImport</a>
 
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
