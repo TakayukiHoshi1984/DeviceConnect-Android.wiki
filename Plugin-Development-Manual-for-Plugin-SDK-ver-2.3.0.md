@@ -356,6 +356,25 @@ DConnectServiceは、コンストラクタに渡すサービスIDで管理して
 DConnectService#addProfile()で追加したプロファイルが、そのサービスで使用できるプロファイルになります。<br>
 サービスで必要なプロファイルを実装して、追加します。
 
+また、プラグインを作っている最中にプロファイルを追加する場合は、以下の場所にプロファイル名を追加する必要があります。<br>
+<br>
+res/xml/deviceplugin.xml
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<deviceplugin-provider>
+    <profile name="battery" />
+    <profile name="canvas" />
+    <profile name="deviceOrientation" />
+    <profile name="serviceDiscovery" />
+    <profile name="serviceInformation" />
+    <profile name="system" />
+
+</deviceplugin-provider>
+```
+
+LocalOAuth時に、こちらのファイルは利用されます。
+
 ### 4.3. DConnectServiceの接続状態
 周辺機器は常に接続されている訳ではなく、接続が切れている場合があります。<br>
 それらを識別するためにDConnectService#setOnline()で接続状態を管理します。<br>
@@ -871,7 +890,7 @@ public class MySettingActivity extends Activity {
 * 'serviceId' : イベントを発生させるサービスのID。
 * 'profile' : 発生させるイベントのプロファイル名。
 * 'inter' : 発生させるイベントのインターフェース。(省略する場合にはnull)
-* 'attribute' : 発生させるイベントのあトリビュート。(省略する場合にはnull)
+* 'attribute' : 発生させるイベントのアトリビュート。(省略する場合にはnull)
 
 送信するイベントを取得し、`EventManager#createEventMessage(Event)`でEventからIntentを作成します。<br>
 
@@ -995,7 +1014,8 @@ public class MyMediaStreamRecordingProfile extends DConnectProfile {
 
                 if (mFileMgr == null) {
                     mFileMgr = new FileManager(getContext());
-                    mFileMgr.saveFile("icon.png", getResourceData(), new FileManager.SaveFileCallback() {
+                    ByteArrayInputStream bais = new ByteArrayInputStream(getResourceData());
+                    mFileMgr.saveFile("icon.png", bais, new FileManager.SaveFileCallback() {
                         @Override
                         public void onSuccess(@NonNull String s) {
                             mUri = s;
@@ -1385,7 +1405,7 @@ public class MyCanvasProfile extends DConnectProfile {
                     intent.putExtra("uri", uri);
                 }
                 if (data != null) {
-                    intent.putExtra("data", data);
+                    intent.putExtra("data", (byte[]) data);
                 }
                 getContext().startActivity(intent);
 
