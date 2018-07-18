@@ -10,7 +10,6 @@
  * [[HeartRateDevice|HeartRateDevice-Build]]
  * [[Hitoe|Hitoe-Build]]
  * [[HOGP|HOGP-Build]]
- * [[Host|Host-Build]]
  * [[Hue|Hue-Build]]
  * [[HVCDevice|HVCDevice-Build]]
  * [[HVCC2WDevice|HVCC2WDevice-Build]]
