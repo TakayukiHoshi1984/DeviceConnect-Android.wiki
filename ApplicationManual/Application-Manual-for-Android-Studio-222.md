@@ -50,9 +50,9 @@ Device Connect で提供される Profile は、<a href="https://github.com/Devi
 |DeviceOrientation|デバイスの加速度等を取得します。|
 |File|デバイスとFileの送信、受信等を行います。|
 |Media Player|メディアの再生(音声, 音楽, 動画)を行います。|
-|MediaStream Recording API|メディアの録音(音声,音楽,動画)を行います。|
+|MediaStream Recording|メディアの録音(音声,音楽,動画)を行います。|
 |Notification|デバイスに通知(Notification)を行います。|
-|Phone API|デバイスに電話発信の命令を送ります。|
+|Phone|デバイスに電話発信の命令を送ります。|
 |Proximity|デバイスと物体との近接状態を取得します。|
 |Service Discovery|デバイスの対応Profile一覧を取得します。|
 |Setting|デバイスの設定(音量, 画面輝度, 画面スリープ時間等)を行います。|
@@ -67,7 +67,7 @@ Android版Device Connectでは、端末内のローカルに起動しているHT
 <a href="ApplicationManual/ApplicationManual/image1.png" target="_blank">
     <img src="ApplicationManual/ApplicationManual/image1.png" border="0" width="600" alt="" />
 </a>
- 
+
 図1. Device Connect Managerへの問い合わせ
 
 ## <a name="section2_3">2.3 Device Connectの準備</a>
@@ -139,7 +139,7 @@ Android Studio の[Start a new Android Studio project]を選択します。
 Application Name, Company domain、Project locationを入力します。<br>
 Project locationはサンプルアプリケーションのソースコードを格納するパスを任意に指定してください。
 
-| 項目 | 設定値 | 
+| 項目 | 設定値 |
 |:---|:---|
 | Application Name | ExmapleApp |
 | Campany domain | android.deviceconnect.org |
@@ -290,7 +290,7 @@ Device Connect Managerが起動している場合には、上記のようなロ�
 もし、Managerが起動していない場合には、以下のAPIで起動します。
 
 > DConnectSDK#startManager(context)
-> 
+>
 > - context: コンテキスト
 
 ```java
@@ -308,7 +308,7 @@ Device Connect Managerを使用するためには、Managerから認可を行い
 アクセストークンの取得には以下のメソッドを使用します。
 
 > DConnectSDK#authorization(appName, scopes)
-> 
+>
 > - appName: アプリケーション名を指定します。
 > - scopes: 使用するプロファイルの一覧を指定します。
 
@@ -337,7 +337,7 @@ res/layout/activity_main.xml
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="availability"/>
-        
+
         <Button
             android:id="@+id/btn_authorization"
             android:layout_width="match_parent"
@@ -546,7 +546,7 @@ HOSTのライトを点灯します。<br>
 ライト点灯には以下のメソッドを使用します。
 
 > DConnectSDK#post(uri, entity)
-> 
+>
 > - uri: Device Connect ManagerへのリクエストURIを指定します。
 > - entity: POSTのBodyに送るエンティティを指定します。不要な場合にはnullを指定します。
 
@@ -586,7 +586,7 @@ HOSTのライトを消灯します。
 ライト消灯には以下のメソッドを使用します。
 
 > DConnectSDK#delete(uri)
-> 
+>
 > - uri: Device Connect ManagerへのリクエストURIを指定します。
 
 MainActivity.java
@@ -624,7 +624,7 @@ HOSTから加速度センサーのイベント受信するためには、WebSock
 WebSocketを接続するには以下のメソッドを使用します。
 
 > DConnectSDK#connectWebSocket(listener)
-> 
+>
 > - listener: WebSocketの接続・切断などのイベントを受け取るリスナーを指定します。
 
 WebSocketの接続・切断を行うためのボタンを追加します。
@@ -714,7 +714,7 @@ WebSocketを切断せずに終了した場合にはメモリリークになる�
 イベントの開始には以下のメソッドを使用します。
 
 > DConnectSDK.addEventListener(uri, listener)
-> 
+>
 > - uri: 開始するイベントへのURI
 > - listener: イベントの開始のレスポンス、イベントの受信を行うリスナー。
 
@@ -786,7 +786,7 @@ findViewById(R.id.btn_sensor_on).setOnClickListener(new View.OnClickListener() {
 イベントの停止には以下のメソッドを使用します。
 
 > DConnectSDK.removeEventListener(uri)
-> 
+>
 > - uri: 停止するイベントへのURI
 
 MainActivity.java
@@ -860,7 +860,7 @@ findViewById(R.id.btn_draw_image).setOnClickListener(new View.OnClickListener() 
 
         MultipartEntity entity = new MultipartEntity();
         entity.add("data", new BinaryEntity(getImage()));
-        
+
         sdk.post(builder.toString(), entity, new DConnectSDK.OnResponseListener() {
             @Override
             public void onResponse(DConnectResponseMessage response) {
@@ -894,4 +894,3 @@ private byte[] getImage() {
     return out.toByteArray();
 }
 ```
-
