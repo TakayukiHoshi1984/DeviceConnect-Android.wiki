@@ -8,3 +8,5 @@
         * [[v2.3.0|Plugin-Development-Manual-for-Plugin-SDK-ver-2.3.0]]
 1. [[ビルドマニュアル|Build Manuals]]
 1. [[ユーザーマニュアル|User Manuals]]
+    * [[Device Connect Manager|Device-Connect-Manager-Manual]]
+        * [[HTTPSサーバーとして起動する|How-to-Start-Device-Connect-as-HTTPS-Server]]
