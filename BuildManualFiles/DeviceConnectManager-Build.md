@@ -12,9 +12,8 @@
     </a>
 </center>
 
-#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては、ファイルパスが長すぎるためにエラーとなりますので、その場合はDeviceConnect-Androidをルートフォルダ(C:¥直下など）に展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
-詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
 ## <a name="section1"> 1. dConnectManagerのBuildに必要なパッケージ</a>
 
@@ -24,11 +23,15 @@ dConnectManagerのBuildに必要なパッケージは、以下の通りです。
 |:--|:--|
 |dConnectSDKAndroid|Androidに関する部分のSDK。|
 |dConnectDevicePluginSDK|デバイスプラグイン用のSDK。<br>上記のdConnectSDKAndroidをAndroidライブラリとして参照。|
+|dConnectServer|Device Connectサーバのインタフェース。|
 |dConnectServerNanoHttpd|Device Connectサーバの実装。|
+|dConnectLibStreaming|Device Connectのライブストリーミング用ライブラリ。|
+|dConnectDemoLib|Device Connectのサンプルアプリ用のライブラリ。|
+|dConnectDeviceHost|Hostプラグイン。Managerに同梱されるために必要となる。|
 
 ## <a name="section2">2. dConnectManagerのBuild手順</a>
 
-{レポジトリフォルダ}は、githubからプロジェクトをチェックアウトしたフォルダを指します。
+{レポジトリフォルダ}は、GitHubからプロジェクトをチェックアウトしたフォルダを指します。
 本書では、androidフォルダにプロジェクトをチェックアウトしたことを前提で説明を行います。
 
 ### <a name="section2.1"> 2.1 dConnectManagerのImport</a>
