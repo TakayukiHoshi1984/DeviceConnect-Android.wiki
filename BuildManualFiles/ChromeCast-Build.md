@@ -6,16 +6,16 @@
      * [2.3. dConnectDeviceChromeCast のImport](#section2.3)
      * [2.4. dConnectDeviceChromeCast のBuild](#section2.4)
 
-####※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
+#### ※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
 <img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
 </a><br>
-####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+
+#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては、ファイルパスが長すぎるためにエラーとなりますので、その場合はDeviceConnect-Androidをルートフォルダ(C:¥直下など）に展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
-詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
 
-##<a name="section1">1. dConnectChromeCastのBuildに必要なパッケージ</a>
+## <a name="section1">1. dConnectChromeCastのBuildに必要なパッケージ</a>
 
 dConnectChromeCastのBuildに必要なパッケージは以下の通りになります。<br>
 
@@ -23,7 +23,6 @@ dConnectChromeCastのBuildに必要なパッケージは以下の通りになり
 |:--|:--|
 |android-support-v7-appcompat|Compatibility ActionBar|
 |android-support-v7-mediarouter|Compatibility MediaRouter|
-|google-play-services_lib|Google Play services client jar|
 |dConnectDevicePluginSDK|デバイスプラグイン用のSDK。dConnectSDKAndroidをライブラリとして参照。|
 |dConnectSDKAndroid|Androidに関連する部分のSDK|
 
@@ -33,12 +32,13 @@ dConnectChromeCastのBuildに必要なパッケージは以下の通りになり
 {AndroidSDKのルートフォルダ}はAndroidSDKをインストールしたフォルダであることを前提で説明を行います。以下の画像では、sdkが{Android SDKのルートフォルダ}にあたります。
 
 
-###<a name="section2.1">2.1. Application IDの取得方法</a>
+### <a name="section2.1">2.1. Application IDの取得方法</a>
 ChromeCastを使用する場合は、Application IDを以下のサイトの手順により取得しなければいけません。
 https://developers.google.com/cast/docs/registration
 
 取得したApplication IDをChromeCastデバイスプラグインのプロジェクトのres/values/strings.xml
 の中のapplication_idに書き換えてください。
+
 ```xml
    	<string name="application_id">[YOUR APPLICATION ID]</string>
 ```
