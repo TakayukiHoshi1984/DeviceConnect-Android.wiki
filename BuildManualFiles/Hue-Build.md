@@ -94,4 +94,4 @@ Importが終わったら、このようなウィンドウが表示されます�
 <img src="BuildManualFiles/HueAndroid/HueImage9.png" border="0" width="316" alt="" />
 </a>
 
-####※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
+#### ※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。<br>
