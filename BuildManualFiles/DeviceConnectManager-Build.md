@@ -45,7 +45,7 @@ dConnectManagerは<br>
 
 ### <a name="section2.2"> 2.2 dConnectManagerのBuild</a>
 
-下の画像の赤く囲まれたところを押してください。Gradleビルドが始まります。
+以下のボタンを押してください。Gradleビルドが始まります。
 
 <center>
     <a href="BuildManualFiles/Common/AndroidStudioImage02.png" target="_blank">
@@ -59,17 +59,18 @@ dConnectManagerは<br>
         <img src="BuildManualFiles/Manager/ManagerImage02.png" border="0" width="316" alt="" />
     </a>
 </center>
-
+<br>
 <br>
 インストールするモジュールは以下の通りです。<br>
 インストールするモジュールを選択してください。<br>
+<br>
 
 |モジュール名|説明|
 |:--|:--|
 |dconnect-manager-app|Android端末向けDeviceConnectManager。|
 |dconnect-manager-app-things|AndroidThings向けDeviceConnectManager。|
 
-この状態になったら赤く囲まれているRunボタンを押してください。
+次に、Runボタンを押してください。
 
 <center>
     <a href="BuildManualFiles/Common/AndroidStudioImage03.png" target="_blank">
