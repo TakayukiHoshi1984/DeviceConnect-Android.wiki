@@ -48,11 +48,27 @@ dConnectDeviceFaBoは<br>
 </center>
 <br>
 
+インストールできるモジュールは以下の通りです。<br>
+インストールするモジュールを選択してください。<br>
+<br>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage15.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage15.png" border="0" width="316" alt="" />
+    </a>
+</center>
+<br>
+<br>
+
+|モジュール名|説明|
+|:--|:--|
+|plugin|Android端末向けFaBo Device Plug-in。|
+|things-plugin|AndroidThings向けFaBo Device Plug-in。|
+
 次に、[Edit Configurations...]を押してください。
 
 <center>
-    <a href="BuildManualFiles/Common/AndroidStudioImage06.png" target="_blank">
-        <img src="BuildManualFiles/Common/AndroidStudioImage06.png" border="0" width="144" alt="" />
+    <a href="BuildManualFiles/Common/AndroidStudioImage15.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage15.png" border="0" width="144" alt="" />
     </a>
 </center>
 
@@ -60,10 +76,19 @@ dConnectDeviceFaBoは<br>
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
 <center>
-    <a href="BuildManualFiles/Common/AndroidStudioImage07.png" target="_blank">
-        <img src="BuildManualFiles/Common/AndroidStudioImage07.png" border="0" width="364" alt="" />
+    <a href="BuildManualFiles/Common/AndroidStudioImage16.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage16.png" border="0" width="364" alt="" />
     </a>
 </center>
+
+things-pluginの場合の設定を行う場合も同じように操作してください。<br>
+
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage17.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage17.png" border="0" width="364" alt="" />
+    </a>
+</center>
+
 
 次に、Runボタンを押してください。
 
