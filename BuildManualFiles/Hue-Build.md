@@ -4,7 +4,7 @@
 * [2. プロジェクトのBuild手順](#section2)
      * [2.1. dConnectDeviceHue のImport](#section2.1)
      * [2.2. dConnectDeviceHue のBuild](#section2.2)
-
+     * [2.3. dConnectDeviceHue のBuild(Android Things)](#section2.3)
 
 ## <a name="section1"> 1. dConnectDeviceHueのBuildに必要なパッケージ</a>
 
@@ -88,3 +88,29 @@ dConnectDeviceHueは<br>
 </center>
 
 **※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。**<br>
+
+### <a name="section2.3">2.3 dConnectDeviceHue のBuild(Android Things)</a>
+
+Android Things版のビルドを行う場合は、まずAndroidStudioの左下の図の場所を押してBuild Variantsを表示する。<br>
+<br>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage18.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage18.png" border="0" width="316" alt="" />
+    </a>
+</center>
+
+Build Variantsを押してthingsDebugあるいはthingsReleaseを選択する。<br>
+<br>
+<center>
+    <a href="BuildManualFiles/HueAndroid/HueImage03.png" target="_blank">
+        <img src="BuildManualFiles/HueAndroid/HueImage03.png" border="0" width="316" alt="" />
+    </a>
+</center>
+<br>
+Build VariantsがthingsDebugあるいはthingsReleaseの状態でRunボタンを押すことでThings向けのDevice Plug-inをインストールすることができる。
+<br>
+<center>
+    <a href="BuildManualFiles/HueAndroid/HueImage04.png" target="_blank">
+        <img src="BuildManualFiles/HueAndroid/HueImage04.png" border="0" width="316" alt="" />
+    </a>
+</center>
