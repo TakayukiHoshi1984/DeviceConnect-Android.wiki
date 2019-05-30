@@ -52,17 +52,17 @@ dConnectDeviceHOGPは<br>
 次に、[Edit Configurations...]を押してください。
 
 <center>
-    <a href="BuildManualFiles/Common/AndroidStudioImage06.png" target="_blank">
-        <img src="BuildManualFiles/Common/AndroidStudioImage06.png" border="0" width="144" alt="" />
+    <a href="BuildManualFiles/Common/AndroidStudioImage14.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage14.png" border="0" width="144" alt="" />
     </a>
 </center>
 
-新しくウィンドウが出てきます。まず左側のAndroid App内のappを選択すると右側のような画面が出てきます。
+新しくウィンドウが出てきます。まず左側のAndroid App内のpluginを選択すると右側のような画面が出てきます。
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
 <center>
-    <a href="BuildManualFiles/Common/AndroidStudioImage07.png" target="_blank">
-        <img src="BuildManualFiles/Common/AndroidStudioImage07.png" border="0" width="364" alt="" />
+    <a href="BuildManualFiles/Common/AndroidStudioImage08.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage08.png" border="0" width="364" alt="" />
     </a>
 </center>
 
