@@ -50,7 +50,7 @@ dConnectDeviceAllJoynは<br>
 
 ### <a name="section2.2">2.2. dConnectDeviceAllJoynのBuild</a>
 
-下の画像の赤く囲まれたところを押してください。Gradleビルドが始まります。
+以下のボタンを押してください。Gradleビルドが始まります。
 
 <center>
     <a href="BuildManualFiles/Common/AndroidStudioImage02.png" target="_blank">
