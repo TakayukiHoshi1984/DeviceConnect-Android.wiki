@@ -17,7 +17,7 @@
     </a>
 </div>
 
-####※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
+#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては「パスが長すぎる」とエラーになりますので、その場合はDeviceConnect-Androidをルートフォルダに展開してください。<br>
 ※本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
 詳しくは<a href="http://windows.microsoft.com/ja-jp/windows/file-names-extensions-faq#1TC=windows-7" target="_blank">こちら</a>をご覧ください。
 
@@ -126,35 +126,3 @@ dConnectDevicePebble.pbw をコピーします。<br>
 </a>
 
 **pbwファイルは、デバイスプラグインをリリースビルドしないとインストールされませんので、ご注意ください。**
-
-## <a name="section4">4. 通信プログラム作成時の注意点</a>
-### <a name="section4.1">4.1 通信プログラム作成上の注意(Android側)</a>
-
-PebbleKit.sendDataToPebble(PebbleDictionary data) が送信を完了する前に、PebbleDictionary のインスタンスが消えてしまうと、壊れたデータが送られることになります。その時、Pebble 側は壊れたデータを受信した瞬間にハングアップします。
-
-対策としては、PebbleKit.sendDataToPebble() の直後で以下のいずれかの処理を入れます。
-
-- 送信後に、ACK/NACK/TIMEOUT を待たせてください
-- 2秒程度のSleepを入れてください(非推奨)
-- PebbleDictionary data を永続化させてください(クラス変数化)
-
-以下は、Pebble側がハングアップするコードになります。
-
-```java
-public void sendWeatherDataToWatch(final Intent response, String dates) {
-　 PebbleDictionary data = new PebbleDictionary();
-　 data.addInt8(0, (byte) 4);
-　 data.addString(1,"");
-　 final Timer timer = new Timer();
-　 TimerTask task = new TimerTask() {
-　　 @Override
-　　 public void run() {
-　　 PebbleKit.sendDataToPebble(getContext(), _UUID, data);
-　　　 //ここで、ACK/NACK/TIMEOUT を待ちます。
-　　　 //または、推奨できないが、2秒程度のSleepを入れてください。
-　　 }
-　 }
-　}//送信完了前にこのメソッドからリターンした場合、Pebbleが受信した瞬間にハングアップ
-```
-
-Pebble->Android の通信を 0.3秒毎に行っている最中、Android->Pebble の通信は失敗する確率が非常に高いです。このような場合には、Android側からの通信は遠慮がちになるようであるが、Androd->Pebble の送信回数が一定回数を超えると遠慮できずに、送信を行うようです。Android側で送信を、バッファリングするロジックがPebbleSDK 2.4.1 に入った可能性があります。
