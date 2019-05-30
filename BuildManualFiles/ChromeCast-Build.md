@@ -80,8 +80,7 @@ dConnectDeviceChromeCastは<br>
     </a>
 </center>
 
-app/res/values/strings.xmlの[YOUR APPLICATION ID]を[2.1.](#section2.1)で取得したApplication Idに書き換えてください。<br>
-書き換えができたら、Runボタンを押してください。
+最後に、Runボタンを押してください。
 
 <center>
     <a href="BuildManualFiles/Common/AndroidStudioImage03.png" target="_blank">
