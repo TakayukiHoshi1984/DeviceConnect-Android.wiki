@@ -4,15 +4,6 @@
      * [2.1. dConnectDeviceHOGPのImport](#section2.1)
      * [2.2. dConnectDeviceHOGPのBuild](#section2.2)
 
-**※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。**<br><br>
-<a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
-<img src="BuildManualFiles/img_DeviceConnectManager/utf-8.png" border="0" width="352" alt="" />
-</a><br><br>
-
-#### ※注意2：<br>Windowsでは展開するディレクトリ位置によっては、ファイルパスが長すぎるためにエラーとなりますので、その場合はDeviceConnect-Androidをルートフォルダ(C:¥直下など）に展開してください。<br>
-本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
-
-
 ## <a name="section1"> 1. Android HOGPのBuildに必要なパッケージ</a>
 dConnectDeviceHOGPのBuildに必要なパッケージは以下の通りになります。
 
@@ -30,51 +21,66 @@ dConnectDeviceHOGPのBuildに必要なパッケージは以下の通りになり
 まずAndroid Studioを起動してください。<br>
 Quick Startの[Open an existing Android Studio project]を選択してください。
 
-<a href="BuildManualFiles/HOGPAndroid/HOGPImage1.png" target="_blank">
-<img src="BuildManualFiles/HOGPAndroid/HOGPImage1.png" border="0" width="440" alt="" />
-</a>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage01.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage01.png" border="0" width="364" alt="" />
+    </a>
+</center>
+
 
 dConnectDeviceHOGPを選択してください。<br>
 dConnectDeviceHOGPは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceHOGPにあります。<br>
 
-<a href="BuildManualFiles/HOGPAndroid/HOGPImage2.png" target="_blank">
-<img src="BuildManualFiles/HOGPAndroid/HOGPImage2.png" border="0" width="440" alt="" />
+<center>
+<a href="BuildManualFiles/HOGPAndroid/HOGPImage01.png" target="_blank">
+<img src="BuildManualFiles/HOGPAndroid/HOGPImage01.png" border="0" width="443" alt="" />
 </a>
+</center>
 
 ### <a name="section2.2">2.2. dConnectDeviceHOGP のBuild</a>
 
-Importが終わったら、このようなウィンドウが表示されます。<br>
+以下のボタンを押してください。Gradleビルドが始まります。
 
-<a href="BuildManualFiles/HOGPAndroid/HOGPImage3.png" target="_blank">
-<img src="BuildManualFiles/HOGPAndroid/HOGPImage3.png" border="0" width="440" alt="" />
-</a>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage02.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage02.png" border="0" width="66" alt="" />
+    </a>
+</center>
+<br>
 
-赤く囲まれたところを押して[Edit Configurations...]を選択してください。
+次に、[Edit Configurations...]を押してください。
 
-<a href="BuildManualFiles/HOGPAndroid/HOGPImage4.png" target="_blank">
-<img src="BuildManualFiles/HOGPAndroid/HOGPImage4.png" border="0" width="440" alt="" />
-</a>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage06.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage06.png" border="0" width="144" alt="" />
+    </a>
+</center>
 
-新しくウィンドウが出てきます。<br>
-左側のAndroid App内のpluginを選択すると右側のような画面が出てきます。<br>
-そこで、Launch Optionsの設定に[Nothing]を選択してOKを押してください。
+新しくウィンドウが出てきます。まず左側のAndroid App内のappを選択すると右側のような画面が出てきます。
+そこで、[Do not launch Activity]を選択してOKを押してください。
 
-<a href="BuildManualFiles/HOGPAndroid/HOGPImage5.png" target="_blank">
-<img src="BuildManualFiles/HOGPAndroid/HOGPImage5.png" border="0" width="440" alt="" />
-</a>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage07.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage07.png" border="0" width="364" alt="" />
+    </a>
+</center>
 
-そうするとこの画面に戻ります。<br>
-この状態になったら赤く囲まれているRunボタンを押してください。
+次に、Runボタンを押してください。
 
-<a href="BuildManualFiles/BuildManualFiles/HOGPAndroid/HOGPImage6.png" target="_blank">
-<img src="BuildManualFiles/HOGPAndroid/HOGPImage6.png" border="0" width="440" alt="" />
-</a>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage03.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage03.png" border="0" width="50" alt="" />
+    </a>
+</center>
+
 
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたい端末を選んでOKをクリックしてください。
 
-<a href="BuildManualFiles/HOGPAndroid/HOGPImage7.png" target="_blank">
-<img src="BuildManualFiles/HOGPAndroid/HOGPImage7.png" border="0" width="440" alt="" />
-</a>
+<center>
+    <a href="BuildManualFiles/Common/AndroidStudioImage09.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage09.png" border="0" width="316" alt="" />
+    </a>
+</center>
 
-**※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。**
+**※注意：setting.gradleファイルはレポジトリ上の構成でビルドできるように設定されているため、ディレクトリ構造を変えてビルドするときはsetting.gradleファイルを適宜書き換えてください。**<br>
