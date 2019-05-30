@@ -59,7 +59,7 @@ dConnectDeviceAllJoynは<br>
 </center>
 <br>
 
-次に、赤く囲まれているRunボタンを押してください。
+次に、Runボタンを押してください。
 
 <center>
     <a href="BuildManualFiles/Common/AndroidStudioImage03.png" target="_blank">
