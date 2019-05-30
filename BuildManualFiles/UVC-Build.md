@@ -18,7 +18,7 @@
 本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
 
 
-##<a name="section1"> 1. Android UVCプラグインのBuildに必要なパッケージ</a>
+## <a name="section1"> 1. Android UVCプラグインのBuildに必要なパッケージ</a>
 Android UVCプラグインのBuildに必要なパッケージは以下の通りになります。なお、本プラグインのプロジェクト設定では以下のパッケージは自動的にインポートされるため、手動でインポートする必要はありません。
 
 ### <a name="section1.1"> 1.1. Device Connect SDK</a><br>
