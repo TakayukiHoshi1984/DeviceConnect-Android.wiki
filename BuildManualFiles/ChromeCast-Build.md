@@ -66,8 +66,8 @@ dConnectDeviceChromeCastは<br>
 次に、[Edit Configurations...]を押してください。
 
 <center>
-    <a href="BuildManualFiles/Common/AndroidStudioImage07.png" target="_blank">
-        <img src="BuildManualFiles/Common/AndroidStudioImage07.png" border="0" width="364" alt="" />
+    <a href="BuildManualFiles/Common/AndroidStudioImage06.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage06.png" border="0" width="144" alt="" />
     </a>
 </center>
 
@@ -75,8 +75,8 @@ dConnectDeviceChromeCastは<br>
 そこで、[Do not launch Activity]を選択してOKを押してください。
 
 <center>
-    <a href="BuildManualFiles/Common/AndroidStudioImage06.png" target="_blank">
-        <img src="BuildManualFiles/Common/AndroidStudioImage06.png" border="0" width="144" alt="" />
+    <a href="BuildManualFiles/Common/AndroidStudioImage07.png" target="_blank">
+        <img src="BuildManualFiles/Common/AndroidStudioImage07.png" border="0" width="364" alt="" />
     </a>
 </center>
 
