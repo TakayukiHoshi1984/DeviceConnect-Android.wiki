@@ -44,9 +44,11 @@ dConnectDeviceAllJoynを選択してください。<br>
 dConnectDeviceAllJoynは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceAllJoynにあります。
 
+<center>
 <a href="BuildManualFiles/AllJoynAndroid/AllJoynImage01.png" target="_blank">
 <img src="BuildManualFiles/AllJoynAndroid/AllJoynImage01.png" border="0" width="443" alt="" />
 </a>
+</center>
 
 ### <a name="section2.2">2.2. dConnectDeviceAllJoynのBuild</a>
 
