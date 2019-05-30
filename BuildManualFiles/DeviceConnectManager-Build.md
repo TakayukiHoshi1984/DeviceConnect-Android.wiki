@@ -53,16 +53,15 @@ dConnectManagerは<br>
     </a>
 </center>
 <br>
-
+インストールするモジュールは以下の通りです。<br>
+インストールするモジュールを選択してください。<br>
+<br>
 <center>
     <a href="BuildManualFiles/Manager/ManagerImage02.png" target="_blank">
         <img src="BuildManualFiles/Manager/ManagerImage02.png" border="0" width="316" alt="" />
     </a>
 </center>
 <br>
-<br>
-インストールするモジュールは以下の通りです。<br>
-インストールするモジュールを選択してください。<br>
 <br>
 
 |モジュール名|説明|
