@@ -49,9 +49,11 @@ dConnectDeviceChromeCastを選択してください。<br>
 dConnectDeviceChromeCastは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceChromeCastにあります。<br>
 
+<center>
 <a href="BuildManualFiles/ChromeCastAndroid/ChromeCastImage01.png" target="_blank">
 <img src="BuildManualFiles/ChromeCastAndroid/ChromeCastImage01.png" border="0" width="443" alt="" />
 </a>
+</center>
 
 ### <a name="section2.3">2.3 dConnectDeviceChromeCastのBuild</a>
 以下のボタンを押してください。Gradleビルドが始まります。
