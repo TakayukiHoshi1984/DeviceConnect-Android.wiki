@@ -74,8 +74,8 @@ dConnectDeviceHitoeは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceHitoeにあります。
 
 <center>
-    <a href="BuildManualFiles/HitoeAndroid/HitoeImage2.png" target="_blank">
-        <img src="BuildManualFiles/HitoeAndroid/HitoeImage2.png" border="0" width="364" alt="" />
+    <a href="BuildManualFiles/HitoeAndroid/HitoeImage01.png" target="_blank">
+        <img src="BuildManualFiles/HitoeAndroid/HitoeImage01.png" border="0" width="364" alt="" />
     </a>
 </center>
 
