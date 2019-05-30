@@ -2,8 +2,8 @@
 * [1. dConnectIRKitのBuildに必要なパッケージ](#section1)
 * [2. プロジェクトのImport手順](#section2)
   * [2.1. IRKitのAPI Keyの取得方法](#section2.1)
-  * [2.2. dConnectDeviceIrKitのImport](#section2.2)
-  * [2.3. dConnectDeviceIrKitのBuild](#section2.3)
+  * [2.2. dConnectDeviceIRKitのImport](#section2.2)
+  * [2.3. dConnectDeviceIRKitのBuild](#section2.3)
 
 #### ※注意1：<br>本Projectの文字コードはUTF-8を使用しています。ビルドエラーが表示される場合は、AndroidStudioの文字コードをUTF-8に設定してください。<br>
 <a href="BuildManualFiles/img_DeviceConnectManager/utf-8.png" target="_blank">
@@ -52,7 +52,7 @@ Quick Startの[Open an existing Android Studio project]を選択してくださ�
 
 dConnectDeviceIrKitを選択してください。<br>
 dConnectDeviceIrKitは<br>
-{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceIrKitにあります。
+{レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceIRKitにあります。
 
 <a href="BuildManualFiles/IRKItAndroid/IrkitImage2.png" target="_blank">
 <img src="BuildManualFiles/IRKItAndroid/IrkitImage2.png" border="0" width="443" alt="" />
