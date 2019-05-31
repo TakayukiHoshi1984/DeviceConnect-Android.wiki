@@ -36,9 +36,6 @@ dConnectDeviceSonySWを選択してください。
 dConnectDeviceSonySWは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceSonySWにあります。
 
-<a href="BuildManualFiles/SonySWAndroid/SWImage2.png" target="_blank">
-<img src="BuildManualFiles/SonySWAndroid/SWImage2.png" border="0" width="300" alt="" />
-</a>
 <center>
 <a href="BuildManualFiles/SonySWAndroid/SonySWImage01.png" target="_blank">
 <img src="BuildManualFiles/SonySWAndroid/SonySWImage01.png" border="0" width="443" alt="" />
