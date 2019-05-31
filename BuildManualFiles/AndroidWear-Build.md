@@ -91,7 +91,7 @@ dConnectDeviceWearを選択してください。dConnectDeviceWearは<br>
 
 ## <a name="section3">3 dConnectWearWatchのBuild手順</a>
  dConnectDeviceWearは、AndroidWearを操作するためのアプリとしてdConnectWearWatchというアプリをビルドし、AndroidWearにインストールする必要があります。
- 
+
 dConnectWearWatchのBuild手順については、[こちら](https://github.com/DeviceConnect/DeviceConnect-Common/wiki/1.2.AndroidWear)を参照してください。
 
 <b>Android側とAndroidWear側のアプリは、それぞれ同じ証明書を使ったものでしか通信を行うことができないため、注意してください。</b>
@@ -105,30 +105,29 @@ dConnectWearWatchのBuild手順については、[こちら](https://github.com/
 2. Android端末側にdConnectDeviceAndroidWearをインストールする。
 3. AndroidWear側のアプリ一覧画面を開く。
 
-<a href="BuildManualFiles/WearAndroid/WearImage10.png" target="_blank">
-<img src="BuildManualFiles/WearAndroid/WearImage10.png" border="0" width="320" alt="" />
+<a href="BuildManualFiles/WearAndroid/AndroidWearImage05.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/AndroidWearImage05.png" border="0" width="320" alt="" />
 </a>
 
 4. GooglePlayアイコンをタップする。
 
-<a href="BuildManualFiles/WearAndroid/WearImage11.png" target="_blank">
-<img src="BuildManualFiles/WearAndroid/WearImage11.png" border="0" width="320" alt="" />
+<a href="BuildManualFiles/WearAndroid/AndroidWearImage06.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/AndroidWearImage06.png" border="0" width="320" alt="" />
 </a>
 
 5. 同意するをタップする。
 
-<a href="BuildManualFiles/WearAndroid/WearImage12.png" target="_blank">
-<img src="BuildManualFiles/WearAndroid/WearImage12.png" border="0" width="320" alt="" />
+<a href="BuildManualFiles/WearAndroid/AndroidWearImage07.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/AndroidWearImage07.png" border="0" width="320" alt="" />
 </a>
 
 6. 次に開く画面を下にスクロールするとdConnectDeviceAndroidWearが存在しているので、それをタップする。
 
-<a href="BuildManualFiles/WearAndroid/WearImage13.png" target="_blank">
-<img src="BuildManualFiles/WearAndroid/WearImage13.png" border="0" width="320" alt="" />
+<a href="BuildManualFiles/WearAndroid/AndroidWearImage08.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/AndroidWearImage08.png" border="0" width="320" alt="" />
 </a>
-<a href="BuildManualFiles/WearAndroid/WearImage14.png" target="_blank">
-<img src="BuildManualFiles/WearAndroid/WearImage14.png" border="0" width="320" alt="" />
+<a href="BuildManualFiles/WearAndroid/AndroidWearImage09.png" target="_blank">
+<img src="BuildManualFiles/WearAndroid/AndroidWearImage09.png" border="0" width="320" alt="" />
 </a><br>
 
 7. インストールが完了するのを待つとDeviceConnectのAPIが使用できるようになる。
-

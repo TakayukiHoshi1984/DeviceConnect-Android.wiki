@@ -35,8 +35,8 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 ```
 
 <center>
-<a href="BuildManualFiles/HitoeAndroid/HitoeImage10.png" target="_blank">
-<img src="BuildManualFiles/HitoeAndroid/HitoeImage10.png" border="0" width="699" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage02.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage02.png" border="0" width="699" alt="" />
 </a>
 </center>
 
@@ -53,8 +53,8 @@ Hitoeのサンプルアプリは、以下のサイトで公開されています
 ```
 
 <center>
-<a href="BuildManualFiles/HitoeAndroid/HitoeImage11.png" target="_blank">
-<img src="BuildManualFiles/HitoeAndroid/HitoeImage11.png" border="0" width="699" alt="" />
+<a href="BuildManualFiles/HitoeAndroid/HitoeImage03.png" target="_blank">
+<img src="BuildManualFiles/HitoeAndroid/HitoeImage03.png" border="0" width="699" alt="" />
 </a>
 </center>
 
