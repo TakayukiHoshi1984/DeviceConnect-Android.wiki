@@ -47,10 +47,6 @@ dConnectDeviceIrKitを選択してください。<br>
 dConnectDeviceIrKitは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceIRKitにあります。
 
-<a href="BuildManualFiles/IRKItAndroid/IrkitImage2.png" target="_blank">
-<img src="BuildManualFiles/IRKItAndroid/IrkitImage2.png" border="0" width="443" alt="" />
-</a>
-
 <center>
 <a href="BuildManualFiles/IRKItAndroid/IRKitImage01.png" target="_blank">
 <img src="BuildManualFiles/IRKItAndroid/IRKitImage01.png" border="0" width="443" alt="" />
