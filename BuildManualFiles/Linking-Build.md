@@ -68,9 +68,6 @@ dConnectDeviceLinkingを選択してください。<br>
 dConnectDeviceLinkingは<br>
 {レポジトリフォルダ}/dConnectDevicePlugin/dConnectDeviceLinkingにあります。<br>
 <br>
-<a href="BuildManualFiles/LinkingAndroid/LinkingImage002.png" target="_blank">
-<img src="BuildManualFiles/LinkingAndroid/LinkingImage002.png" border="0"
- width="443" alt="" /></a>
 
 <center>
 <a href="BuildManualFiles/LinkingAndroid/LinkingImage01.png" target="_blank">
