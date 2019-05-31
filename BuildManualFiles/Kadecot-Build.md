@@ -5,7 +5,7 @@
    * [2.1. dConnectDeviceKadecotのImport](#section2.1)
    * [2.2. dConnectDeviceKadecotのBuild](#section2.2)
 
-**現在、Kadecotプロジェクトは終了しているため、このプラグインは動作させることができません。**
+**現在(2019年5月)、Kadecotプロジェクトは終了しているため、このプラグインは動作させることができません。**
 
 ## 参考:
 * [https://qiita.com/sgrowd/items/d173fefce48b08444835](https://qiita.com/sgrowd/items/d173fefce48b08444835)
