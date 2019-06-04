@@ -126,7 +126,7 @@ dConnectDeviceWearを選択してください。dConnectDeviceWearは<br>
 その後、このような画面が出てくるので、[Choose a running device]にチェックを入れて、インストールしたいAndroidWear端末を選んでOKをクリックしてください。
 
 <center>
-    <a href="BuildManualFiles/Common/AndroidStudioImage06.png" target="_blank">
-        <img src="BuildManualFiles/Common/AndroidStudioImage06.png" border="0" width="316" alt="" />
+    <a href="BuildManualFiles/WearAndroid/AndroidWearImage06.png" target="_blank">
+        <img src="BuildManualFiles/WearAndroid/AndroidWearImage06.png" border="0" width="316" alt="" />
     </a>
 </center>
