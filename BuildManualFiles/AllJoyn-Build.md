@@ -19,11 +19,11 @@ Android AllJoynプラグインのBuildに必要なパッケージは以下の通
 ### <a name="section1.2"> 1.2. 外部SDK</a>
 |項目|説明|
 |:--|:--|
-|AllJoyn Core SDK for Android|Android端末からAllJoyn機器にアクセスするためのAPIを提供するSDK。|
+|AllJoyn Core SDK for Android v15.04|Android端末からAllJoyn機器にアクセスするためのAPIを提供するSDK。|
 
 **現在、最新版のAllJoyn Core SDK for Androidには対応できていません。**<br>
 <br>
-参考：[AllJoyn Core SDK for Android v15.04](https://github.com/alljoyn/core-alljoyn/tree/RB15.04)
+参考：[AllJoyn Core SDK for Android](https://github.com/alljoyn/core-alljoyn/tree/RB15.04)
 
 ## <a name="section2"> 2. プロジェクトのBuild手順</a><br>
 {レポジトリフォルダ}は、githubからプロジェクトをチェックアウトしたフォルダを指します。<br>
