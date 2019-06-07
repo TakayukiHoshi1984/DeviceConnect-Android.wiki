@@ -15,7 +15,7 @@ Android HVCプラグインのBuildに必要なパッケージは以下の通り�
 |dConnectSDKAndroid|Androidに関連する部分のSDK|
 |usb-serial-for-android|AndroidでUSBシリアル通信をサポートするライブラリ。|
 
-**OMRON 社より HVC-P の販売が2018年3月をもって終了しているため、新規に購入することができませんのでご注意ください。**<br>
+**OMRON 社より HVC-P の販売が2018年3月をもって終了しているため、新規に購入することができない可能性があります。**<br>
 [HVC-Pサポート情報](https://plus-sensing.omron.co.jp/product/hvc-p.html)
 
 ## <a name="section2"> 2. プロジェクトのBuild手順</a>
