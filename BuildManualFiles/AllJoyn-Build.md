@@ -22,6 +22,7 @@ Android AllJoynプラグインのBuildに必要なパッケージは以下の通
 |AllJoyn Core SDK for Android|Android端末からAllJoyn機器にアクセスするためのAPIを提供するSDK。|
 
 **現在、最新版のAllJoyn Core SDK for Androidには対応できていません。**<br>
+**DeviceConnectのAllJoynプラグインは、v15.04を使用しています。**<br>
 <br>
 参考：[AllJoyn Core SDK for Android](https://github.com/alljoyn/core-alljoyn)
 
