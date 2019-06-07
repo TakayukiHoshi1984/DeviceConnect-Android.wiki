@@ -23,6 +23,9 @@ Android HVC-C2WプラグインのBuildに必要なパッケージは以下の通
 HVC-C2Wでは、API KeyとAPP IDを取得しなければなりません。<br>
 こちらから開発者登録し、API KeyとAPP IDを取得してください。<br>
 [Sensing Egg Project](https://plus-sensing.omron.co.jp/member/index.php?toid=PC_LOGIN&fromid=PC_LOGIN)
+**現在、2019年5月末をもってAPIキーの発行が停止しているため、新規に使えない可能性があります。**
+[HVC-C2Wサポート情報](https://plus-sensing.omron.co.jp/news/201904_hvc-support/)
+
 
 プロジェクトの/res/values/strings.xmlの以下の要素を取得したAPI KeyとAPP IDで書き換える必要があります。
 
