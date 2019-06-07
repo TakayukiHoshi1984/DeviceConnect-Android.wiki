@@ -24,7 +24,7 @@ HVC-C2Wでは、API KeyとAPP IDを取得しなければなりません。<br>
 こちらから開発者登録し、API KeyとAPP IDを取得してください。<br>
 [Sensing Egg Project](https://plus-sensing.omron.co.jp/member/index.php?toid=PC_LOGIN&fromid=PC_LOGIN)<br><br>
 
-**現在、2019年5月末をもってAPIキーの発行が停止しているため、新規に使えない可能性があります。**<br>
+**2019年5月末をもってAPIキーの発行が停止しているため、新規に使えない可能性があります。**<br>
 [HVC-C2Wサポート情報](https://plus-sensing.omron.co.jp/news/201904_hvc-support/)
 
 
