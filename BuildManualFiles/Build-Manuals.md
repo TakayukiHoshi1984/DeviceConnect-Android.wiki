@@ -3,9 +3,7 @@
 ## 目次
 
  * [[DeviceConnectManager|DeviceConnectManager-Build]]
- * [[AllJoyn|AllJoyn-Build]]
  * [[ChromeCast|ChromeCast-Build]]
- * [[F-PLUG|F-PLUG-Build]]
  * [[FaBo|FaBo-Build]]
  * [[HeartRateDevice|HeartRateDevice-Build]]
  * [[Hitoe|Hitoe-Build]]
@@ -15,11 +13,7 @@
  * [[HVCC2WDevice|HVCC2WDevice-Build]]
  * [[HVCPDevice|HVCPDevice-Build]]
  * [[IRKit|IRKit-Build]]
- * [[Kadecot|Kadecot-Build]]
  * [[Linking|Linking-Build]]
- * [[Pebble|Pebble-Build]]
- * [[SonyCamera|SonyCamera-Build]]
- * [[SonySW|SonySW-Build]]
  * [[Sphero|Sphero-Build]]
  * [[AndroidWear|AndroidWear-Build]]
  * [[Theta|Theta-Build]]
