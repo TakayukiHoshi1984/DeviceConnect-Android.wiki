@@ -6,7 +6,6 @@
  * [[ChromeCast|ChromeCast-Build]]
  * [[FaBo|FaBo-Build]]
  * [[HeartRateDevice|HeartRateDevice-Build]]
- * [[Hitoe|Hitoe-Build]]
  * [[HOGP|HOGP-Build]]
  * [[Hue|Hue-Build]]
  * [[IRKit|IRKit-Build]]
