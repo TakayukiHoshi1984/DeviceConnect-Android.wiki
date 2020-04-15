@@ -26,4 +26,20 @@
 </center>
 
 #### 注意2：<br>Windowsでは展開するディレクトリ位置によっては、ファイルパスが長すぎるためにエラーとなりますので、その場合はDeviceConnect-Androidをルートフォルダ(C:¥直下など）に展開してください。<br>
-本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。
+本エラーは、バージョンに関わらず、すべてのWindowsで発生する可能性がありますので、ご注意ください。<br>
+
+
+#### 注意3:<br>各プラグインをビルドするためには、GitHubアカウントが必要です。
+ビルドには、GitHubアカウントとトークンが必要になります。
+以下の手順により、プロジェクトでGitHubアカウントとトークンの設定を行ってください。
+
+1. GitHubの[Settings] > [Developer settings] > [Personal access tokens] から作成します。
+2. scopeは`repo`、`write:packages`、`read:packages`にチェックを付けて生成してください。
+3. プロジェクトのルートディレクトリに`github.properties`というファイルを作成して配置してください。
+4. github.propertiesにユーザ名とトークンを入力してください。
+
+```
+gpr.usr={ GitHubユーザ名 }
+gpr.key={ トークン }
+```
+
