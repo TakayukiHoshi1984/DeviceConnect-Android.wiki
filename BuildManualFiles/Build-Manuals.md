@@ -43,3 +43,9 @@ gpr.usr={ GitHubユーザ名 }
 gpr.key={ トークン }
 ```
 
+以下のように環境変数を設定することで、github.propertiesの追加を省略することができます。
+
+```sh
+$ export GPR_USER={ GitHubユーザ名 }
+$ export GPR_API_KEY={ トークン }
+```
