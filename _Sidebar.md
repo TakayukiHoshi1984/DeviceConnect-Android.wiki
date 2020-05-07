@@ -1,6 +1,6 @@
 1. [[Manager・プラグイン間通信フォーマット|Manager-Plugin-Communication-Format]]
 1. [[開発マニュアル|Development Manual]]
-    * [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio-222]]
+    * [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio-232]]
     * [[デバイスプラグイン開発マニュアル|DevicePlugin-Manual]]
         * [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
         * [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
