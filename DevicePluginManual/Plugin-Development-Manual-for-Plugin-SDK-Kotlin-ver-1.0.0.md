@@ -6,7 +6,7 @@ DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグイン�
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
 
-* Java
+* Kotlin
 * Android フレームワーク
 * Android Studio
 * Swagger
