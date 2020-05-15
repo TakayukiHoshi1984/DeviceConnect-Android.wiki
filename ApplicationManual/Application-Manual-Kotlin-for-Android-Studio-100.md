@@ -90,8 +90,8 @@ $ git clone https://github.com/DeviceConnect/DeviceConnect-Android.git
 
 Android Studio で /DeviceConnect-Android/dConnectManager/dConnectManager にあるプロジェクトを開きます。
 
-<a href="ApplicationManual/ApplicationManualKotlin/AndroidStudio_01.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManualKotlin/AndroidStudio_01.png" border="0" width="400" alt="" />
+<a href="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_01.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_01.png" border="0" width="400" alt="" />
 </a>
 
 <a href="ApplicationManual/ApplicationManual/image45.png" target="_blank">
@@ -100,8 +100,8 @@ Android Studio で /DeviceConnect-Android/dConnectManager/dConnectManager にあ
 
 dconnect-manager-appを実行することで、Device Connect Manager がインストールされます。
 
-<a href="ApplicationManual/ApplicationManualKotlin/AndroidStudio_03.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManualKotlin/AndroidStudio_03.png" border="0" width="400" alt="" />
+<a href="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_03.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_03.png" border="0" width="400" alt="" />
 </a>
 
 ### <a name="section2_3_2">2.3.2 Device Connect Managerの起動</a>
@@ -132,8 +132,8 @@ Device Connect Manager の起動を行うとサービスのリストの中にHOS
 
 Android Studio の[Start a new Android Studio project]を選択します。
 
-<a href="ApplicationManual/ApplicationManualKotlin/AndroidStudio_02.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManualKotlin/AndroidStudio_02.png" border="0" width="480" alt="" />
+<a href="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_02.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_02.png" border="0" width="480" alt="" />
 </a>
 
 Application Name, Project locationを入力します。<br>
@@ -147,15 +147,15 @@ Project locationはサンプルアプリケーションのソースコードを�
 
 Empty Activityを選択します。
 
-<a href="ApplicationManual/ApplicationManualKotlin/AndroidStudio_04.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManualKotlin/AndroidStudio_04.png" border="0" width="480" alt="" />
+<a href="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_04.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_04.png" border="0" width="480" alt="" />
 </a>
 
 Application Name,Package Nameなどを入力して下さい。<br>
 今回はKotlinを使用するため、LanguageをKotlinにしてください。
 
-<a href="ApplicationManual/ApplicationManualKotlin/AndroidStudio_05.png" target="_blank">
-    <img src="ApplicationManual/ApplicationManualKotlin/AndroidStudio_05.png" border="0" width="480" alt="" />
+<a href="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_05.png" target="_blank">
+    <img src="ApplicationManual/ApplicationManualKotlin100/AndroidStudio_05.png" border="0" width="480" alt="" />
 </a>
 
 Finish ボタンを押下して、プロジェクトを作成します。
@@ -188,26 +188,26 @@ build.gradleに以下の記述をすることで、Device Connect SDK for Androi
 
 ```java
 android {
-	...
-	repositories {
-	        maven {
-	            name = "dConnectSDKForAndroid"
-	            /** Configure path of your package repository on Github
-	             *  Replace GITHUB_USERID with your/organisation Github userID and REPOSITORY with the repository name on GitHub
-	             */
-	            url = uri("https://maven.pkg.github.com/DeviceConnect/DeviceConnect-Android")
+    ...
+    repositories {
+	 maven {
+	      name = "dConnectSDKForAndroid"
+	      /** Configure path of your package repository on Github
+	      *  Replace GITHUB_USERID with your/organisation Github userID and REPOSITORY with the repository name on GitHub
+	      */
+	      url = uri("https://maven.pkg.github.com/DeviceConnect/DeviceConnect-Android")
 
-	            credentials {
-	                /**Create github.properties in root project folder file with gpr.usr=GITHUB_USER_ID  & gpr.key=PERSONAL_ACCESS_TOKEN**/
-	                username = githubProperties['gpr.usr'] ?: System.getenv("GPR_USER")
-	                password = githubProperties['gpr.key'] ?: System.getenv("GPR_API_KEY")
-	            }
-	        }
-	}
+	      credentials {
+	           /**Create github.properties in root project folder file with gpr.usr=GITHUB_USER_ID  & gpr.key=PERSONAL_ACCESS_TOKEN**/
+	           username = githubProperties['gpr.usr'] ?: System.getenv("GPR_USER")
+	           password = githubProperties['gpr.key'] ?: System.getenv("GPR_API_KEY")
+	       }
+	    }
+    }
 }
 
 dependencies {
-	implementation 'org.deviceconnect:dconnect-sdk-for-android:2.3.2'
+    implementation 'org.deviceconnect:dconnect-sdk-for-android:2.3.2'
 }
 ```
 
@@ -387,7 +387,7 @@ res/layout/activity_main.xml
 MainActivity.java
 
 ```kotlin
-		btnAuthorization.setOnClickListener {
+   btnAuthorization.setOnClickListener {
       val appName: String? = "ExampleApp"
       val scopes:Array<String?> = arrayOf("serviceDiscovery", "serviceInformation", "light", "deviceOrientation", "canvas")
       sdk.authorization(appName, scopes, object: OnAuthorizationListener {
@@ -479,21 +479,21 @@ MainActivity.kt
 
 ```kotlin
 btnSeviceDiscovery.setOnClickListener {
-		sdk.serviceDiscovery {
-				if (it.result == DConnectMessage.RESULT_OK) {
-						for (obj in it.getList("services")) {
-								val service = obj as DConnectMessage
-								log("----")
-								log("serviceId: " + service.getString("id"))
-								log("name: " + service.getString("name"))
-								if (service.getString("name").equals("Host")) {
-										serviceId = service.getString("id")
-								}
-						}
-				} else {
-						log("Failed to get a services. message=" + it.getString("errorMessage"))
-				}
+    sdk.serviceDiscovery {
+        if (it.result == DConnectMessage.RESULT_OK) {
+            for (obj in it.getList("services")) {
+		val service = obj as DConnectMessage
+		log("----")
+		log("serviceId: " + service.getString("id"))
+		log("name: " + service.getString("name"))
+		if (service.getString("name").equals("Host")) {
+		    serviceId = service.getString("id")
 		}
+	    }
+	} else {
+	    log("Failed to get a services. message=" + it.getString("errorMessage"))
+	}
+   }
 }
 ```
 
@@ -555,17 +555,17 @@ MainActivity.kt
 
 ```kotlin
 btnLightOn.setOnClickListener {
-		val builder = sdk.createURIBuilder()
-		builder.profile = "light"
-		builder.serviceId = serviceId
+    val builder = sdk.createURIBuilder()
+    builder.profile = "light"
+    builder.serviceId = serviceId
 
-		sdk.post(builder.toString(), null) {
-				if (it.result == DConnectMessage.RESULT_OK) {
-						log("Success.")
-				} else {
-						log("Failed to turn on a light. message=" + it.getString("errorMessage"))
-				}
-		}
+    sdk.post(builder.toString(), null) {
+        if (it.result == DConnectMessage.RESULT_OK) {
+	    log("Success.")
+	} else {
+	    log("Failed to turn on a light. message=" + it.getString("errorMessage"))
+	}
+    }
 }
 ```
 
@@ -588,17 +588,17 @@ MainActivity.kt
 
 ```kotlin
 btnLightOff.setOnClickListener {
-		val builder = sdk.createURIBuilder()
-		builder.profile = "light"
-		builder.serviceId = serviceId
+    val builder = sdk.createURIBuilder()
+    builder.profile = "light"
+    builder.serviceId = serviceId
 
-		sdk.delete(builder.toString()) {
-				if (it.result == DConnectMessage.RESULT_OK) {
-						log("Success.")
-				} else {
-						log("Failed to turn on a light. message=" + it.getString("errorMessage"))
-				}
-		}
+    sdk.delete(builder.toString()) {
+        if (it.result == DConnectMessage.RESULT_OK) {
+            log("Success.")
+        } else {
+            log("Failed to turn on a light. message=" + it.getString("errorMessage"))
+	}
+    }
 }
 ```
 
@@ -645,20 +645,20 @@ MainActivity.kt
 
 ```kotlin
 btnWebsocketConnect.setOnClickListener {
-		 sdk.connectWebSocket(object : OnWebSocketListener {
-				 override fun onOpen() {
-						 log("Websocket is open.")
-				 }
+    sdk.connectWebSocket(object : OnWebSocketListener {
+        override fun onOpen() {
+            log("Websocket is open.")
+	}
 
-				 override fun onClose() {
-						 log("Websocket is close.")
-				 }
+        override fun onClose() {
+	    log("Websocket is close.")
+	}
 
-				 override fun onError(e: Exception) {
-						 log("Websocket is error. e=" + e.message)
-				 }
-		 })
- }
+	override fun onError(e: Exception) {
+	    log("Websocket is error. e=" + e.message)
+	}
+    })
+}
 ```
 
 イベント開始後にWebSocketが切断された場合には、同じオリジンで登録されているイベントが全て解除されます。<br>
@@ -680,7 +680,7 @@ MainActivity.kt
 
 ```kotlin
 btnWebsocketDisconnect.setOnClickListener {
-	 sdk.disconnectWebSocket();
+    sdk.disconnectWebSocket();
 }
 ```
 
@@ -728,23 +728,23 @@ MainActivity.kt
 
 ```kotlin
 btnSensorOn.setOnClickListener {
-		val builder = sdk.createURIBuilder()
-		builder.profile = "deviceOrientation"
-		builder.attribute = "onDeviceOrientation"
-		builder.serviceId = serviceId
-		sdk.addEventListener(builder.toString(), object : OnEventListener {
-				override fun onMessage(message: DConnectEventMessage) {
-						log("Event: $message")
-				}
+    val builder = sdk.createURIBuilder()
+    builder.profile = "deviceOrientation"
+    builder.attribute = "onDeviceOrientation"
+    builder.serviceId = serviceId
+    sdk.addEventListener(builder.toString(), object : OnEventListener {
+        override fun onMessage(message: DConnectEventMessage) {
+             log("Event: $message")
+	}
 
-				override fun onResponse(response: DConnectResponseMessage) {
-						if (response.result == DConnectMessage.RESULT_OK) {
-								log("Success to add event.")
-						} else {
-								log("Failed to add event. message=" + response.getString("errorMessage"))
-						}
-				}
-		})
+        override fun onResponse(response: DConnectResponseMessage) {
+	     if (response.result == DConnectMessage.RESULT_OK) {
+	         log("Success to add event.")
+	     } else {
+                 log("Failed to add event. message=" + response.getString("errorMessage"))
+	     }
+        }
+   })
 }
 ```
 
@@ -768,11 +768,11 @@ MainActivity.kt
 
 ```kotlin
 btnSensorOff.setOnClickListener {
-		val builder = sdk.createURIBuilder()
-		builder.profile = "deviceOrientation"
-		builder.attribute = "onDeviceOrientation"
-		builder.serviceId = serviceId
-		sdk.removeEventListener(builder.toString())
+    val builder = sdk.createURIBuilder()
+    builder.profile = "deviceOrientation"
+    builder.attribute = "onDeviceOrientation"
+    builder.serviceId = serviceId
+    sdk.removeEventListener(builder.toString())
 }
 ```
 
@@ -823,21 +823,21 @@ bodyを空で送りたい場合には、entityにnullを指定します。
 
 ```kotlin
 btnCanvas.setOnClickListener {
-		val builder = sdk.createURIBuilder()
-		builder.profile = "canvas"
-		builder.attribute = "drawImage"
-		builder.serviceId = serviceId;
+    val builder = sdk.createURIBuilder()
+    builder.profile = "canvas"
+    builder.attribute = "drawImage"
+    builder.serviceId = serviceId;
 
-		val entity = MultipartEntity();
-		entity.add("data", BinaryEntity(getImage()));
+    val entity = MultipartEntity();
+    entity.add("data", BinaryEntity(getImage()));
 
-		sdk.post(builder.toString(), entity){
-				if (it.result == DConnectMessage.RESULT_OK) {
-						log("Success to send image.")
-				} else {
-						log("Failed to send image. message=" + it.getString("errorMessage"))
-				}
-		}
+    sdk.post(builder.toString(), entity){
+        if (it.result == DConnectMessage.RESULT_OK) {
+            log("Success to send image.")
+	} else {
+	    log("Failed to send image. message=" + it.getString("errorMessage"))
+	}
+    }
 }
 ```
 
@@ -845,17 +845,18 @@ assetsフォルダから画像のバイナリデータを取得します。
 
 ```kotlin
 private fun getImage(): ByteArray? {
-		val out = ByteArrayOutputStream()
-		val buf = ByteArray(1024)
-		try {
-				var len = 0
-				val `in`: InputStream = assets.open("ic_launcher.png")
-				while (`in`.read(buf).also({ len = it }) > 0) {
-						out.write(buf, 0, len)
-				}
-				`in`.close()
-		} catch (e: IOException) { // ignore.
-		}
-		return out.toByteArray()
+    val out = ByteArrayOutputStream()
+    val buf = ByteArray(1024)
+    try {
+        var len = 0
+        val `in`: InputStream = assets.open("ic_launcher.png")
+	while (`in`.read(buf).also({ len = it }) > 0) {
+	    out.write(buf, 0, len)
+	}
+	`in`.close()
+    } catch (e: IOException) { 
+        // ignore.
+    }
+    return out.toByteArray()
 }
 ```
