@@ -11,12 +11,18 @@ Device Connect API のリファレンスは、[DeviceConnect-Spec](https://githu
 # 目次
 1. [[Manager・プラグイン間通信フォーマット|Manager-Plugin-Communication-Format]]
 1. [[開発マニュアル|Development Manual]]
-    * [[アプリケーション開発マニュアル|Application-Manual-for-Android-Studio-222]]
-    * [[デバイスプラグイン開発マニュアル|DevicePlugin-Manual]]
-        * [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
-        * [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
-        * [[v2.0.0 - v2.2.3|DevicePlugin-Manual-for-Android-Studio-200]]
-        * [[v2.3.0|Plugin-Development-Manual-for-Plugin-SDK-ver-2.3.0]]
+  * アプリケーション開発マニュアル(Java)
+      * [[v2.3.2|Application-Manual-for-Android-Studio-232]]
+  * アプリケーション開発マニュアル(Kotlin)
+      * [[v1.0.0|Application-Manual-Kotlin-for-Android-Studio-100]]
+  * デバイスプラグイン開発マニュアル(Java)
+      * [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
+      * [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
+      * [[v2.0.0 - v2.2.3|DevicePlugin-Manual-for-Android-Studio-200]]
+      * [[v2.3.0|Plugin-Development-Manual-for-Plugin-SDK-ver-2.3.0]]
+      * [[v2.8.4|Plugin-Development-Manual-for-Plugin-SDK-ver-2.8.4]]
+  * デバイスプラグイン開発マニュアル(Kotlin)
+      * [[v1.0.0|Plugin-Development-Manual-for-Plugin-SDK-Kotlin-ver-1.0.0]]
 1. [[ビルドマニュアル|Build Manuals]]
 1. [[ユーザーマニュアル|User Manuals]]
     * [[Device Connect Manager|Device-Connect-Manager-Manual]]
