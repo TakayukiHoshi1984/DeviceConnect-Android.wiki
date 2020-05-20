@@ -9,7 +9,7 @@ Device Connectを用いたアプリケーションの開発方法とデバイス
 * アプリケーション開発マニュアル(Java)
     * [[v2.3.2|Application-Manual-for-Android-Studio-232]]
 * アプリケーション開発マニュアル(Kotlin)
-    * [[v1.0.0|Application-Manual-Kotlin-for-Android-Studio-100]]
+    * [[v2.8.4|Application-Manual-Kotlin-for-Android-Studio-100]]
 * デバイスプラグイン開発マニュアル(Java)
     * [[v1.0.0|DevicePlugin-Manual-for-Android-Studio-100]]
     * [[v1.1.0|DevicePlugin-Manual-for-Android-Studio-110]]
@@ -17,4 +17,4 @@ Device Connectを用いたアプリケーションの開発方法とデバイス
     * [[v2.3.0|Plugin-Development-Manual-for-Plugin-SDK-ver-2.3.0]]
     * [[v2.8.4|Plugin-Development-Manual-for-Plugin-SDK-ver-2.8.4]]
 * デバイスプラグイン開発マニュアル(Kotlin)
-    * [[v1.0.0|Plugin-Development-Manual-for-Plugin-SDK-Kotlin-ver-1.0.0]]
+    * [[v2.8.4|Plugin-Development-Manual-for-Plugin-SDK-Kotlin-ver-2.8.4]]
