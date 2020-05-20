@@ -22,7 +22,7 @@ Device Connect API のリファレンスは、[DeviceConnect-Spec](https://githu
       * [[v2.3.0|Plugin-Development-Manual-for-Plugin-SDK-ver-2.3.0]]
       * [[v2.8.4|Plugin-Development-Manual-for-Plugin-SDK-ver-2.8.4]]
   * デバイスプラグイン開発マニュアル(Kotlin)
-      * [[v1.0.0|Plugin-Development-Manual-for-Plugin-SDK-Kotlin-ver-1.0.0]]
+      * [[v2.8.4|Plugin-Development-Manual-for-Plugin-SDK-Kotlin-ver-2.8.4]]
 1. [[ビルドマニュアル|Build Manuals]]
 1. [[ユーザーマニュアル|User Manuals]]
     * [[Device Connect Manager|Device-Connect-Manager-Manual]]
