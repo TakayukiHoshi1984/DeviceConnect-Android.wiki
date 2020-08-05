@@ -2,7 +2,7 @@
 本ドキュメントでは、DeviceConnect Codegenを使用した<font color="#ff0000"><b>DeviceConnectプラグイン</b></font>の開発方法について説明します。
 
 DeviceConnect Codegenは、Swaggerの定義ファイルを元にプラグインのスケルトンコードなどを出力するツールになります。<br>
-詳しくは、[こちら](https://github.com/DeviceConnect/DeviceConnect-Experiments/tree/master/DeviceConnectCodegen)をご参照ください。
+詳しくは、[こちら](https://github.com/DeviceConnect/DeviceConnect-Experiments/tree/main/DeviceConnectCodegen)をご参照ください。
 
 なお、下記に関する知識のある読者を対象とし、これらの解説は省略します。
 
@@ -23,8 +23,8 @@ DeviceConnect Codegenによって生成されるプラグイン（のスケル�
 
 ```
 repositories {
-    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/master/dConnectSDK/dConnectSDKForAndroid/repository/' }
-    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/master/dConnectDevicePlugin/dConnectDevicePluginSDK/repository/' }
+    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/main/dConnectSDK/dConnectSDKForAndroid/repository/' }
+    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/main/dConnectDevicePlugin/dConnectDevicePluginSDK/repository/' }
 }
 
 dependencies {

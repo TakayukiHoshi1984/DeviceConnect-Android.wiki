@@ -174,7 +174,7 @@ build.gradleに以下の記述をすることで、Device Connect SDK for Androi
 
 ```java
 repositories {
-    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/master/dConnectSDK/dConnectSDKForAndroid/repository/' }
+    maven { url 'https://raw.githubusercontent.com/DeviceConnect/DeviceConnect-Android/main/dConnectSDK/dConnectSDKForAndroid/repository/' }
 }
 
 dependencies {
