@@ -3,15 +3,7 @@
 ## 目次
 
  * [[DeviceConnectManager|DeviceConnectManager-Build]]
- * [[ChromeCast|ChromeCast-Build]]
- * [[FaBo|FaBo-Build]]
- * [[HeartRateDevice|HeartRateDevice-Build]]
- * [[HOGP|HOGP-Build]]
- * [[Hue|Hue-Build]]
- * [[IRKit|IRKit-Build]]
  * [[Linking|Linking-Build]]
- * [[AndroidWear|AndroidWear-Build]]
- * [[Theta|Theta-Build]]
  * [[UVC|UVC-Build]]
 
 
